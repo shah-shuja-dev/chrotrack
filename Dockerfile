@@ -32,6 +32,14 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-pr
 
 COPY . .
 
+# composer ran with --no-scripts, so Symfony's auto-scripts never fired.
+# assets:install is the one that matters: without it public/bundles/ is empty
+# and every Tabler css/js 404s.
 RUN composer dump-autoload --optimize --no-dev \
+ && bin/console assets:install public \
  && mkdir -p var/cache var/log var/data \
  && chown -R www-data:www-data var public
+
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+CMD ["apache2-foreground"]
