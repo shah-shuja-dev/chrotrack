@@ -1,0 +1,33 @@
+services:
+  db:
+    image: mariadb:10.11
+    command: --innodb-buffer-pool-size=128M --performance-schema=0
+    environment:
+      MARIADB_ROOT_PASSWORD: chronos
+      MARIADB_DATABASE: chronos
+      MARIADB_USER: chronos
+      MARIADB_PASSWORD: chronos
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    mem_limit: 512m
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    ports:
+      - "8420:80"
+    volumes:
+      - app-var:/var/www/html/var
+    mem_limit: 768m
+
+volumes:
+  db-data:
+  app-var:
