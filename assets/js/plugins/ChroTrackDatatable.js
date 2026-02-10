@@ -1,0 +1,97 @@
+/*
+ * This file is part of the ChroTrack time-tracking app.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDatatable: handles functionality for the datatable
+ */
+
+import ChroTrackPlugin from "../ChroTrackPlugin";
+import ChroTrackContextMenu from "../widgets/ChroTrackContextMenu";
+
+export default class ChroTrackDatatable extends ChroTrackPlugin {
+
+    constructor(contentAreaSelector, tableSelector) {
+        super();
+        this._contentArea = contentAreaSelector;
+        this._selector = tableSelector;
+    }
+
+    getId() {
+        return 'datatable';
+    }
+
+    init() {
+        const dataTable = document.querySelector(this._selector);
+
+        // not every page contains a dataTable
+        if (dataTable === null) {
+            return;
+        }
+
+        this.registerContextMenu(this._selector);
+
+        const events = dataTable.dataset['reloadEvent'];
+        if (events === undefined) {
+            return;
+        }
+
+        const handle = () => { this.reloadDatatable(); };
+
+        for (let eventName of events.split(' ')) {
+            document.addEventListener(eventName, handle);
+        }
+
+        document.addEventListener('pagination-change', handle);
+        document.addEventListener('filter-change', handle);
+    }
+
+    /**
+     * @param {string} selector
+     * @private
+     */
+    registerContextMenu(selector)
+    {
+        ChroTrackContextMenu.createForDataTable(selector);
+    }
+
+    reloadDatatable()
+    {
+        const toolbarSelector = this.getContainer().getPlugin('toolbar').getSelector();
+
+        /** @type {HTMLFormElement} form */
+        const form = document.querySelector(toolbarSelector);
+        const callback = (text) => {
+            const temp = document.createElement('div');
+            temp.innerHTML = text;
+            const newContent = temp.querySelector(this._contentArea);
+            document.querySelector(this._contentArea).replaceWith(newContent);
+            this.registerContextMenu(this._selector);
+            document.dispatchEvent(new Event('chrotrack.reloadedContent'));
+        };
+
+        document.dispatchEvent(new CustomEvent('chrotrack.reloadContent', {detail: this._contentArea}));
+
+        if (form === null) {
+            this.fetch(document.location)
+                .then(response => {
+                    response.text().then(callback);
+                })
+                .catch(() => {
+                    document.location.reload();
+                });
+            return;
+        }
+
+        this.fetchForm(form)
+        .then(response => {
+            response.text().then(callback);
+        })
+        .catch(() => {
+            form.submit();
+        });
+    }
+}
