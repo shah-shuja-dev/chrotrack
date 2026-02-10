@@ -3,10 +3,10 @@ services:
     image: mariadb:10.11
     command: --innodb-buffer-pool-size=128M --performance-schema=0
     environment:
-      MARIADB_ROOT_PASSWORD: chronos
-      MARIADB_DATABASE: chronos
-      MARIADB_USER: chronos
-      MARIADB_PASSWORD: chronos
+      MARIADB_ROOT_PASSWORD: chrotrack
+      MARIADB_DATABASE: chrotrack
+      MARIADB_USER: chrotrack
+      MARIADB_PASSWORD: chrotrack
     volumes:
       - db-data:/var/lib/mysql
     healthcheck:
@@ -26,6 +26,14 @@ services:
       - "8420:80"
     volumes:
       - app-var:/var/www/html/var
+      # source bind-mounts: edit on the host, no image rebuild.
+      # vendor/ and public/bundles/ stay in the image on purpose.
+      - ./src:/var/www/html/src
+      - ./config:/var/www/html/config
+      - ./templates:/var/www/html/templates
+      - ./translations:/var/www/html/translations
+      - ./migrations:/var/www/html/migrations
+      - ./public/build:/var/www/html/public/build
     mem_limit: 768m
 
 volumes:

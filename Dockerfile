@@ -15,11 +15,11 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 RUN a2enmod rewrite \
  && sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
  && printf '<Directory /var/www/html/public>\n  AllowOverride All\n  Require all granted\n</Directory>\n' \
-      > /etc/apache2/conf-available/chronos.conf \
- && a2enconf chronos
+      > /etc/apache2/conf-available/chrotrack.conf \
+ && a2enconf chrotrack
 
 RUN printf 'memory_limit=512M\nopcache.enable=1\nopcache.memory_consumption=96\n' \
-      > /usr/local/etc/php/conf.d/chronos.ini
+      > /usr/local/etc/php/conf.d/chrotrack.ini
 
 WORKDIR /var/www/html
 
