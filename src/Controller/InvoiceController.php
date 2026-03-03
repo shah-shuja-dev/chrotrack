@@ -845,7 +845,6 @@ final class InvoiceController extends AbstractController
     private function createPageSetup(string $title = 'invoices'): PageSetup
     {
         $page = new PageSetup($title);
-        $page->setHelp('invoices.html');
 
         return $page;
     }

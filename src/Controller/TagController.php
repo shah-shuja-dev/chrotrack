@@ -67,7 +67,6 @@ final class TagController extends AbstractController
 
         $page = new PageSetup('tags');
         $page->setActionName('tags');
-        $page->setHelp('tags.html');
         $page->setDataTable($table);
 
         return $this->render('tags/index.html.twig', [
@@ -99,7 +98,6 @@ final class TagController extends AbstractController
         }
 
         $page = new PageSetup('tags');
-        $page->setHelp('tags.html');
 
         return $this->render('tags/edit.html.twig', [
             'page_setup' => $page,
@@ -133,7 +131,6 @@ final class TagController extends AbstractController
         }
 
         $page = new PageSetup('tags');
-        $page->setHelp('tags.html');
 
         return $this->render('tags/edit.html.twig', [
             'page_setup' => $page,

@@ -265,7 +265,6 @@ final class TimesheetTeamController extends TimesheetAbstractController
     protected function createPageSetup(): PageSetup
     {
         $page = new PageSetup('all_times');
-        $page->setHelp('timesheet.html');
 
         return $page;
     }

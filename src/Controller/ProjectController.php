@@ -589,7 +589,6 @@ final class ProjectController extends AbstractController
     private function createPageSetup(): PageSetup
     {
         $page = new PageSetup('projects');
-        $page->setHelp('project.html');
 
         return $page;
     }

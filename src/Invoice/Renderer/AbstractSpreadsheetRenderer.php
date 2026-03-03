@@ -101,7 +101,7 @@ abstract class AbstractSpreadsheetRenderer extends AbstractRenderer
                 }
 
                 if ($contentLooksLikeFormula && $firstReplacerPos === 0) {
-                    // see https://github.com/chrotrack/chrotrack/pull/2054
+                    // see https://github.com/shah-shuja-dev/chrotrack
                     $cell->setValueExplicit($value, DataType::TYPE_STRING);
                 } else {
                     $cell->setValue($value);

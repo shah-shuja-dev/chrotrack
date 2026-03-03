@@ -148,7 +148,6 @@ final class PermissionController extends AbstractController
         $dispatcher->dispatch($event);
 
         $page = new PageSetup('profile.roles');
-        $page->setHelp('permissions.html');
         $page->setActionName('user_permissions');
 
         return $this->render('permission/permissions.html.twig', [
@@ -187,7 +186,6 @@ final class PermissionController extends AbstractController
         }
 
         $page = new PageSetup('profile.roles');
-        $page->setHelp('permissions.html');
 
         return $this->render('permission/edit_role.html.twig', [
             'page_setup' => $page,

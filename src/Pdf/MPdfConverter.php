@@ -129,7 +129,7 @@ final class MPdfConverter implements HtmlToPdfConverter
         $fontData = $defaultFontConfig['fontdata'];
 
         // lowercase all font names, otherwise they cannot be loaded
-        // see https://github.com/chrotrack/www.chrotrack.org/issues/280
+        // see https://github.com/shah-shuja-dev/chrotrack
         if (\array_key_exists('fonts', $options)) {
             $fonts = [];
             foreach ($options['fonts'] as $name => $values) {

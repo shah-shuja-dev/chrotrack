@@ -15,7 +15,7 @@ use JMS\Serializer\Annotation as Serializer;
 final class TimesheetConfig
 {
     /**
-     * The time-tracking mode, see also: https://www.chrotrack.org/documentation/timesheet.html#tracking-modes
+     * The time-tracking mode, see also: https://github.com/shah-shuja-dev/chrotrack
      */
     #[Serializer\Expose]
     #[Serializer\Groups(['Default'])]

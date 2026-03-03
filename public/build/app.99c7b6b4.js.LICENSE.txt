@@ -1,0 +1,177 @@
+/*!
+  * Bootstrap v5.3.0-alpha3 (https://getbootstrap.com/)
+  * Copyright 2011-2023 The Bootstrap Authors (https://github.com/twbs/bootstrap/graphs/contributors)
+  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
+  */
+
+/*!
+ * 
+ * litepicker.umd.js
+ * Litepicker v2.0.12 (https://github.com/wakirin/Litepicker)
+ * Package: litepicker (https://www.npmjs.com/package/litepicker)
+ * License: MIT (https://github.com/wakirin/Litepicker/blob/master/LICENCE.md)
+ * Copyright 2019-2021 Rinat G.
+ *     
+ * Hash: 504eef9c08cb42543660
+ * 
+ */
+
+/*!
+ * 
+ * plugins/mobilefriendly.js
+ * Litepicker v2.0.12 (https://github.com/wakirin/Litepicker)
+ * Package: litepicker (https://www.npmjs.com/package/litepicker)
+ * License: MIT (https://github.com/wakirin/Litepicker/blob/master/LICENCE.md)
+ * Copyright 2019-2021 Rinat G.
+ *     
+ * Hash: b9a648207aabe31b2912
+ * 
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackAPI: easy access to API methods
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackActiveRecords: responsible to display the users active records
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackAjaxModalForm
+ *
+ * allows to assign the given selector to any element, which then is used as click-handler:
+ * opening a modal with the content from the URL given in the elements 'data-href' or 'href' attribute
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackAlert: notifications for ChroTrack
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackAlternativeLinks
+ *
+ * allows to assign the given selector to any element, which then is used as click-handler
+ * redirecting to the URL given in the elements 'data-href' or 'href' attribute
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackColor: handle colors
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackConfiguration: handling all configuration and runtime settings
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackContainer
+ *
+ * ServiceContainer for ChroTrack
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackContextMenu: help to create, position and display context menus
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDatatable: handles functionality for the datatable
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDatatableColumnView: manages the visibility of data-table columns in cookies
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDatePicker: single date selects (currently unused)
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDateRangePicker: activate the (daterange picker) compound field in toolbar
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackDateUtils: responsible for handling date specific tasks
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackEditTimesheetForm: responsible for the most important form in the application
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackEscape: sanitize strings
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackEvent: helper to trigger events
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackForm: basic functions for all forms
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackFormPlugin: base class for all none ID plugin that handle forms
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackFormSelect: enhanced functionality for HTMLSelectElement
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackLoader: bootstrap the application and all plugins
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackMultiUpdateForm: handle the multi update checkbox list and form
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackPaginatedBoxWidget: handles box widgets that have a pagination
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackPlugin: base class for all plugins
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackRecentWorktypes: responsible to reload the users recent worktypes
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackReducedClickHandler: abstract class
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackReloadPageWidget: a simple helper to reload the page on events
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackStorage: simple wrapper to handle localStorage access
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackThemeInitializer: initialize theme functionality
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackToolbar: some event listener to handle the toolbar/data-table filter, toolbar and navigation
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackTranslation: handling translation strings
+ */
+
+/*!
+ * [CHROTRACK] ChroTrackUser: information about the current user
+ */
+
+/*!
+ * [CHROTRACK] Notification: notifications for ChroTrack
+ */
+
+/*!
+ * [CHROTRACK] Wrapper class for loading ChroTrack app in browser script scope
+ */
+
+/*! @orchidjs/unicode-variants | https://github.com/orchidjs/unicode-variants | Apache License (v2) */
+
+/*! sifter.js | https://github.com/orchidjs/sifter.js | Apache License (v2) */

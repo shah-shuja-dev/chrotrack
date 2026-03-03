@@ -151,22 +151,10 @@ final class MenuSubscriber implements EventSubscriberInterface
             $this->addDivider($menu);
         }
 
-        if ($auth->isGranted('plugins')) {
-            $menu->addChild(
-                new MenuItemModel('plugins', 'menu.plugin', 'plugins', [], 'plugin')
-            );
-        }
-
         if ($auth->isGranted('system_configuration')) {
             $systemConfig = new MenuItemModel('system_configuration', 'menu.system_configuration', 'system_configuration', [], 'configuration');
             $systemConfig->setChildRoutes(['system_configuration_update', 'system_configuration_section']);
             $menu->addChild($systemConfig);
-        }
-
-        if ($auth->isGranted('system_information')) {
-            $menu->addChild(
-                new MenuItemModel('doctor', 'Doctor', 'doctor', [], 'doctor')
-            );
         }
 
         $this->addDivider($menu);

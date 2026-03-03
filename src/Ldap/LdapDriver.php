@@ -31,7 +31,7 @@ class LdapDriver
             if (!class_exists('Laminas\Ldap\Ldap')) {
                 throw new \Exception(
                     'Laminas\Ldap\Ldap is missing, install it with "composer require laminas/laminas-ldap" ' .
-                    'or deactivate LDAP, see https://www.chrotrack.org/documentation/ldap.html'
+                    'or deactivate LDAP, see https://github.com/shah-shuja-dev/chrotrack'
                 );
             }
             $this->driver = new Ldap($this->config->getConnectionParameters());

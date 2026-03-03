@@ -178,7 +178,6 @@ final class DashboardController extends AbstractController
         $widgets = $this->filterWidgets($available, $user);
 
         $page = new PageSetup('dashboard.title');
-        $page->setHelp('dashboard.html');
         $page->setActionName('dashboard');
         $page->setActionPayload(['widgets' => $widgets, 'available' => $available]);
 
@@ -287,7 +286,6 @@ final class DashboardController extends AbstractController
         }
 
         $page = new PageSetup('dashboard.title');
-        $page->setHelp('dashboard.html');
         $page->setActionName('dashboard');
         $page->setActionView('edit');
         $page->setActionPayload(['widgets' => $widgets, 'available' => $available]);

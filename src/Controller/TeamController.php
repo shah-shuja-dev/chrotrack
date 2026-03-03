@@ -68,7 +68,6 @@ final class TeamController extends AbstractController
 
         $page = new PageSetup('teams');
         $page->setActionName('teams');
-        $page->setHelp('teams.html');
         $page->setDataTable($table);
 
         return $this->render('team/index.html.twig', [
@@ -134,7 +133,6 @@ final class TeamController extends AbstractController
         }
 
         $page = new PageSetup('teams');
-        $page->setHelp('teams.html');
 
         return $this->render('team/edit_member.html.twig', [
             'page_setup' => $page,
@@ -195,7 +193,6 @@ final class TeamController extends AbstractController
         }
 
         $page = new PageSetup('teams');
-        $page->setHelp('teams.html');
 
         return $this->render('team/edit.html.twig', [
             'page_setup' => $page,

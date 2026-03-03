@@ -460,7 +460,6 @@ final class WorktypeController extends AbstractController
     private function createPageSetup(): PageSetup
     {
         $page = new PageSetup('worktypes');
-        $page->setHelp('worktype.html');
 
         return $page;
     }

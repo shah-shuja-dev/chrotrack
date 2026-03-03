@@ -565,7 +565,6 @@ final class CustomerController extends AbstractController
     private function createPageSetup(): PageSetup
     {
         $page = new PageSetup('customers');
-        $page->setHelp('customer.html');
 
         return $page;
     }

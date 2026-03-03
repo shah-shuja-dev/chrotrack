@@ -225,7 +225,7 @@ export default class ChroTrackCalendar {
 
                 let popover = Popover.getInstance(element);
                 if (popover !== null) {
-                    // see https://github.com/chrotrack/chrotrack/issues/4043
+                    // see https://github.com/shah-shuja-dev/chrotrack
                     popover.setContent({
                         '.popover-header': popoverTitle,
                         '.popover-body': popoverContent

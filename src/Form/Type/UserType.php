@@ -59,7 +59,7 @@ final class UserType extends AbstractType
             // an array of users, which will always be included in the result list
             // why? if the base entity could include disabled users, which should not be hidden in/removed from the list
             // e.g. when editing a team that has disabled users, these users would be removed silently
-            // see https://github.com/chrotrack/chrotrack/pull/1841
+            // see https://github.com/shah-shuja-dev/chrotrack
             'include_users' => [],
             'documentation' => [
                 'type' => 'integer',

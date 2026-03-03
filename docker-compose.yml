@@ -21,7 +21,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    env_file: .env
+    # defaults so a fresh clone runs with no .env present; a local .env overrides
+    environment:
+      APP_ENV: prod
+      APP_SECRET: ${APP_SECRET:-dev_only_not_a_production_secret}
+      DATABASE_URL: mysql://chrotrack:chrotrack@db:3306/chrotrack?charset=utf8mb4&serverVersion=mariadb-10.11.0
+      MAILER_FROM: noreply@chrotrack.local
+      MAILER_URL: "null://null"
+      CORS_ALLOW_ORIGIN: ^https?://localhost(:[0-9]+)?$$
+    env_file:
+      - path: .env
+        required: false
     ports:
       - "8420:80"
     volumes:
@@ -34,6 +44,7 @@ services:
       - ./translations:/var/www/html/translations
       - ./migrations:/var/www/html/migrations
       - ./public/build:/var/www/html/public/build
+      - ./public/theme:/var/www/html/public/theme
     mem_limit: 768m
 
 volumes:

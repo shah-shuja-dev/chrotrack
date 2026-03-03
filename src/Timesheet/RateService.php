@@ -68,7 +68,7 @@ final class RateService implements RateServiceInterface
         }
 
         $factor = 1.00;
-        // do not apply once a value was calculated - see https://github.com/chrotrack/chrotrack/issues/1988
+        // do not apply once a value was calculated - see https://github.com/shah-shuja-dev/chrotrack
         if ($record->getFixedRate() === null && $record->getHourlyRate() === null) {
             $factor = $this->getRateFactor($record);
         }

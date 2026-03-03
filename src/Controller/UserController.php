@@ -88,7 +88,6 @@ final class UserController extends AbstractController
         $table->addColumn('actions', ['class' => 'actions']);
 
         $page = new PageSetup('users');
-        $page->setHelp('users.html');
         $page->setActionName('users');
         $page->setDataTable($table);
 
@@ -130,7 +129,6 @@ final class UserController extends AbstractController
         }
 
         $page = new PageSetup('users');
-        $page->setHelp('users.html');
 
         return $this->render('user/create.html.twig', [
             'page_setup' => $page,
@@ -181,7 +179,6 @@ final class UserController extends AbstractController
         }
 
         $page = new PageSetup('users');
-        $page->setHelp('users.html');
 
         return $this->render('user/delete.html.twig', [
             'page_setup' => $page,

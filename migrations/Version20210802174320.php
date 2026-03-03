@@ -27,7 +27,7 @@ final class Version20210802174320 extends AbstractMigration
     public function up(Schema $schema): void
     {
         $teams = $schema->getTable('chrotrack_teams');
-        // @see https://github.com/chrotrack/chrotrack/issues/2706
+        // @see https://github.com/shah-shuja-dev/chrotrack
         if ($teams->hasForeignKey('FK_3BEDDC7F8F7DE5D7')) {
             $teams->removeForeignKey('FK_3BEDDC7F8F7DE5D7');
         }

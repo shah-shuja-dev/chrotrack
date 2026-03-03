@@ -29,7 +29,7 @@ class Constants
     /**
      * Used in multiple views
      */
-    public const GITHUB = 'https://github.com/chrotrack/chrotrack/';
+    public const GITHUB = 'https://github.com/shah-shuja-dev/chrotrack';
     /**
      * The Github repository name
      */
@@ -37,7 +37,7 @@ class Constants
     /**
      * Homepage, used in multiple views
      */
-    public const HOMEPAGE = 'https://www.chrotrack.org';
+    public const HOMEPAGE = 'https://github.com/shah-shuja-dev/chrotrack';
     /**
      * Application wide default locale
      */

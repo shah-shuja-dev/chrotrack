@@ -63,7 +63,7 @@
             <fieldset class="form-fieldset pb-0">
                 <div class="row">
                     <div class="col-md-6">
-                        {{ form_row(form.renderer, {'help_html': true, 'help': '<a href="https://github.com/chrotrack/invoice-templates" target="_blank">' ~ ('download_invoice_renderer'|trans({}, 'invoice-renderer')) ~ '</a>'}) }}
+                        {{ form_row(form.renderer) }}
                     </div>
                     <div class="col-md-6">
                         {{ form_row(form.calculator) }}

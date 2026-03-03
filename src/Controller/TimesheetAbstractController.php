@@ -585,7 +585,6 @@ abstract class TimesheetAbstractController extends AbstractController
     protected function createPageSetup(): PageSetup
     {
         $page = new PageSetup('timesheet.title');
-        $page->setHelp('timesheet.html');
 
         return $page;
     }

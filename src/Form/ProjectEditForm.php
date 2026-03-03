@@ -43,7 +43,7 @@ class ProjectEditForm extends AbstractType
                 $options['currency'] = $customer->getCurrency();
 
                 if (!$customer->isVisible()) {
-                    // force visibility, see https://github.com/chrotrack/chrotrack/issues/3985
+                    // force visibility, see https://github.com/shah-shuja-dev/chrotrack
                     $customerOptions['pre_select_customer'] = true;
                 }
             }

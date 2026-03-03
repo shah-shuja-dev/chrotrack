@@ -79,7 +79,6 @@ final class SystemConfigurationController extends AbstractController
         }
 
         $page = new PageSetup('menu.system_configuration');
-        $page->setHelp('configurations.html');
 
         return $this->render('system-configuration/index.html.twig', [
             'page_setup' => $page,
@@ -105,7 +104,6 @@ final class SystemConfigurationController extends AbstractController
         }
 
         $page = new PageSetup('menu.system_configuration');
-        $page->setHelp('configurations.html');
 
         return $this->render('system-configuration/section.html.twig', [
             'page_setup' => $page,
