@@ -1,0 +1,344 @@
+/* ============================================================================
+   ChroTrack theme
+   Layered on top of Tabler. Plain CSS on purpose: this project has no
+   node_modules and the build output is shipped pre-compiled, so recompiling
+   SCSS would invalidate the Subresource Integrity hashes in entrypoints.json.
+   ========================================================================= */
+
+:root {
+  /* --- surface ramp: near-black indigo, cool rather than blue-grey --- */
+  --ct-void:        #07060e;
+  --ct-base:        #0c0a18;
+  --ct-ink:         #ece9f7;
+  --ct-ink-dim:     #9c96bb;
+  --ct-ink-faint:   #6b6590;
+
+  /* --- accent. Used in exactly two roles: a running timer, and the one
+         primary action on a screen. Everything else is neutral. --- */
+  --ct-accent:      #c850e8;
+  --ct-accent-deep: #7b3fd4;
+  --ct-accent-ink:  #ffffff;
+
+  --ct-positive:    #4fd1a5;
+  --ct-warning:     #e8b84b;
+  --ct-negative:    #f2626f;
+
+  /* --- glass. Opacity floor is deliberate: text must stay legible where the
+         background bloom is brightest. --- */
+  --ct-glass:       rgba(23, 19, 43, 0.72);
+  --ct-glass-high:  rgba(28, 23, 52, 0.86);
+  --ct-hairline:    rgba(255, 255, 255, 0.09);
+  --ct-hairline-in: rgba(255, 255, 255, 0.05);
+  --ct-blur:        18px;
+
+  --ct-r-sm: 8px;
+  --ct-r:    13px;
+  --ct-r-lg: 18px;
+
+  --ct-font-display: 'Satoshi', system-ui, sans-serif;
+  --ct-font-text:    'Open Sans', system-ui, sans-serif;
+
+  /* Tabler overrides */
+  --tblr-font-sans-serif: var(--ct-font-text);
+  --tblr-font-monospace:  var(--ct-font-text);   /* no mono anywhere, by rule */
+  --tblr-body-bg:         var(--ct-base);
+  --tblr-body-color:      var(--ct-ink);
+  --tblr-primary:         var(--ct-accent);
+  --tblr-primary-rgb:     200, 80, 232;
+  --tblr-border-color:    var(--ct-hairline);
+  --tblr-border-radius:   var(--ct-r);
+  --tblr-link-color:      #cbb4f5;
+  --tblr-link-hover-color:#e8d9ff;
+}
+
+/* ---------------------------------------------------------------- canvas -- */
+
+body {
+  background-color: var(--ct-void);
+  color: var(--ct-ink);
+  font-family: var(--ct-font-text);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Two slow blooms, off-centre and different sizes, so the canvas has a
+   direction to it instead of a symmetrical vignette. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(58rem 42rem at 12% -8%,  rgba(123, 63, 212, 0.30), transparent 62%),
+    radial-gradient(42rem 34rem at 96% 108%, rgba(200, 80, 232, 0.18), transparent 60%),
+    radial-gradient(70rem 50rem at 78% 4%,   rgba(44, 32, 96, 0.42),  transparent 70%);
+}
+
+/* ------------------------------------------------------------ typography -- */
+
+h1, h2, h3, h4, h5, h6,
+.page-title, .card-title, .navbar-brand, .btn, .nav-link, .dropdown-header {
+  font-family: var(--ct-font-display);
+  letter-spacing: -0.011em;
+}
+
+h1, h2, h3, .page-title { font-weight: 700; }
+
+.page-title {
+  font-size: 1.32rem;
+  line-height: 1.2;
+}
+
+/* Numbers never get a monospace family — tabular figures instead. */
+.table td, .table th,
+.ct-num, .ct-figure, .duration, .badge {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+small, .text-muted, .form-hint { color: var(--ct-ink-dim) !important; }
+
+/* A unit sits quieter than the number it belongs to. */
+.ct-unit {
+  font-size: 0.66em;
+  font-weight: 500;
+  color: var(--ct-ink-faint);
+  letter-spacing: 0.02em;
+  margin-left: 0.18em;
+}
+
+/* --------------------------------------------------------------- sidebar -- */
+/* Narrower than the reference, and the active row is marked by a left edge
+   rather than a filled pill — reads as a ledger margin, not a nav chip. */
+
+.navbar-vertical.navbar-expand-lg {
+  width: 232px;
+  background: var(--ct-glass);
+  backdrop-filter: blur(var(--ct-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--ct-blur)) saturate(140%);
+  border-right: 1px solid var(--ct-hairline);
+  box-shadow: inset -1px 0 0 var(--ct-hairline-in);
+}
+
+.navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 232px; }
+
+.navbar-brand {
+  padding: 1.15rem 1.15rem 0.9rem;
+  color: var(--ct-ink);
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.navbar-brand svg { color: var(--ct-accent); flex: none; }
+.navbar-brand:hover { color: var(--ct-ink); }
+
+.navbar-vertical .nav-link {
+  color: var(--ct-ink-dim);
+  border-radius: 0;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.855rem;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  transition: color .14s ease, background-color .14s ease, border-color .14s ease;
+}
+.navbar-vertical .nav-link:hover {
+  color: var(--ct-ink);
+  background: rgba(255, 255, 255, 0.035);
+}
+.navbar-vertical .nav-link.active,
+.navbar-vertical .nav-item.active > .nav-link {
+  color: var(--ct-ink);
+  background: rgba(255, 255, 255, 0.06);
+  border-left-color: var(--ct-accent);
+}
+.navbar-vertical .nav-link-icon { color: inherit; opacity: .72; }
+
+.navbar-vertical .dropdown-menu,
+.navbar-vertical .nav-item .nav { padding-left: 0.35rem; }
+
+/* ---------------------------------------------------------------- topbar -- */
+
+.navbar:not(.navbar-vertical) {
+  background: var(--ct-glass);
+  backdrop-filter: blur(var(--ct-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--ct-blur)) saturate(140%);
+  border-bottom: 1px solid var(--ct-hairline);
+  min-height: 58px;
+}
+
+.page-header { padding-top: 1.35rem; padding-bottom: 0.35rem; }
+
+/* ----------------------------------------------------------------- cards -- */
+
+.card {
+  background: var(--ct-glass);
+  backdrop-filter: blur(var(--ct-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--ct-blur)) saturate(135%);
+  border: 1px solid var(--ct-hairline);
+  border-radius: var(--ct-r);
+  box-shadow:
+    inset 0 1px 0 var(--ct-hairline-in),
+    0 14px 34px -18px rgba(0, 0, 0, 0.9);
+  color: var(--ct-ink);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid var(--ct-hairline);
+  padding: 0.85rem 1.05rem;
+  min-height: auto;
+}
+.card-title { font-size: 0.95rem; font-weight: 600; margin: 0; }
+.card-body { padding: 1.05rem; }
+
+/* ---------------------------------------------------------------- tables -- */
+
+.table {
+  --tblr-table-bg: transparent;
+  --tblr-table-color: var(--ct-ink);
+  color: var(--ct-ink);
+  margin-bottom: 0;
+}
+.table thead th {
+  background: transparent;
+  color: var(--ct-ink-faint);
+  font-family: var(--ct-font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ct-hairline);
+  padding: 0.6rem 0.75rem;
+}
+.table tbody td {
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  border-bottom: 0;
+  padding: 0.62rem 0.75rem;
+  vertical-align: middle;
+}
+.table tbody tr:hover > td { background: rgba(255, 255, 255, 0.03); }
+.table-vcenter td { vertical-align: middle; }
+
+/* ---------------------------------------------------------------- forms --- */
+
+.form-control, .form-select, .input-group-text, .ts-control {
+  background-color: rgba(8, 6, 18, 0.62);
+  border: 1px solid var(--ct-hairline);
+  border-radius: var(--ct-r-sm);
+  color: var(--ct-ink);
+  font-family: var(--ct-font-text);
+}
+.form-control::placeholder { color: var(--ct-ink-faint); }
+.form-control:focus, .form-select:focus, .ts-control.focus {
+  background-color: rgba(8, 6, 18, 0.8);
+  border-color: rgba(200, 80, 232, 0.55);
+  box-shadow: 0 0 0 3px rgba(200, 80, 232, 0.18);
+  color: var(--ct-ink);
+}
+.form-label { color: var(--ct-ink-dim); font-size: 0.8rem; font-weight: 600; }
+
+/* --------------------------------------------------------------- buttons -- */
+/* Neutral by default. The accent is reserved for the single primary action. */
+
+.btn {
+  border-radius: var(--ct-r-sm);
+  font-weight: 600;
+  font-size: 0.845rem;
+  padding: 0.44rem 0.85rem;
+  border: 1px solid var(--ct-hairline);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ct-ink);
+  transition: background-color .14s ease, border-color .14s ease;
+}
+.btn:hover { background: rgba(255, 255, 255, 0.085); color: var(--ct-ink); }
+
+.btn-primary, .btn-primary:disabled {
+  background: var(--ct-accent-deep);
+  border-color: rgba(200, 80, 232, 0.5);
+  color: var(--ct-accent-ink);
+}
+.btn-primary:hover { background: #8b4ae8; border-color: rgba(200, 80, 232, 0.7); }
+
+.btn-ghost-secondary, .btn-icon { background: transparent; }
+.btn-icon:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* ------------------------------------------------------- running state ---- */
+/* The second (and last) place the accent is allowed to appear. */
+
+.ticktac-running,
+.ticktac-menu .btn {
+  border-color: rgba(200, 80, 232, 0.45) !important;
+  background: rgba(200, 80, 232, 0.12) !important;
+  color: var(--ct-ink) !important;
+}
+.ct-live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--ct-accent);
+  box-shadow: 0 0 0 3px rgba(200, 80, 232, 0.2);
+  display: inline-block;
+}
+
+/* ----------------------------------------------- modals / dropdowns ------- */
+
+.modal-content, .dropdown-menu {
+  background: var(--ct-glass-high);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--ct-hairline);
+  border-radius: var(--ct-r);
+  box-shadow: 0 24px 60px -22px rgba(0, 0, 0, 0.95);
+  color: var(--ct-ink);
+}
+.modal-header, .modal-footer { border-color: var(--ct-hairline); }
+.dropdown-item { color: var(--ct-ink-dim); }
+.dropdown-item:hover { background: rgba(255,255,255,0.06); color: var(--ct-ink); }
+
+.offcanvas { background: var(--ct-glass-high); color: var(--ct-ink); }
+
+/* ---------------------------------------------------------------- misc ---- */
+
+.badge { border-radius: 999px; font-weight: 600; }
+.alert { border-radius: var(--ct-r); border: 1px solid var(--ct-hairline); }
+.avatar { border-radius: var(--ct-r-sm); }
+.page-body { padding-top: 1.1rem; }
+hr, .dropdown-divider, .hr { border-color: var(--ct-hairline); }
+.empty-title { font-family: var(--ct-font-display); }
+.pagination .page-link { background: transparent; border-color: var(--ct-hairline); color: var(--ct-ink-dim); }
+.pagination .page-item.active .page-link { background: var(--ct-accent-deep); border-color: transparent; color: #fff; }
+
+/* ------------------------------------------------------- accessibility ---- */
+
+:focus-visible {
+  outline: 2px solid var(--ct-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar-vertical.navbar-expand-lg,
+  .navbar:not(.navbar-vertical),
+  .card, .modal-content, .dropdown-menu, .offcanvas {
+    background: #140f26 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body::before { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-vertical.navbar-expand-lg { width: 100%; }
+  .navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 0; }
+}

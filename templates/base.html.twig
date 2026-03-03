@@ -109,6 +109,9 @@
 {% block stylesheets %}
     {{ parent() }}
     {{ encore_entry_link_tags('app') }}
+    {# ChroTrack skin: loaded after Tabler so it wins the cascade. #}
+    <link rel="stylesheet" href="{{ asset('theme/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('theme/chrotrack.css') }}">
     {% set event = trigger(constant('App\\Event\\ThemeEvent::STYLESHEET')) %}
     {{ event.content|raw }}
 {% endblock %}

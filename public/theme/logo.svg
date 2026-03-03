@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ChroTrack">
+  <!-- Three logged intervals, staggered along a timeline.
+       Flat single-colour mark: inherits currentColor so it works on any surface
+       and stays legible at 16px. Deliberately not a clock/stopwatch/play button. -->
+  <g fill="currentColor">
+    <rect x="4"  y="6.5"  width="19" height="5" rx="2.5"/>
+    <rect x="9"  y="13.5" width="19" height="5" rx="2.5"/>
+    <rect x="4"  y="20.5" width="12" height="5" rx="2.5"/>
+  </g>
+</svg>
