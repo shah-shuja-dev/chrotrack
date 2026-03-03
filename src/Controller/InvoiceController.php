@@ -54,7 +54,7 @@ use Twig\Environment;
 /**
  * Controller used to create invoices and manage invoice templates.
  */
-#[Route(path: '/invoice')]
+#[Route(path: '/billing')]
 #[IsGranted('IS_AUTHENTICATED_FULLY')]
 #[IsGranted('view_invoice')]
 final class InvoiceController extends AbstractController
