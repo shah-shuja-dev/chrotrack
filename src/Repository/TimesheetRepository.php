@@ -9,7 +9,7 @@
 
 namespace App\Repository;
 
-use App\Entity\ActivityRate;
+use App\Entity\WorktypeRate;
 use App\Entity\CustomerRate;
 use App\Entity\Project;
 use App\Entity\ProjectRate;
@@ -67,7 +67,7 @@ class TimesheetRepository extends EntityRepository
                 't.billable',
                 'IDENTITY(p.customer) as customer',
                 'IDENTITY(t.project) as project',
-                'IDENTITY(t.activity) as activity',
+                'IDENTITY(t.worktype) as worktype',
                 'IDENTITY(t.user) as user'
             ])
             ->leftJoin(Project::class, 'p', Join::WITH, 'p.id = t.project')
@@ -352,7 +352,7 @@ class TimesheetRepository extends EntityRepository
     /**
      * This method causes me some headaches ...
      *
-     * Activity permissions are currently not checked (which would be easy to add)
+     * Worktype permissions are currently not checked (which would be easy to add)
      *
      * Especially the following question is still un-answered!
      *
@@ -475,7 +475,7 @@ class TimesheetRepository extends EntityRepository
 
         $requiresProject = false;
         $requiresCustomer = false;
-        $requiresActivity = false;
+        $requiresWorktype = false;
 
         $qb
             ->select('t')
@@ -492,8 +492,8 @@ class TimesheetRepository extends EntityRepository
                 $requiresCustomer = true;
                 $orderBy = 'c.name';
                 break;
-            case 'activity':
-                $requiresActivity = true;
+            case 'worktype':
+                $requiresWorktype = true;
                 $orderBy = 'a.name';
                 break;
             default:
@@ -571,9 +571,9 @@ class TimesheetRepository extends EntityRepository
                 ->setParameter('modified_at', $query->getModifiedAfter());
         }
 
-        if ($query->hasActivities()) {
-            $qb->andWhere($qb->expr()->in('t.activity', ':activity'))
-                ->setParameter('activity', $query->getActivityIds());
+        if ($query->hasWorktypes()) {
+            $qb->andWhere($qb->expr()->in('t.worktype', ':worktype'))
+                ->setParameter('worktype', $query->getWorktypeIds());
         }
 
         if ($query->hasProjects()) {
@@ -603,8 +603,8 @@ class TimesheetRepository extends EntityRepository
             $qb->leftJoin('p.customer', 'c');
         }
 
-        if ($requiresActivity) {
-            $qb->leftJoin('t.activity', 'a');
+        if ($requiresWorktype) {
+            $qb->leftJoin('t.worktype', 'a');
         }
 
         if ($query->getMaxResults() !== null) {
@@ -638,11 +638,11 @@ class TimesheetRepository extends EntityRepository
      * @param int $limit
      * @return Timesheet[]
      */
-    public function getRecentActivities(User $user, DateTime $startFrom = null, int $limit = 10): array
+    public function getRecentWorktypes(User $user, DateTime $startFrom = null, int $limit = 10): array
     {
         return $this->findTimesheetsById(
             $user,
-            $this->getRecentActivityIds($user, $startFrom, $limit)
+            $this->getRecentWorktypeIds($user, $startFrom, $limit)
         );
     }
 
@@ -652,7 +652,7 @@ class TimesheetRepository extends EntityRepository
      * @param int $limit
      * @return array<int>
      */
-    public function getRecentActivityIds(User $user, DateTime $startFrom = null, int $limit = 10): array
+    public function getRecentWorktypeIds(User $user, DateTime $startFrom = null, int $limit = 10): array
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
 
@@ -660,11 +660,11 @@ class TimesheetRepository extends EntityRepository
         // will dramatically increase the speed of this (otherwise slow) query
         // ->andWhere($qb->expr()->eq('c.visible', ':visible'))
 
-        // you might want to join activity and project to check their visibility
+        // you might want to join worktype and project to check their visibility
         // but for now this is way slower than simply fetching more items
         //
         // ->andWhere($qb->expr()->eq('p.visible', ':visible'))
-        // ->join('t.activity', 'a')
+        // ->join('t.worktype', 'a')
         // ->andWhere($qb->expr()->eq('a.visible', ':visible'))
         // ->setParameter('visible', true, Types::BOOLEAN)
 
@@ -672,7 +672,7 @@ class TimesheetRepository extends EntityRepository
             ->from(Timesheet::class, 't')
             ->indexBy('t', 't.id')
             ->andWhere($qb->expr()->eq('t.user', ':user'))
-            ->groupBy('t.project', 't.activity')
+            ->groupBy('t.project', 't.worktype')
             ->orderBy('maxid', 'DESC')
             ->setMaxResults($limit)
             ->setParameter('user', $user)
@@ -758,21 +758,21 @@ class TimesheetRepository extends EntityRepository
     {
         $qb = $this->getEntityManager()->createQueryBuilder();
         $qb->select('r, u, a')
-            ->from(ActivityRate::class, 'r')
+            ->from(WorktypeRate::class, 'r')
             ->leftJoin('r.user', 'u')
-            ->leftJoin('r.activity', 'a')
+            ->leftJoin('r.worktype', 'a')
             ->andWhere(
                 $qb->expr()->orX(
                     $qb->expr()->eq('r.user', ':user'),
                     $qb->expr()->isNull('r.user')
                 ),
                 $qb->expr()->orX(
-                    $qb->expr()->eq('r.activity', ':activity'),
-                    $qb->expr()->isNull('r.activity')
+                    $qb->expr()->eq('r.worktype', ':worktype'),
+                    $qb->expr()->isNull('r.worktype')
                 )
             )
             ->setParameter('user', $timesheet->getUser())
-            ->setParameter('activity', $timesheet->getActivity())
+            ->setParameter('worktype', $timesheet->getWorktype())
         ;
         $results = $qb->getQuery()->getResult();
 

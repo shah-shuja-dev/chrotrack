@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target>צור צוות חדש להגבלת הגישה</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>לפעילות יש גישה מוגבלת, כיוון שמוגדרות הרשאות קבוצתיות למיזם ו/או ללקוח.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">

@@ -128,9 +128,9 @@
         {{ widgets.label_customer(entry.project.customer) }}
     {% elseif column == 'project' %}
         {{ widgets.label_project(entry.project) }}
-    {% elseif column == 'activity' %}
-        {% if entry.activity is not null %}
-            {{ widgets.label_activity(entry.activity) }}
+    {% elseif column == 'worktype' %}
+        {% if entry.worktype is not null %}
+            {{ widgets.label_worktype(entry.worktype) }}
         {% endif %}
     {% elseif column == 'description' %}
         {% if allowMarkdown %}

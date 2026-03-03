@@ -113,10 +113,10 @@ final class MenuSubscriber implements EventSubscriberInterface
             $menu->addChild($projects);
         }
 
-        if ($auth->isGranted('view_activity') || $auth->isGranted('view_teamlead_activity') || $auth->isGranted('view_team_activity')) {
-            $activities = new MenuItemModel('activity_admin', 'activities', 'admin_activity', [], 'activity');
-            $activities->setChildRoutes(['admin_activity_create', 'activity_details', 'admin_activity_edit', 'admin_activity_delete']);
-            $menu->addChild($activities);
+        if ($auth->isGranted('view_worktype') || $auth->isGranted('view_teamlead_worktype') || $auth->isGranted('view_team_worktype')) {
+            $worktypes = new MenuItemModel('worktype_admin', 'worktypes', 'admin_worktype', [], 'worktype');
+            $worktypes->setChildRoutes(['admin_worktype_create', 'worktype_details', 'admin_worktype_edit', 'admin_worktype_delete']);
+            $menu->addChild($worktypes);
         }
 
         if ($auth->isGranted('view_tag')) {

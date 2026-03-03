@@ -9,7 +9,7 @@
 
 namespace App\Tests\Invoice\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Tag;
@@ -43,7 +43,7 @@ class DefaultCalculatorTest extends AbstractCalculatorTest
         $timesheet->setBegin(clone $date);
         $timesheet->setDuration(3600);
         $timesheet->setRate(293.27);
-        $timesheet->setActivity(new Activity());
+        $timesheet->setWorktype(new Worktype());
         $timesheet->addTag((new Tag())->setName('foo'));
         $timesheet->addTag((new Tag())->setName('bar'));
 
@@ -52,7 +52,7 @@ class DefaultCalculatorTest extends AbstractCalculatorTest
         $timesheet2->setBegin(clone $date);
         $timesheet2->setDuration(400);
         $timesheet2->setRate(84);
-        $timesheet2->setActivity(new Activity());
+        $timesheet2->setWorktype(new Worktype());
         $timesheet2->addTag((new Tag())->setName('bar1'));
 
         $timesheet3 = new Timesheet();
@@ -60,7 +60,7 @@ class DefaultCalculatorTest extends AbstractCalculatorTest
         $timesheet3->setBegin(clone $date);
         $timesheet3->setDuration(1800);
         $timesheet3->setRate(111.11);
-        $timesheet3->setActivity(new Activity());
+        $timesheet3->setWorktype(new Worktype());
 
         $entries = [$timesheet, $timesheet2, $timesheet3];
 

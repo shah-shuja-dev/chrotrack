@@ -143,8 +143,8 @@
         <source>projects</source>
         <target>Dự án</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Hoạt động</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -237,8 +237,8 @@
         <source>timeBudget</source>
         <target>Ngân sách thời gian</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Hoạt động</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -674,8 +674,8 @@
         <source>stats.userTotal</source>
         <target>Người dùng</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Hoạt động</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -877,14 +877,14 @@
         <target>Tạo %date% với %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Đo thời gian hoạt động của bạn</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Khởi động lại một trong những hoạt động cuối cùng của bạn</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1194,8 +1194,8 @@
         <source>invoiceText</source>
         <target state="translated">Văn bản hóa đơn</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Cho phép các hoạt động toàn cầu</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">

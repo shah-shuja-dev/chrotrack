@@ -111,8 +111,8 @@
         <source>projects</source>
         <target>Projets</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Activités</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -193,8 +193,8 @@
         <source>timeBudget</source>
         <target>Budget temps</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Activité</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -546,8 +546,8 @@
         <source>stats.userTotal</source>
         <target>Utilisateurs</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Activités</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -705,14 +705,14 @@
         <target>Généré le %date% avec %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Vos relevés de périodes d'activités</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Reprendre une de vos activités récentes</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1206,16 +1206,16 @@
         <source>invoiceText</source>
         <target state="translated">Texte de la facture</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Autoriser les activités globales</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">
         <source>about.title</source>
         <target>À propos de ChroTrack</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Si le paramètre est désactivé, les temps ne peuvent être enregistrés qu'avec des activités spécifiques au projet.</target>
       </trans-unit>
       <trans-unit id="jLzX0Ae" resname="help.invoiceLabel">
@@ -1346,8 +1346,8 @@
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">Les factures pour ce client sont générées par défaut avec ce modèle. Il peut être modifié pendant la génération de la facture si nécessaire.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Si vous ne sélectionnez pas de projet, cette activité devient globale, et elle peut être combinée avec n'importe quel projet. Si vous sélectionnez un projet, l'activité ne peut être utilisée qu'avec ce projet. Le paramètre ne peut pas être modifié ultérieurement.</target>
       </trans-unit>
       <trans-unit id="5NugIxO" resname="includeWithBudget">
@@ -1394,8 +1394,8 @@
         <source>extended_settings</source>
         <target state="translated">Paramètres avancés</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Sans activité</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

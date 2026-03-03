@@ -9,7 +9,7 @@
 
 namespace App\Tests\Repository\Query;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
@@ -24,7 +24,7 @@ abstract class BaseFormTypeQueryTest extends TestCase
 {
     protected function assertBaseQuery(BaseFormTypeQuery $sut)
     {
-        $this->assertActivity($sut);
+        $this->assertWorktype($sut);
         $this->assertProject($sut);
         $this->assertCustomer($sut);
         $this->assertTeams($sut);
@@ -58,26 +58,26 @@ abstract class BaseFormTypeQueryTest extends TestCase
         self::assertCount(2, $sut->getTeams());
     }
 
-    protected function assertActivity(BaseFormTypeQuery $sut)
+    protected function assertWorktype(BaseFormTypeQuery $sut)
     {
-        $expected = new Activity();
+        $expected = new Worktype();
         $expected->setName('foo-bar');
 
-        $sut->addActivity($expected);
-        $this->assertEquals([$expected], $sut->getActivities());
-        $this->assertTrue($sut->hasActivities());
+        $sut->addWorktype($expected);
+        $this->assertEquals([$expected], $sut->getWorktypes());
+        $this->assertTrue($sut->hasWorktypes());
 
-        $expected2 = new Activity();
+        $expected2 = new Worktype();
         $expected2->setName('foo-bar2');
 
-        $sut->addActivity($expected2);
-        $this->assertEquals([$expected, $expected2], $sut->getActivities());
+        $sut->addWorktype($expected2);
+        $this->assertEquals([$expected, $expected2], $sut->getWorktypes());
 
-        $sut->setActivities([]);
-        $this->assertEquals([], $sut->getActivities());
-        $this->assertEquals([], $sut->getActivities());
-        $this->assertFalse($sut->hasActivities());
-        $this->assertFalse($sut->hasActivities());
+        $sut->setWorktypes([]);
+        $this->assertEquals([], $sut->getWorktypes());
+        $this->assertEquals([], $sut->getWorktypes());
+        $this->assertFalse($sut->hasWorktypes());
+        $this->assertFalse($sut->hasWorktypes());
     }
 
     protected function assertCustomer(BaseFormTypeQuery $sut)

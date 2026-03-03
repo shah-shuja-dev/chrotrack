@@ -6,7 +6,7 @@
  */
 
 /*!
- * [CHROTRACK] ChroTrackRecentActivities: responsible to reload the users recent activities
+ * [CHROTRACK] ChroTrackRecentWorktypes: responsible to reload the users recent worktypes
  */
 
 import ChroTrackPlugin from '../ChroTrackPlugin';

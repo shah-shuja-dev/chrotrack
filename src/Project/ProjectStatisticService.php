@@ -9,14 +9,14 @@
 
 namespace App\Project;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 use App\Entity\User;
 use App\Event\ProjectBudgetStatisticEvent;
 use App\Event\ProjectStatisticEvent;
 use App\Form\Model\DateRange;
-use App\Model\ActivityStatistic;
+use App\Model\WorktypeStatistic;
 use App\Model\ProjectBudgetStatisticModel;
 use App\Model\ProjectStatistic;
 use App\Model\Statistic\Month;
@@ -28,7 +28,7 @@ use App\Reporting\ProjectDetails\ProjectDetailsQuery;
 use App\Reporting\ProjectInactive\ProjectInactiveQuery;
 use App\Reporting\ProjectView\ProjectViewModel;
 use App\Reporting\ProjectView\ProjectViewQuery;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\Loader\ProjectLoader;
 use App\Repository\ProjectRepository;
 use App\Repository\TimesheetRepository;
@@ -45,7 +45,7 @@ class ProjectStatisticService
 {
     public function __construct(
         private ProjectRepository $projectRepository,
-        private ActivityRepository $activityRepository,
+        private WorktypeRepository $worktypeRepository,
         private TimesheetRepository $timesheetRepository,
         private EventDispatcherInterface $dispatcher,
         private UserRepository $userRepository
@@ -408,55 +408,55 @@ class ProjectStatisticService
             ->addGroupBy('billable')
         ;
 
-        // fetch stats grouped by ACTIVITY for all time
+        // fetch stats grouped by WORKTYPE for all time
         $qb1 = clone $qb;
         $qb1
-            ->addSelect('IDENTITY(t.activity) as activity')
-            ->addGroupBy('t.activity')
+            ->addSelect('IDENTITY(t.worktype) as worktype')
+            ->addGroupBy('t.worktype')
         ;
 
-        /** @var array<string, ActivityStatistic> $activities */
-        $activities = [];
-        /** @var array{"duration": int, "rate": float, "internalRate": float, "count": int, "billable": bool, "activity": int} $tmp */
+        /** @var array<string, WorktypeStatistic> $worktypes */
+        $worktypes = [];
+        /** @var array{"duration": int, "rate": float, "internalRate": float, "count": int, "billable": bool, "worktype": int} $tmp */
         foreach ($qb1->getQuery()->getArrayResult() as $tmp) {
-            $activityId = $tmp['activity'];
-            if (!\array_key_exists($activityId, $activities)) {
-                $activity = new ActivityStatistic();
-                $activities[$activityId] = $activity;
+            $worktypeId = $tmp['worktype'];
+            if (!\array_key_exists($worktypeId, $worktypes)) {
+                $worktype = new WorktypeStatistic();
+                $worktypes[$worktypeId] = $worktype;
             } else {
-                $activity = $activities[$activityId];
+                $worktype = $worktypes[$worktypeId];
             }
 
-            $activity->setRate($activity->getRate() + $tmp['rate']);
-            $activity->setDuration($activity->getDuration() + $tmp['duration']);
-            $activity->setInternalRate($activity->getInternalRate() + $tmp['internalRate']);
-            $activity->setCounter($activity->getCounter() + $tmp['count']);
+            $worktype->setRate($worktype->getRate() + $tmp['rate']);
+            $worktype->setDuration($worktype->getDuration() + $tmp['duration']);
+            $worktype->setInternalRate($worktype->getInternalRate() + $tmp['internalRate']);
+            $worktype->setCounter($worktype->getCounter() + $tmp['count']);
 
             if ($tmp['billable']) {
-                $activity->setDurationBillable($activity->getDurationBillable() + $tmp['duration']);
-                $activity->setRateBillable($activity->getRateBillable() + $tmp['rate']);
-                $activity->setInternalRateBillable($activity->getInternalRateBillable() + $tmp['internalRate']);
+                $worktype->setDurationBillable($worktype->getDurationBillable() + $tmp['duration']);
+                $worktype->setRateBillable($worktype->getRateBillable() + $tmp['rate']);
+                $worktype->setInternalRateBillable($worktype->getInternalRateBillable() + $tmp['internalRate']);
             }
         }
 
-        /** @var array<string, Activity> $activityIdToActivity */
-        $activityIdToActivity = [];
+        /** @var array<string, Worktype> $worktypeIdToWorktype */
+        $worktypeIdToWorktype = [];
 
-        if (\count($activities) > 0) {
-            // prepare activities for later use
-            $qbActivity = $this->activityRepository->createQueryBuilder('a');
-            $qbActivity->select('a')->where($qbActivity->expr()->in('a.id', array_keys($activities)));
+        if (\count($worktypes) > 0) {
+            // prepare worktypes for later use
+            $qbWorktype = $this->worktypeRepository->createQueryBuilder('a');
+            $qbWorktype->select('a')->where($qbWorktype->expr()->in('a.id', array_keys($worktypes)));
 
-            /** @var array<int, Activity> $activityResults */
-            $activityResults = $qbActivity->getQuery()->getResult();
-            foreach ($activityResults as $item) {
-                $activityIdToActivity[$item->getId()] = $item;
+            /** @var array<int, Worktype> $worktypeResults */
+            $worktypeResults = $qbWorktype->getQuery()->getResult();
+            foreach ($worktypeResults as $item) {
+                $worktypeIdToWorktype[$item->getId()] = $item;
             }
         }
 
-        foreach ($activities as $activityId => $activity) {
-            $activity->setActivity($activityIdToActivity[$activityId]);
-            $model->addActivity($activity);
+        foreach ($worktypes as $worktypeId => $worktype) {
+            $worktype->setWorktype($worktypeIdToWorktype[$worktypeId]);
+            $model->addWorktype($worktype);
         }
         // ---------------------------------------------------
 
@@ -567,50 +567,50 @@ class ProjectStatisticService
             }
         }
 
-        /** @var array<string, array<string, ActivityStatistic>> $yearActivities */
-        $yearActivities = [];
+        /** @var array<string, array<string, WorktypeStatistic>> $yearWorktypes */
+        $yearWorktypes = [];
         foreach ($years as $yearName => $yearStat) {
-            // fetch yearly stats grouped by ACTIVITY and YEAR
+            // fetch yearly stats grouped by WORKTYPE and YEAR
             $qb2 = clone $qb;
             $qb2
-                ->addSelect('IDENTITY(t.activity) as activity')
+                ->addSelect('IDENTITY(t.worktype) as worktype')
                 ->addSelect('YEAR(t.date) as year')
                 ->andWhere('YEAR(t.date) = :year')
                 ->setParameter('year', $yearName)
                 ->addGroupBy('year')
-                ->addGroupBy('t.activity')
+                ->addGroupBy('t.worktype')
             ;
 
-            /** @var array<int, array{"duration": int, "rate": float, "internalRate": float, "count": int, "billable": bool, "activity": int, "year": int}> $statsTmp */
+            /** @var array<int, array{"duration": int, "rate": float, "internalRate": float, "count": int, "billable": bool, "worktype": int, "year": int}> $statsTmp */
             $statsTmp = $qb2->getQuery()->getArrayResult();
             foreach ($statsTmp as $tmp) {
-                $activityId = $tmp['activity'];
-                if (!\array_key_exists($yearName, $yearActivities)) {
-                    $yearActivities[$yearName] = [];
+                $worktypeId = $tmp['worktype'];
+                if (!\array_key_exists($yearName, $yearWorktypes)) {
+                    $yearWorktypes[$yearName] = [];
                 }
-                if (!\array_key_exists($activityId, $yearActivities[$yearName])) {
-                    $activity = new ActivityStatistic();
-                    $activity->setActivity($activityIdToActivity[$activityId]);
-                    $yearActivities[$yearName][$activityId] = $activity;
+                if (!\array_key_exists($worktypeId, $yearWorktypes[$yearName])) {
+                    $worktype = new WorktypeStatistic();
+                    $worktype->setWorktype($worktypeIdToWorktype[$worktypeId]);
+                    $yearWorktypes[$yearName][$worktypeId] = $worktype;
                 } else {
-                    $activity = $yearActivities[$yearName][$activityId];
+                    $worktype = $yearWorktypes[$yearName][$worktypeId];
                 }
-                $activity->setRate($activity->getRate() + $tmp['rate']);
-                $activity->setDuration($activity->getDuration() + $tmp['duration']);
-                $activity->setInternalRate($activity->getInternalRate() + $tmp['internalRate']);
-                $activity->setCounter($activity->getCounter() + $tmp['count']);
+                $worktype->setRate($worktype->getRate() + $tmp['rate']);
+                $worktype->setDuration($worktype->getDuration() + $tmp['duration']);
+                $worktype->setInternalRate($worktype->getInternalRate() + $tmp['internalRate']);
+                $worktype->setCounter($worktype->getCounter() + $tmp['count']);
 
                 if ($tmp['billable']) {
-                    $activity->setDurationBillable($activity->getDurationBillable() + $tmp['duration']);
-                    $activity->setRateBillable($activity->getRateBillable() + $tmp['rate']);
-                    $activity->setInternalRateBillable($activity->getInternalRateBillable() + $tmp['internalRate']);
+                    $worktype->setDurationBillable($worktype->getDurationBillable() + $tmp['duration']);
+                    $worktype->setRateBillable($worktype->getRateBillable() + $tmp['rate']);
+                    $worktype->setInternalRateBillable($worktype->getInternalRateBillable() + $tmp['internalRate']);
                 }
             }
         }
 
-        foreach ($yearActivities as $year => $yearlyActivities) {
-            foreach ($yearlyActivities as $activityId => $activityStatistic) {
-                $model->addYearActivity($year, $activityStatistic);
+        foreach ($yearWorktypes as $year => $yearlyWorktypes) {
+            foreach ($yearlyWorktypes as $worktypeId => $worktypeStatistic) {
+                $model->addYearWorktype($year, $worktypeStatistic);
             }
         }
 

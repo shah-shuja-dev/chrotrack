@@ -66,8 +66,8 @@
         <source>An equal username is already used.</source>
         <target>Já existe um nome de usuário igual em uso.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>Uma atividade precisa ser selecionada.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

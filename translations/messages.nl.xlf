@@ -123,8 +123,8 @@
         <source>projects</source>
         <target>Projecten</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Activiteiten</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -213,8 +213,8 @@
         <source>timeBudget</source>
         <target state="translated">Tijdsbegroting</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Activiteit</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -590,8 +590,8 @@
         <source>stats.userTotal</source>
         <target>Gebruikers</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Activiteiten</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -777,14 +777,14 @@
         <target>Gemaakt op %date% met %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target state="translated">Uw actieve tijdsmetingen</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Herstart een van uw laatste activiteiten</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1366,12 +1366,12 @@
         <source>status.closed</source>
         <target state="translated">Voltooid</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Als de instelling uit staat, kunnen tijden alleen worden vastgelegd met projectspecifieke activiteiten.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Als u geen project selecteert, dan wordt deze activiteit globaal, en kan het gebruikt worden met elk project. Als u een project kiest, dan kan deze activiteit alleen met dat project gebruikt worden. Deze instelling kan later niet veranderd worden.</target>
       </trans-unit>
       <trans-unit id="5NugIxO" resname="includeWithBudget">
@@ -1442,8 +1442,8 @@
         <source>extended_settings</source>
         <target state="translated">Uitgebreide instellingen</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Zonder activiteit</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">
@@ -1466,8 +1466,8 @@
         <source>time</source>
         <target state="translated">Tijd</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Globale activiteiten toestaan</target>
       </trans-unit>
       <trans-unit id="JmkKf48" resname="user.language.help">

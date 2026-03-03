@@ -49,7 +49,7 @@ interface ExportableItem
      */
     public function getAmount(): float;
 
-    public function getActivity(): ?Activity;
+    public function getWorktype(): ?Worktype;
 
     public function getProject(): ?Project;
 

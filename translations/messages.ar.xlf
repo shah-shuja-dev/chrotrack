@@ -91,8 +91,8 @@
         <source>projects</source>
         <target>المشاريع</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>أنشطة</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -157,8 +157,8 @@
         <source>budget</source>
         <target>الميزانية</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>النشاط</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -455,8 +455,8 @@
         <source>stats.userTotal</source>
         <target>عدد المستخدمين</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>عدد الأنشطة</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -567,7 +567,7 @@
         <target>حساب البنك</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
         <source>timesheet.start</source>
@@ -1096,8 +1096,8 @@
         <source>preview.skipped_rows</source>
         <target state="translated">معاينة تم تجاوزها من %rows% صفوف أكثر …</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">العودة لمواصلة إحدى نشاطاتك الحديثة</target>
       </trans-unit>
       <trans-unit id="_DDecAV" resname="entryState.exported">
@@ -1188,8 +1188,8 @@
         <source>about.title</source>
         <target>حول ChroTrack</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">السماح بالأنشطة العالمية</target>
       </trans-unit>
       <trans-unit id="LDsHBXd" resname="modal.columns.label">
@@ -1320,8 +1320,8 @@
         <source>api_password.missing_title</source>
         <target state="translated">لا يمكن استخدام واجهة برمجة التطبيقات</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">بدون نشاط</target>
       </trans-unit>
       <trans-unit id="dru_Thv" resname="please_choose">

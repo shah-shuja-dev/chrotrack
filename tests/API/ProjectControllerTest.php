@@ -326,7 +326,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         self::assertEquals('2019-02-01', $result['start']);
         self::assertEquals('2020-02-08', $result['end']);
         self::assertEquals('1234567890/WXYZ/SUBPROJECT/1234/CONTRACT/EMPLOYEE1', $result['orderNumber']);
-        self::assertFalse($result['globalActivities']);
+        self::assertFalse($result['globalWorktypes']);
         self::assertFalse($result['billable']);
         self::assertFalse($result['visible']);
     }
@@ -337,7 +337,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         $data = [
             'name' => 'foo',
             'customer' => 1,
-            'globalActivities' => true,
+            'globalWorktypes' => true,
             'billable' => 1,
             'visible' => '',
         ];
@@ -349,7 +349,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         self::assertApiResponseTypeStructure('ProjectEntity', $result);
         $this->assertNotEmpty($result['id']);
         self::assertEquals('foo', $result['name']);
-        self::assertTrue($result['globalActivities']);
+        self::assertTrue($result['globalWorktypes']);
         self::assertTrue($result['billable']);
         self::assertTrue($result['visible']);
     }
@@ -360,7 +360,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         $data = [
             'name' => 'foo',
             'customer' => 1,
-            'globalActivities' => false,
+            'globalWorktypes' => false,
             'billable' => false,
             'visible' => false,
         ];
@@ -372,7 +372,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         self::assertApiResponseTypeStructure('ProjectEntity', $result);
         $this->assertNotEmpty($result['id']);
         self::assertEquals('foo', $result['name']);
-        self::assertFalse($result['globalActivities']);
+        self::assertFalse($result['globalWorktypes']);
         self::assertFalse($result['billable']);
         self::assertFalse($result['visible']);
     }
@@ -383,7 +383,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         $data = [
             'name' => 'foo',
             'customer' => 1,
-            'globalActivities' => true,
+            'globalWorktypes' => true,
             'billable' => true,
             'visible' => true,
         ];
@@ -395,7 +395,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         self::assertApiResponseTypeStructure('ProjectEntity', $result);
         $this->assertNotEmpty($result['id']);
         self::assertEquals('foo', $result['name']);
-        self::assertTrue($result['globalActivities']);
+        self::assertTrue($result['globalWorktypes']);
         self::assertTrue($result['billable']);
         self::assertTrue($result['visible']);
     }
@@ -415,7 +415,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         self::assertApiResponseTypeStructure('ProjectEntity', $result);
         $this->assertNotEmpty($result['id']);
         self::assertEquals('foo', $result['name']);
-        self::assertFalse($result['globalActivities']);
+        self::assertFalse($result['globalWorktypes']);
         self::assertFalse($result['billable']);
         self::assertFalse($result['visible']);
     }
@@ -482,7 +482,7 @@ class ProjectControllerTest extends APIControllerBaseTest
         $this->assertApiResponseAccessDenied($response, 'User cannot update project');
     }
 
-    public function testPatchActionWithUnknownActivity()
+    public function testPatchActionWithUnknownWorktype()
     {
         $this->assertEntityNotFoundForPatch(User::ROLE_USER, '/api/projects/255', []);
     }

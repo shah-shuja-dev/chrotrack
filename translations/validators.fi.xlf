@@ -54,8 +54,8 @@
         <source>An equal email is already used.</source>
         <target state="translated">Yhtäläinen sähköposti on jo käytössä.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Toiminta on valittava.</target>
       </trans-unit>
       <trans-unit id="Jz1y3yB" resname="Duration cannot be zero.">

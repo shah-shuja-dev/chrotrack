@@ -111,8 +111,8 @@
         <source>projects</source>
         <target>Projekty</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Aktivity</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -197,8 +197,8 @@
         <source>timeBudget</source>
         <target>Hodinový rozpočet</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktivity</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -562,8 +562,8 @@
         <source>stats.userTotal</source>
         <target>Uživatel</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Činnosti</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -721,14 +721,14 @@
         <target>Vytvořeno %date% s %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Vaše aktivní měření času</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Restartujte jednu z vašich posledních aktivit</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1198,8 +1198,8 @@
         <source>about.title</source>
         <target>O ChroTrack</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Povolit všeobecné aktivity</target>
       </trans-unit>
       <trans-unit id="mjKOAgQ" resname="skin.light">
@@ -1422,20 +1422,20 @@
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">Faktury pro tohoto klienta jsou ve výchozím nastavení generovány pomocí této šablony. V případě potřeby ji lze během generování faktury změnit.</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Bez aktivity</target>
       </trans-unit>
       <trans-unit id="HF70hZq" resname="status.closed">
         <source>status.closed</source>
         <target state="translated">Dokončeno</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Pokud si nevyberete projekt, tato aktivita se stane globální a lze ji kombinovat s jakýmkoli projektem. Pokud projekt vyberete, lze tuto aktivitu použít pouze s tímto projektem. Toto nastavení nelze později změnit.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Pokud je toto nastavení vypnuto, časy lze zaznamenávat pouze u činností specifických pro projekt.</target>
       </trans-unit>
       <trans-unit id="5kFod8o" resname="team.configure_teamlead.help">

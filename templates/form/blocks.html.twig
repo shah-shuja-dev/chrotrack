@@ -37,7 +37,7 @@
             {{ form_row(form.project) }}
         </td>
         <td>
-            {{ form_row(form.activity) }}
+            {{ form_row(form.worktype) }}
         </td>
         {% for timesheet in form.timesheets %}
             <td class="text-center{% if timesheet.vars.data.begin is weekend %} weekend{% endif %}{% if timesheet.vars.data.begin is today %} today{% endif %}">

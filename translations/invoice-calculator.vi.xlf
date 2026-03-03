@@ -18,8 +18,8 @@
         <source>user</source>
         <target>Người dùng: một mục nhập cho mỗi người dùng</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Hoạt động: một mục nhập cho mỗi hoạt động</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

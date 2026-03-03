@@ -258,8 +258,8 @@
         <source>timesheet.rules.break_warning_duration</source>
         <target>Durata massima di una registrazione della scheda attività in minuti prima che venga visualizzato un «avviso di pausa» (0 = disattivato)</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>Numero di voci riprese dalle settimane precedenti</target>
       </trans-unit>
       <trans-unit id="winWMI1" resname="calendar.title_pattern">

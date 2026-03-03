@@ -92,7 +92,7 @@ abstract class TimesheetAbstractController extends AbstractController
 
         $table->addColumn('customer', ['class' => 'd-none d-md-table-cell']);
         $table->addColumn('project', ['class' => 'd-none d-lg-table-cell']);
-        $table->addColumn('activity', ['class' => 'd-none d-xl-table-cell']);
+        $table->addColumn('worktype', ['class' => 'd-none d-xl-table-cell']);
         $table->addColumn('description', ['class' => 'd-none']);
         $table->addColumn('tags', ['class' => 'd-none badges', 'orderBy' => false]);
 
@@ -291,8 +291,8 @@ abstract class TimesheetAbstractController extends AbstractController
                     $timesheet->addTag($tag);
                     $execute = true;
                 }
-                if (null !== $dto->getActivity()) {
-                    $timesheet->setActivity($dto->getActivity());
+                if (null !== $dto->getWorktype()) {
+                    $timesheet->setWorktype($dto->getWorktype());
                     $execute = true;
                 }
                 if (null !== $dto->getProject()) {
@@ -440,7 +440,7 @@ abstract class TimesheetAbstractController extends AbstractController
             'duration_minutes' => $this->configuration->getTimesheetIncrementDuration(),
             'timezone' => $this->getDateTimeFactory()->getTimezone(),
             'customer' => true,
-            'create_activity' => $this->isGranted('create_activity'),
+            'create_worktype' => $this->isGranted('create_worktype'),
         ]);
     }
 
@@ -462,7 +462,7 @@ abstract class TimesheetAbstractController extends AbstractController
             'include_exported' => $this->isGranted('edit_export', $entry),
             'include_billable' => $this->isGranted('edit_billable', $entry),
             'include_user' => $this->includeUserInForms('edit'),
-            'create_activity' => $this->isGranted('create_activity'),
+            'create_worktype' => $this->isGranted('create_worktype'),
             'allow_begin_datetime' => $mode->canEditBegin(),
             'allow_end_datetime' => $mode->canEditEnd(),
             'allow_duration' => $mode->canEditDuration(),

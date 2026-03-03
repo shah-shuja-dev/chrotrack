@@ -9,7 +9,7 @@
 
 namespace App\Repository\Query;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
@@ -18,9 +18,9 @@ use App\Entity\User;
 abstract class BaseFormTypeQuery
 {
     /**
-     * @var array<Activity|int>
+     * @var array<Worktype|int>
      */
-    private array $activities = [];
+    private array $worktypes = [];
     /**
      * @var array<Project|int>
      */
@@ -35,30 +35,30 @@ abstract class BaseFormTypeQuery
      */
     private array $teams = [];
 
-    public function addActivity(Activity|int $activity): void
+    public function addWorktype(Worktype|int $worktype): void
     {
-        $this->activities[] = $activity;
+        $this->worktypes[] = $worktype;
     }
 
     /**
-     * @param array<Activity|int> $activities
+     * @param array<Worktype|int> $worktypes
      */
-    public function setActivities(array $activities): void
+    public function setWorktypes(array $worktypes): void
     {
-        $this->activities = $activities;
+        $this->worktypes = $worktypes;
     }
 
     /**
-     * @return array<Activity|int>
+     * @return array<Worktype|int>
      */
-    public function getActivities(): array
+    public function getWorktypes(): array
     {
-        return $this->activities;
+        return $this->worktypes;
     }
 
-    public function hasActivities(): bool
+    public function hasWorktypes(): bool
     {
-        return \count($this->activities) > 0;
+        return \count($this->worktypes) > 0;
     }
 
     public function addProject(Project|int $project): void

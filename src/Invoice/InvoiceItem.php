@@ -9,7 +9,7 @@
 
 namespace App\Invoice;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\User;
 use DateTime;
@@ -26,7 +26,7 @@ final class InvoiceItem
     private ?DateTime $begin = null;
     private ?DateTime $end = null;
     private ?User $user = null;
-    private ?Activity $activity = null;
+    private ?Worktype $worktype = null;
     private ?Project $project = null;
     /** @var array<string, mixed> */
     private array $additionalFields = [];
@@ -61,14 +61,14 @@ final class InvoiceItem
         return $default;
     }
 
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        return $this->activity;
+        return $this->worktype;
     }
 
-    public function setActivity(?Activity $activity): InvoiceItem
+    public function setWorktype(?Worktype $worktype): InvoiceItem
     {
-        $this->activity = $activity;
+        $this->worktype = $worktype;
 
         return $this;
     }

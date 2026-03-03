@@ -9,10 +9,10 @@
 
 namespace App\Form;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
-use App\Form\Type\ActivityType;
+use App\Form\Type\WorktypeType;
 use App\Form\Type\CustomerType;
 use App\Form\Type\ProjectType;
 use App\Repository\ProjectRepository;
@@ -22,9 +22,9 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 
 /**
- * Helper functions to manage dependent customer-project-activity fields.
+ * Helper functions to manage dependent customer-project-worktype fields.
  *
- * If you always want to show the list of all available projects/activities, use the form types directly.
+ * If you always want to show the list of all available projects/worktypes, use the form types directly.
  */
 trait FormTrait
 {
@@ -45,7 +45,7 @@ trait FormTrait
     {
         $options = array_merge([
             'placeholder' => '',
-            'activity_enabled' => true,
+            'worktype_enabled' => true,
             'query_builder_for_user' => true,
             'join_customer' => true
         ], $options);
@@ -103,16 +103,16 @@ trait FormTrait
         );
     }
 
-    protected function addActivity(FormBuilderInterface $builder, ?Activity $activity = null, ?Project $project = null, array $options = []): void
+    protected function addWorktype(FormBuilderInterface $builder, ?Worktype $worktype = null, ?Project $project = null, array $options = []): void
     {
         $options = array_merge(['placeholder' => '', 'query_builder_for_user' => true], $options);
 
         $options['projects'] = $project;
-        $options['activities'] = $activity;
+        $options['worktypes'] = $worktype;
 
-        $builder->add('activity', ActivityType::class, $options);
+        $builder->add('worktype', WorktypeType::class, $options);
 
-        // replaces the activity select after submission, to make sure only activities for the selected project are displayed
+        // replaces the worktype select after submission, to make sure only worktypes for the selected project are displayed
         $builder->addEventListener(
             FormEvents::PRE_SUBMIT,
             function (FormEvent $event) use ($options) {
@@ -125,7 +125,7 @@ trait FormTrait
 
                 $options['projects'] = $data['project'];
 
-                $event->getForm()->add('activity', ActivityType::class, $options);
+                $event->getForm()->add('worktype', WorktypeType::class, $options);
             }
         );
     }

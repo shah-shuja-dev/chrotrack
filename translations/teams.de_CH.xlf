@@ -2,8 +2,8 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file source-language="en" target-language="de-CH" datatype="plaintext" original="teams.en.xlf">
     <body>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">Die Aktivität hat eingeschränkten Zugriff, da Teamberechtigungen für das Projekt und/oder den Kunden festgelegt sind.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">

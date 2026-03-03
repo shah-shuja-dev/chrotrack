@@ -16,7 +16,7 @@ use Doctrine\DBAL\Schema\Schema;
 
 /**
  * Adding hourly_rate and fixed_rate to:
- * - Activities
+ * - Worktypes
  * - Projects
  * - Customer
  */
@@ -24,8 +24,8 @@ final class Version20180905190737 extends AbstractMigration
 {
     public function up(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE chrotrack_activities ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
-        $this->addSql('ALTER TABLE chrotrack_activities ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
+        $this->addSql('ALTER TABLE chrotrack_worktypes ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
+        $this->addSql('ALTER TABLE chrotrack_worktypes ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
 
         $this->addSql('ALTER TABLE chrotrack_projects ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
         $this->addSql('ALTER TABLE chrotrack_projects ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
@@ -44,8 +44,8 @@ final class Version20180905190737 extends AbstractMigration
         $project->dropColumn('hourly_rate');
         $project->dropColumn('fixed_rate');
 
-        $activity = $schema->getTable('chrotrack_activities');
-        $activity->dropColumn('hourly_rate');
-        $activity->dropColumn('fixed_rate');
+        $worktype = $schema->getTable('chrotrack_worktypes');
+        $worktype->dropColumn('hourly_rate');
+        $worktype->dropColumn('fixed_rate');
     }
 }

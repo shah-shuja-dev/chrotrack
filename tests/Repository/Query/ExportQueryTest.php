@@ -29,7 +29,7 @@ class ExportQueryTest extends TimesheetQueryTest
         $this->assertUser($sut);
         $this->assertCustomer($sut);
         $this->assertProject($sut);
-        $this->assertActivity($sut);
+        $this->assertWorktype($sut);
         $this->assertStateWith($sut, ExportQuery::STATE_STOPPED);
         $this->assertExportedWith($sut, ExportQuery::STATE_NOT_EXPORTED);
         $this->assertRenderer($sut);

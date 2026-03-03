@@ -9,7 +9,7 @@
 
 namespace App\Tests\Invoice\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
@@ -44,9 +44,9 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $project = new Project();
         $project->setName('sdfsdf');
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
@@ -54,7 +54,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(293.27)
             ->setHourlyRate(293.27)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -68,7 +68,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(32.59)
             ->setHourlyRate(293.27)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -81,7 +81,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(146.64)
             ->setHourlyRate(293.27)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -90,7 +90,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $entries = [$timesheet, $timesheet2, $timesheet3];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
 
         $model = (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
         $model->addEntries($entries);
@@ -108,7 +108,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
 
         /** @var InvoiceItem $result */
         $result = $sut->getEntries()[0];
-        $this->assertEquals('activity description', $result->getDescription());
+        $this->assertEquals('worktype description', $result->getDescription());
         $this->assertEquals(293.27, $result->getHourlyRate());
         $this->assertNull($result->getFixedRate());
         $this->assertEquals(472.5, $result->getRate());
@@ -126,9 +126,9 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $project = new Project();
         $project->setName('sdfsdf');
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
@@ -136,7 +136,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(293.27)
             ->setHourlyRate(293.27)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -148,7 +148,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(84)
             ->setHourlyRate(756.00)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -160,7 +160,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setRate(111.11)
             ->setHourlyRate(222.22)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -169,7 +169,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $entries = [$timesheet, $timesheet2, $timesheet3];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
 
         $model = (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
         $model->addEntries($entries);
@@ -187,7 +187,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
 
         /** @var InvoiceItem $result */
         $result = $sut->getEntries()[0];
-        $this->assertEquals('activity description', $result->getDescription());
+        $this->assertEquals('worktype description', $result->getDescription());
         $this->assertEquals(488.38, $result->getHourlyRate());
         $this->assertEquals(488.38, $result->getFixedRate());
         $this->assertEquals(488.38, $result->getRate());
@@ -204,16 +204,16 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $project = new Project();
         $project->setName('sdfsdf');
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -225,7 +225,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setFixedRate(84)
             ->setRate(84)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -236,7 +236,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(1800)
             ->setRate(111.11)
             ->setUser(new User())
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -245,7 +245,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
         $entries = [$timesheet, $timesheet2, $timesheet3];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
 
         $model = (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
         $model->addEntries($entries);
@@ -263,7 +263,7 @@ class ShortInvoiceCalculatorTest extends AbstractCalculatorTest
 
         /** @var InvoiceItem $result */
         $result = $sut->getEntries()[0];
-        $this->assertEquals('activity description', $result->getDescription());
+        $this->assertEquals('worktype description', $result->getDescription());
         $this->assertEquals(488.38, $result->getHourlyRate());
         $this->assertEquals(488.38, $result->getRate());
         $this->assertEquals(5800, $result->getDuration());

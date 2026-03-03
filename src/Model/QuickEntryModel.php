@@ -9,7 +9,7 @@
 
 namespace App\Model;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 use App\Entity\User;
@@ -25,7 +25,7 @@ class QuickEntryModel
      */
     private array $timesheets = [];
 
-    public function __construct(private ?User $user = null, private ?Project $project = null, private ?Activity $activity = null)
+    public function __construct(private ?User $user = null, private ?Project $project = null, private ?Worktype $worktype = null)
     {
     }
 
@@ -54,14 +54,14 @@ class QuickEntryModel
         $this->project = $project;
     }
 
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        return $this->activity;
+        return $this->worktype;
     }
 
-    public function setActivity(?Activity $activity): void
+    public function setWorktype(?Worktype $worktype): void
     {
-        $this->activity = $activity;
+        $this->worktype = $worktype;
     }
 
     public function hasExistingTimesheet(): bool

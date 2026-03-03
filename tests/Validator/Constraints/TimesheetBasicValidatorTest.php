@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -34,7 +34,7 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
 
     protected function createMyValidator(): TimesheetBasicValidator
     {
-        $configuration = SystemConfigurationFactory::createStub(['timesheet' => ['rules' => ['require_activity' => true]]]);
+        $configuration = SystemConfigurationFactory::createStub(['timesheet' => ['rules' => ['require_worktype' => true]]]);
 
         return new TimesheetBasicValidator($configuration);
     }
@@ -61,9 +61,9 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
         $this->buildViolation('You must submit a begin date.')
             ->atPath('property.path.begin_date')
             ->setCode(TimesheetBasic::MISSING_BEGIN_ERROR)
-            ->buildNextViolation('An activity needs to be selected.')
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetBasic::MISSING_ACTIVITY_ERROR)
+            ->buildNextViolation('An worktype needs to be selected.')
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetBasic::MISSING_WORKTYPE_ERROR)
             ->buildNextViolation('A project needs to be selected.')
             ->atPath('property.path.project')
             ->setCode(TimesheetBasic::MISSING_PROJECT_ERROR)
@@ -79,9 +79,9 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate($timesheet, new TimesheetBasic(['message' => 'myMessage']));
 
         $this
-            ->buildViolation('An activity needs to be selected.')
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetBasic::MISSING_ACTIVITY_ERROR)
+            ->buildViolation('An worktype needs to be selected.')
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetBasic::MISSING_WORKTYPE_ERROR)
             ->buildNextViolation('A project needs to be selected.')
             ->atPath('property.path.project')
             ->setCode(TimesheetBasic::MISSING_PROJECT_ERROR)
@@ -108,9 +108,9 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
         $this->buildViolation('End date must not be earlier then start date.')
             ->atPath('property.path.end_date')
             ->setCode(TimesheetBasic::END_BEFORE_BEGIN_ERROR)
-            ->buildNextViolation('An activity needs to be selected.')
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetBasic::MISSING_ACTIVITY_ERROR)
+            ->buildNextViolation('An worktype needs to be selected.')
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetBasic::MISSING_WORKTYPE_ERROR)
             ->buildNextViolation('A project needs to be selected.')
             ->atPath('property.path.project')
             ->setCode(TimesheetBasic::MISSING_PROJECT_ERROR)
@@ -121,25 +121,25 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
     {
         $end = new \DateTime('-1 hour');
         $begin = new \DateTime('-10 hour');
-        $activity = new Activity();
+        $worktype = new Worktype();
         $project1 = new Project();
         $project2 = new Project();
         $project2->setCustomer(new Customer('foo'));
-        $activity->setProject($project1);
+        $worktype->setProject($project1);
 
         $timesheet = new Timesheet();
         $timesheet
             ->setBegin($begin)
             ->setEnd($end)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project2)
         ;
 
         $this->validator->validate($timesheet, new TimesheetBasic(['message' => 'myMessage']));
 
-        $this->buildViolation('Project mismatch, project specific activity and timesheet project are different.')
+        $this->buildViolation('Project mismatch, project specific worktype and timesheet project are different.')
             ->atPath('property.path.project')
-            ->setCode(TimesheetBasic::ACTIVITY_PROJECT_MISMATCH_ERROR)
+            ->setCode(TimesheetBasic::WORKTYPE_PROJECT_MISMATCH_ERROR)
             ->assertRaised();
     }
 
@@ -185,7 +185,7 @@ class TimesheetBasicValidatorTest extends ConstraintValidatorTestCase
         $project->setCustomer($customer);
 
         $timesheet->setProject($project);
-        $timesheet->setActivity(new Activity());
+        $timesheet->setWorktype(new Worktype());
 
         $this->validator->validate($timesheet, new TimesheetBasic(['message' => 'myMessage']));
 

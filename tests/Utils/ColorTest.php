@@ -10,7 +10,7 @@
 namespace App\Tests\Utils;
 
 use App\Constants;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -26,11 +26,11 @@ class ColorTest extends TestCase
     {
         $sut = new Color();
 
-        $globalActivity = new Activity();
-        self::assertNull($sut->getColor($globalActivity));
+        $globalWorktype = new Worktype();
+        self::assertNull($sut->getColor($globalWorktype));
 
-        $globalActivity->setColor('#000001');
-        self::assertEquals('#000001', $sut->getColor($globalActivity));
+        $globalWorktype->setColor('#000001');
+        self::assertEquals('#000001', $sut->getColor($globalWorktype));
 
         $customer = new Customer('foo');
         self::assertNull($sut->getColor($customer));
@@ -47,29 +47,29 @@ class ColorTest extends TestCase
         $project->setColor('#000003');
         self::assertEquals('#000003', $sut->getColor($project));
 
-        $activity = new Activity();
-        self::assertNull($sut->getColor($activity));
+        $worktype = new Worktype();
+        self::assertNull($sut->getColor($worktype));
 
         $timesheet = new Timesheet();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project);
         self::assertEquals('#000003', $sut->getColor($timesheet));
         self::assertEquals('#000003', $sut->getTimesheetColor($timesheet));
 
-        $activity->setProject($project);
-        self::assertEquals('#000003', $sut->getColor($activity));
+        $worktype->setProject($project);
+        self::assertEquals('#000003', $sut->getColor($worktype));
 
         $timesheet = new Timesheet();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project);
         self::assertEquals('#000003', $sut->getColor($timesheet));
         self::assertEquals('#000003', $sut->getTimesheetColor($timesheet));
 
-        $activity->setColor('#000002');
-        self::assertEquals('#000002', $sut->getColor($activity));
+        $worktype->setColor('#000002');
+        self::assertEquals('#000002', $sut->getColor($worktype));
 
         $timesheet = new Timesheet();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project);
         self::assertEquals('#000002', $sut->getColor($timesheet));
         self::assertEquals('#000002', $sut->getTimesheetColor($timesheet));
@@ -80,7 +80,7 @@ class ColorTest extends TestCase
         self::assertEquals(Constants::DEFAULT_COLOR, $sut->getColor($timesheet, true));
 
         $timesheet = new Timesheet();
-        $timesheet->setActivity(new Activity());
+        $timesheet->setWorktype(new Worktype());
         $project = new Project();
         $customer = new Customer('foo');
         $customer->setColor('#123456');

@@ -48,7 +48,7 @@
       </trans-unit>
       <trans-unit id="8RaUHlW" resname="report_customer_monthly_projects">
         <source>report_customer_monthly_projects</source>
-        <target>Projects by month, activity and user</target>
+        <target>Projects by month, worktype and user</target>
       </trans-unit>
     </body>
   </file>

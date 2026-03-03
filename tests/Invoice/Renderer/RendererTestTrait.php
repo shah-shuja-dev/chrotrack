@@ -10,8 +10,8 @@
 namespace App\Tests\Invoice\Renderer;
 
 use App\Configuration\LocaleService;
-use App\Entity\Activity;
-use App\Entity\ActivityMeta;
+use App\Entity\Worktype;
+use App\Entity\WorktypeMeta;
 use App\Entity\Customer;
 use App\Entity\CustomerMeta;
 use App\Entity\InvoiceTemplate;
@@ -102,16 +102,16 @@ trait RendererTestTrait
         $project->method('getMetaFields')->willReturn(new ArrayCollection([$pMeta]));
         $project->method('getVisibleMetaFields')->willReturn([$pMeta]);
 
-        $aMeta = new ActivityMeta();
-        $aMeta->setName('foo-activity');
-        $aMeta->setValue('bar-activity');
+        $aMeta = new WorktypeMeta();
+        $aMeta->setName('foo-worktype');
+        $aMeta->setValue('bar-worktype');
         $aMeta->setIsVisible(true);
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(0);
-        $activity->method('getName')->willReturn('activity description');
-        $activity->method('getProject')->willReturn($project);
-        $activity->method('getMetaFields')->willReturn(new ArrayCollection([$aMeta]));
-        $activity->method('getVisibleMetaFields')->willReturn([$aMeta]);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(0);
+        $worktype->method('getName')->willReturn('worktype description');
+        $worktype->method('getProject')->willReturn($project);
+        $worktype->method('getMetaFields')->willReturn(new ArrayCollection([$aMeta]));
+        $worktype->method('getVisibleMetaFields')->willReturn([$aMeta]);
 
         $pMeta2 = new ProjectMeta();
         $pMeta2->setName('foo-project')->setValue('bar-project2')->setIsVisible(true);
@@ -122,16 +122,16 @@ trait RendererTestTrait
         $project2->method('getMetaFields')->willReturn(new ArrayCollection([$pMeta2]));
         $project2->method('getVisibleMetaFields')->willReturn([$pMeta2]);
 
-        $aMeta2 = new ActivityMeta();
-        $aMeta2->setName('foo-activity');
-        $aMeta2->setValue('bar-activity2');
+        $aMeta2 = new WorktypeMeta();
+        $aMeta2->setName('foo-worktype');
+        $aMeta2->setValue('bar-worktype2');
         $aMeta2->setIsVisible(true);
-        $activity2 = $this->createMock(Activity::class);
-        $activity2->method('getId')->willReturn(1);
-        $activity2->method('getName')->willReturn('activity 1 description');
-        $activity2->method('getProject')->willReturn($project2);
-        $activity2->method('getMetaFields')->willReturn(new ArrayCollection([$aMeta2]));
-        $activity2->method('getVisibleMetaFields')->willReturn([$aMeta2]);
+        $worktype2 = $this->createMock(Worktype::class);
+        $worktype2->method('getId')->willReturn(1);
+        $worktype2->method('getName')->willReturn('worktype 1 description');
+        $worktype2->method('getProject')->willReturn($project2);
+        $worktype2->method('getMetaFields')->willReturn(new ArrayCollection([$aMeta2]));
+        $worktype2->method('getVisibleMetaFields')->willReturn([$aMeta2]);
 
         $pref1 = new UserPreference('foo', 'bar');
         $pref2 = new UserPreference('mad', 123.45);
@@ -154,7 +154,7 @@ trait RendererTestTrait
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2020-12-13 14:00:00'))
             ->setEnd(new \DateTime('2020-12-13 15:00:00'))
@@ -165,7 +165,7 @@ trait RendererTestTrait
             ->setDuration(400)
             ->setRate(84.75)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2020-08-13 14:00:00'))
             ->setEnd(new \DateTime('2020-08-13 14:06:40'))
@@ -178,7 +178,7 @@ trait RendererTestTrait
             ->setDuration(1800)
             ->setRate(111.11)
             ->setUser($user1)
-            ->setActivity($activity2)
+            ->setWorktype($worktype2)
             ->setDescription('== jhg ljhg ') // make sure that spreadsheets don't render it as formula
             ->setProject($project2)
             ->setBegin(new \DateTime('2020-08-12 18:00:00'))
@@ -191,7 +191,7 @@ trait RendererTestTrait
             ->setDuration(400)
             ->setRate(1947.99)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2020-12-13 14:00:00'))
             ->setEnd(new \DateTime('2020-12-13 14:06:40'))
@@ -216,7 +216,7 @@ trait RendererTestTrait
             ->setDuration(400)
             ->setFixedRate(84)
             ->setUser($userKevin)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2021-03-12 12:13:00'))
             ->setEnd(new \DateTime('2021-03-12 12:17:40'))
@@ -233,7 +233,7 @@ trait RendererTestTrait
         $entries = [$timesheet, $timesheet2, $timesheet3, $timesheet4, $timesheet5];
 
         $query = new InvoiceQuery();
-        $query->setActivities([$activity, $activity2]);
+        $query->setWorktypes([$worktype, $worktype2]);
         $query->setBegin(new \DateTime());
         $query->setEnd(new \DateTime());
         $query->setProjects([$project, $project2]);
@@ -290,10 +290,10 @@ trait RendererTestTrait
         $project->setCustomer($customer);
         $project->setMetaField((new ProjectMeta())->setName('foo-project')->setValue('bar-project')->setIsVisible(true));
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
-        $activity->setMetaField((new ActivityMeta())->setName('foo-activity')->setValue('bar-activity')->setIsVisible(true));
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
+        $worktype->setMetaField((new WorktypeMeta())->setName('foo-worktype')->setValue('bar-worktype')->setIsVisible(true));
 
         $pref1 = new UserPreference('foo', 'bar');
         $pref2 = new UserPreference('mad', 123.45);
@@ -309,7 +309,7 @@ trait RendererTestTrait
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2020-08-12 18:00:00'))
             ->setEnd(new \DateTime('2021-03-12 18:30:00'))
@@ -318,7 +318,7 @@ trait RendererTestTrait
         $entries = [$timesheet];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
         $query->addProject($project);
         $query->setBegin(new \DateTime());
         $query->setEnd(new \DateTime());

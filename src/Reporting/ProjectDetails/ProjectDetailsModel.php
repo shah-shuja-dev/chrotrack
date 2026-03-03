@@ -11,7 +11,7 @@ namespace App\Reporting\ProjectDetails;
 
 use App\Entity\Project;
 use App\Entity\User;
-use App\Model\ActivityStatistic;
+use App\Model\WorktypeStatistic;
 use App\Model\BudgetStatisticModel;
 use App\Model\Statistic\UserYear;
 use App\Model\Statistic\Year;
@@ -24,17 +24,17 @@ final class ProjectDetailsModel
      */
     private array $years = [];
     /**
-     * @var array<string, array<ActivityStatistic>>
+     * @var array<string, array<WorktypeStatistic>>
      */
-    private array $yearlyActivities = [];
+    private array $yearlyWorktypes = [];
     /**
      * @var array<string, array<int, UserYear>>
      */
     private array $usersMonthly = [];
     /**
-     * @var ActivityStatistic[]
+     * @var WorktypeStatistic[]
      */
-    private array $activities = [];
+    private array $worktypes = [];
     /**
      * @var BudgetStatisticModel
      */
@@ -49,35 +49,35 @@ final class ProjectDetailsModel
         return $this->project;
     }
 
-    public function addActivity(ActivityStatistic $activityStatistic): void
+    public function addWorktype(WorktypeStatistic $worktypeStatistic): void
     {
-        $this->activities[$activityStatistic->getActivity()->getId()] = $activityStatistic;
+        $this->worktypes[$worktypeStatistic->getWorktype()->getId()] = $worktypeStatistic;
     }
 
     /**
-     * @return ActivityStatistic[]
+     * @return WorktypeStatistic[]
      */
-    public function getActivities(): array
+    public function getWorktypes(): array
     {
-        return array_values($this->activities);
+        return array_values($this->worktypes);
     }
 
-    public function addYearActivity(string $year, ActivityStatistic $activityStatistic): void
+    public function addYearWorktype(string $year, WorktypeStatistic $worktypeStatistic): void
     {
-        $this->yearlyActivities[$year][] = $activityStatistic;
+        $this->yearlyWorktypes[$year][] = $worktypeStatistic;
     }
 
     /**
      * @param string $year
-     * @return ActivityStatistic[]
+     * @return WorktypeStatistic[]
      */
-    public function getYearActivities(string $year): array
+    public function getYearWorktypes(string $year): array
     {
-        if (!\array_key_exists($year, $this->yearlyActivities)) {
+        if (!\array_key_exists($year, $this->yearlyWorktypes)) {
             return [];
         }
 
-        return $this->yearlyActivities[$year];
+        return $this->yearlyWorktypes[$year];
     }
 
     /**

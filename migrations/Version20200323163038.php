@@ -26,7 +26,7 @@ final class Version20200323163038 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $schema->getTable('chrotrack_activities_rates')->addColumn('internal_rate', 'float', ['notnull' => false]);
+        $schema->getTable('chrotrack_worktypes_rates')->addColumn('internal_rate', 'float', ['notnull' => false]);
         $schema->getTable('chrotrack_projects_rates')->addColumn('internal_rate', 'float', ['notnull' => false]);
         $schema->getTable('chrotrack_customers_rates')->addColumn('internal_rate', 'float', ['notnull' => false]);
         $schema->getTable('chrotrack_timesheet')->addColumn('internal_rate', 'float', ['notnull' => false]);
@@ -35,7 +35,7 @@ final class Version20200323163038 extends AbstractMigration
     public function down(Schema $schema): void
     {
         $schema->getTable('chrotrack_timesheet')->dropColumn('internal_rate');
-        $schema->getTable('chrotrack_activities_rates')->dropColumn('internal_rate');
+        $schema->getTable('chrotrack_worktypes_rates')->dropColumn('internal_rate');
         $schema->getTable('chrotrack_projects_rates')->dropColumn('internal_rate');
         $schema->getTable('chrotrack_customers_rates')->dropColumn('internal_rate');
     }

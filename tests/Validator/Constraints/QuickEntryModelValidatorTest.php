@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 use App\Model\QuickEntryModel as QuickEntryModelEntity;
@@ -45,7 +45,7 @@ class QuickEntryModelValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate(new Timesheet(), new QuickEntryModel());
     }
 
-    public function testTriggersOnMissingProjectAndActivity()
+    public function testTriggersOnMissingProjectAndWorktype()
     {
         $model = new QuickEntryModelEntity();
         $timesheet = new Timesheet();
@@ -55,16 +55,16 @@ class QuickEntryModelValidatorTest extends ConstraintValidatorTestCase
 
         $this->validator->validate($model, new QuickEntryModel());
 
-        $this->buildViolation('An activity needs to be selected.')
-            ->atPath('property.path.activity')
-            ->setCode(QuickEntryModel::ACTIVITY_REQUIRED)
+        $this->buildViolation('An worktype needs to be selected.')
+            ->atPath('property.path.worktype')
+            ->setCode(QuickEntryModel::WORKTYPE_REQUIRED)
             ->buildNextViolation('A project needs to be selected.')
             ->atPath('property.path.project')
             ->setCode(QuickEntryModel::PROJECT_REQUIRED)
             ->assertRaised();
     }
 
-    public function testTriggersOnMissingActivity()
+    public function testTriggersOnMissingWorktype()
     {
         $model = new QuickEntryModelEntity();
         $model->setProject(new Project());
@@ -75,16 +75,16 @@ class QuickEntryModelValidatorTest extends ConstraintValidatorTestCase
 
         $this->validator->validate($model, new QuickEntryModel());
 
-        $this->buildViolation('An activity needs to be selected.')
-            ->atPath('property.path.activity')
-            ->setCode(QuickEntryModel::ACTIVITY_REQUIRED)
+        $this->buildViolation('An worktype needs to be selected.')
+            ->atPath('property.path.worktype')
+            ->setCode(QuickEntryModel::WORKTYPE_REQUIRED)
             ->assertRaised();
     }
 
     public function testTriggersOnMissingProject()
     {
         $model = new QuickEntryModelEntity();
-        $model->setActivity(new Activity());
+        $model->setWorktype(new Worktype());
         $timesheet = new Timesheet();
         $timesheet->setBegin(new \DateTime());
         $timesheet->setBegin(new \DateTime('+ 1 hour'));
@@ -110,7 +110,7 @@ class QuickEntryModelValidatorTest extends ConstraintValidatorTestCase
     public function testDoesNotTriggerOnProperlyFilled()
     {
         $model = new QuickEntryModelEntity();
-        $model->setActivity(new Activity());
+        $model->setWorktype(new Worktype());
         $model->setProject(new Project());
         $timesheet = new Timesheet();
         $timesheet->setBegin(new \DateTime());

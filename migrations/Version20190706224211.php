@@ -40,9 +40,9 @@ final class Version20190706224211 extends AbstractMigration
         $customerMeta->modifyColumn('visible', ['notnull' => true, 'default' => false]);
         $customerMeta->modifyColumn('customer_id', ['notnull' => true]);
 
-        $activityMeta = $schema->getTable('chrotrack_activities_meta');
-        $activityMeta->modifyColumn('visible', ['notnull' => true, 'default' => false]);
-        $activityMeta->modifyColumn('activity_id', ['notnull' => true]);
+        $worktypeMeta = $schema->getTable('chrotrack_worktypes_meta');
+        $worktypeMeta->modifyColumn('visible', ['notnull' => true, 'default' => false]);
+        $worktypeMeta->modifyColumn('worktype_id', ['notnull' => true]);
     }
 
     public function down(Schema $schema): void

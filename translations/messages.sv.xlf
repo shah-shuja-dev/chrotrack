@@ -111,8 +111,8 @@
         <source>projects</source>
         <target state="translated">Projekt</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target state="translated">Aktiviteter</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -189,8 +189,8 @@
         <source>timeBudget</source>
         <target>Tidsbudget</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Aktivitet</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -538,8 +538,8 @@
         <source>stats.userTotal</source>
         <target state="translated">Antal användare</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">Antal aktiviter</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -697,14 +697,14 @@
         <target state="translated">Skapad %date% med %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target state="translated">Dina aktiva tidsmätningar</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">Starta om en av dina senaste aktiviteter</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1194,8 +1194,8 @@
         <source>automatic</source>
         <target state="translated">Automatisk</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Tillåt globala händelser</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">
@@ -1246,16 +1246,16 @@
         <source>active.help</source>
         <target state="translated">Inaktiverade användare kan inte längre logga in och är gömda i rapporter och urvalsrutor</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Om inställningen är avstängd kan tider endast registreras med projektspecifika aktiviteter.</target>
       </trans-unit>
       <trans-unit id="JSBReoa" resname="api_password.intro">
         <source>api_password.intro</source>
         <target state="translated">API-lösenordet används för kommunikation mellan ChroTrack och dina appar</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Om du inte väljer ett projekt blir denna aktivitet global och den kan kombineras med vilket projekt som helst. Om du väljer ett projekt kan aktiviteten endast användas med det projektet. Inställningen kan inte ändras senare.</target>
       </trans-unit>
       <trans-unit id="fxFzCHd" resname="api_password.missing_description">
@@ -1434,8 +1434,8 @@
         <source>extended_settings</source>
         <target state="translated">Utökade inställningar</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Utan aktivitet</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

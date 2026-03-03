@@ -42,8 +42,8 @@ export default class ChroTrackActiveRecords extends ChroTrackPlugin {
 
         document.addEventListener('chrotrack.timesheetUpdate', handleUpdate);
         document.addEventListener('chrotrack.timesheetDelete', handleUpdate);
-        document.addEventListener('chrotrack.activityUpdate', handleUpdate);
-        document.addEventListener('chrotrack.activityDelete', handleUpdate);
+        document.addEventListener('chrotrack.worktypeUpdate', handleUpdate);
+        document.addEventListener('chrotrack.worktypeDelete', handleUpdate);
         document.addEventListener('chrotrack.projectUpdate', handleUpdate);
         document.addEventListener('chrotrack.projectDelete', handleUpdate);
         document.addEventListener('chrotrack.customerUpdate', handleUpdate);
@@ -172,8 +172,8 @@ export default class ChroTrackActiveRecords extends ChroTrackPlugin {
             const replacerName = link.dataset['replacer'];
             if (replacerName === 'url') {
                 link.dataset['href'] = node.dataset['href'].replace('000', timesheet.id);
-            } else if (replacerName === 'activity') {
-                link.innerText = timesheet.activity.name;
+            } else if (replacerName === 'worktype') {
+                link.innerText = timesheet.worktype.name;
             } else if (replacerName === 'project') {
                 link.innerText = timesheet.project.name;
             } else if (replacerName === 'customer') {

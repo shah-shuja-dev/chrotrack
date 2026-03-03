@@ -74,8 +74,8 @@
         <source>This timesheet is already exported.</source>
         <target>Den här tidsrapporten är redan exporterad.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>En aktivitet måste väljas.</target>
       </trans-unit>
       <trans-unit id="Jz1y3yB" resname="Duration cannot be zero.">

@@ -46,8 +46,8 @@
         <source>Filter projects</source>
         <target state="translated">Projeleri filtrele</target>
       </trans-unit>
-      <trans-unit id="5G3QNHA" resname="activity.filter">
-        <source>Filter activities</source>
+      <trans-unit id="5G3QNHA" resname="worktype.filter">
+        <source>Filter worktypes</source>
         <target state="translated">Etkinlikleri filtrele</target>
       </trans-unit>
       <trans-unit id="b1pgNOd" resname="copy">
@@ -62,8 +62,8 @@
         <source>create-project</source>
         <target state="translated">Yeni proje</target>
       </trans-unit>
-      <trans-unit id="UbouFOs" resname="create-activity">
-        <source>create-activity</source>
+      <trans-unit id="UbouFOs" resname="create-worktype">
+        <source>create-worktype</source>
         <target state="translated">Etkinlik oluştur</target>
       </trans-unit>
       <trans-unit id="QR1nvcR" resname="create-timesheet">

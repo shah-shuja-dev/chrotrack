@@ -9,20 +9,20 @@
 
 namespace App\Project;
 
-use App\Entity\ActivityRate;
+use App\Entity\WorktypeRate;
 use App\Entity\Project;
 use App\Entity\ProjectRate;
-use App\Repository\ActivityRateRepository;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRateRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\ProjectRateRepository;
 
 final class ProjectDuplicationService
 {
     public function __construct(
         private ProjectService $projectService,
-        private ActivityRepository $activityRepository,
+        private WorktypeRepository $worktypeRepository,
         private ProjectRateRepository $projectRateRepository,
-        private ActivityRateRepository $activityRateRepository
+        private WorktypeRateRepository $worktypeRateRepository
     ) {
     }
 
@@ -55,23 +55,23 @@ final class ProjectDuplicationService
             $this->projectRateRepository->saveRate($newRate);
         }
 
-        $allActivities = $this->activityRepository->findByProject($project);
-        foreach ($allActivities as $activity) {
-            $newActivity = clone $activity;
-            $newActivity->setProject($newProject);
-            foreach ($activity->getMetaFields() as $metaField) {
+        $allWorktypes = $this->worktypeRepository->findByProject($project);
+        foreach ($allWorktypes as $worktype) {
+            $newWorktype = clone $worktype;
+            $newWorktype->setProject($newProject);
+            foreach ($worktype->getMetaFields() as $metaField) {
                 $newMetaField = clone $metaField;
-                $newMetaField->setEntity($newActivity);
-                $newActivity->setMetaField($newMetaField);
+                $newMetaField->setEntity($newWorktype);
+                $newWorktype->setMetaField($newMetaField);
             }
 
-            $this->activityRepository->saveActivity($newActivity);
+            $this->worktypeRepository->saveWorktype($newWorktype);
 
-            foreach ($this->activityRateRepository->getRatesForActivity($activity) as $rate) {
-                /** @var ActivityRate $newRate */
+            foreach ($this->worktypeRateRepository->getRatesForWorktype($worktype) as $rate) {
+                /** @var WorktypeRate $newRate */
                 $newRate = clone $rate;
-                $newRate->setActivity($newActivity);
-                $this->activityRateRepository->saveRate($newRate);
+                $newRate->setWorktype($newWorktype);
+                $this->worktypeRateRepository->saveRate($newRate);
             }
         }
 

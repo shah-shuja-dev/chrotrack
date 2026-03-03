@@ -9,7 +9,7 @@
 
 namespace App\Tests\Export\Renderer;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Export\Renderer\HtmlRenderer;
 use App\Export\Renderer\HtmlRendererFactory;
 use App\Project\ProjectStatisticService;
@@ -28,7 +28,7 @@ class HtmlRendererFactoryTest extends TestCase
             $this->createMock(Environment::class),
             $this->createMock(EventDispatcherInterface::class),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
 
         $renderer = $sut->create('foo', 'bar.html.twig');

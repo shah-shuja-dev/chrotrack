@@ -127,8 +127,8 @@
         <source>projects</source>
         <target>项目</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>活动</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -217,8 +217,8 @@
         <source>timeBudget</source>
         <target>时间预算</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>活动</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -618,8 +618,8 @@
         <source>stats.userTotal</source>
         <target>用户</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>活动</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -805,14 +805,14 @@
         <target>创建了 %date% 与 %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>您的活跃时间测量</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>重启一项您的最后活动</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1194,8 +1194,8 @@
         <source>invoiceText</source>
         <target state="translated">发票文本</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">允许全局活动</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">
@@ -1386,16 +1386,16 @@
         <source>all_invoices</source>
         <target state="translated">历史发票</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">如果不选择项目，此活动将变为全局活动，并且可以与任何项目组合。如果您选择一个项目，则该活动只能用于该项目。以后无法更改设置。</target>
       </trans-unit>
       <trans-unit id="GxuKjNb" resname="help.invoiceTemplate_customer">
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">此客户的发票默认使用此模板生成。如果需要，可以在发票生成期间更改它。</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">如果设置关闭，则只能记录项目特定活动的时间。</target>
       </trans-unit>
       <trans-unit id="WOFPb2i" resname="skin.dark">
@@ -1430,8 +1430,8 @@
         <source>extended_settings</source>
         <target state="translated">扩展设置</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">无活动</target>
       </trans-unit>
       <trans-unit id="biHjm0h" resname="select.add_new">

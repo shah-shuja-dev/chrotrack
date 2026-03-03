@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target state="translated">该项目访问受限，因为团队权限是为客户设置的。</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">该活动具有有限的访问权，因为团队权限是为项目和/或客户设置的。</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

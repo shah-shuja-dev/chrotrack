@@ -28,8 +28,8 @@ final class Version20190813162649 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $activity = $schema->getTable('chrotrack_activities');
-        $name = $activity->getColumn('name');
+        $worktype = $schema->getTable('chrotrack_worktypes');
+        $name = $worktype->getColumn('name');
         if ($name->getLength() !== 150) {
             $name->setLength(150);
         }
@@ -50,8 +50,8 @@ final class Version20190813162649 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $activity = $schema->getTable('chrotrack_activities');
-        $activity->getColumn('name')->setLength(255);
+        $worktype = $schema->getTable('chrotrack_worktypes');
+        $worktype->getColumn('name')->setLength(255);
 
         $project = $schema->getTable('chrotrack_projects');
         $project->getColumn('name')->setLength(255);

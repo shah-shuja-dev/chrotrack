@@ -1,6 +1,6 @@
 {% set favorites = favorite_timesheets(app.user, 10) %}
 {% if favorites|length > 0 %}
-    {% from 'macros/widgets.html.twig' import label_customer, label_project, label_activity %}
+    {% from 'macros/widgets.html.twig' import label_customer, label_project, label_worktype %}
     {% set class = "btn-outline-white" %}
     {% if tabler_bundle.isDarkMode() or tabler_bundle.isNavbarOverlapping() %}
         {% set class = "btn-dark" %}
@@ -17,7 +17,7 @@
                             <a class="api-link text-decoration-none text-body d-block" href="{{ path('restart_timesheet', {'id': entry.id}) }}"
                                data-event="chrotrack.timesheetStart chrotrack.timesheetUpdate chrotrack.closeRemoteModal" data-method="PATCH" data-msg-error="timesheet.start.error"
                                data-msg-success="timesheet.start.success">
-                                {{ label_activity(entry.activity) }}
+                                {{ label_worktype(entry.worktype) }}
                                 <div class="d-block text-truncate mt-n1">
                                     {{ label_project(entry.project) }}
                                     {{ label_customer(entry.project.customer) }}

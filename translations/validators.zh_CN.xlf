@@ -70,8 +70,8 @@
         <source>An equal email is already used.</source>
         <target>已有人使用了相同的电子邮箱。</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>需要选中一个活动。</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

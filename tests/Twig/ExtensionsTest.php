@@ -10,7 +10,7 @@
 namespace App\Tests\Twig;
 
 use App\Constants;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\User;
 use App\Twig\Extensions;
 use PHPUnit\Framework\TestCase;
@@ -165,13 +165,13 @@ sdfsdf' . PHP_EOL . "\n" .
     {
         $sut = $this->getSut();
 
-        $globalActivity = new Activity();
-        self::assertNull($sut->color($globalActivity));
-        self::assertEquals(Constants::DEFAULT_COLOR, $sut->color($globalActivity, true));
+        $globalWorktype = new Worktype();
+        self::assertNull($sut->color($globalWorktype));
+        self::assertEquals(Constants::DEFAULT_COLOR, $sut->color($globalWorktype, true));
 
-        $globalActivity->setColor('#000001');
-        self::assertEquals('#000001', $sut->color($globalActivity));
-        self::assertEquals('#000001', $sut->color($globalActivity, true));
+        $globalWorktype->setColor('#000001');
+        self::assertEquals('#000001', $sut->color($globalWorktype));
+        self::assertEquals('#000001', $sut->color($globalWorktype, true));
     }
 
     /**

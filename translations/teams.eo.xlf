@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target>Krei novan teamon por limigi aliron</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>La aktivaĵo havas limigitan aliron ĉar teamaj permesoj estas agorditaj por la projekto kaj/aŭ la kliento.</target>
       </trans-unit>
     </body>

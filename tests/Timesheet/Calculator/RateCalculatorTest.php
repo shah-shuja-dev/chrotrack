@@ -9,8 +9,8 @@
 
 namespace App\Tests\Timesheet\Calculator;
 
-use App\Entity\Activity;
-use App\Entity\ActivityRate;
+use App\Entity\Worktype;
+use App\Entity\WorktypeRate;
 use App\Entity\Customer;
 use App\Entity\CustomerRate;
 use App\Entity\Project;
@@ -44,7 +44,7 @@ class RateCalculatorTest extends TestCase
         $record->setEnd(new \DateTime());
         $record->setDuration(1800);
         $record->setHourlyRate(100);
-        $record->setActivity(new Activity());
+        $record->setWorktype(new Worktype());
         $record->setUser($this->getTestUser());
 
         $sut = new RateCalculator(new RateService([], $this->getRateRepositoryMock()));
@@ -60,7 +60,7 @@ class RateCalculatorTest extends TestCase
         $record->setFixedRate(10);
         // make sure that fixed rate is always applied, even if hourly rate is set
         $record->setHourlyRate(99);
-        $record->setActivity(new Activity());
+        $record->setWorktype(new Worktype());
         $record->setUser($this->getTestUser());
 
         $sut = new RateCalculator(new RateService([], $this->getRateRepositoryMock()));
@@ -75,12 +75,12 @@ class RateCalculatorTest extends TestCase
         yield 'a4' => [0.0,     0.0,    1800,   0,      0,      null,   null,   null,   null,   false,   null,   null,   false,   null,   null,   false];
         yield 'a6' => [0.5,     6.72,   1800,   1,      13.44,  null,   null,   null,   null,   false,   null,   null,   false,   null,   null,   false];
         yield 'a8' => [0.0,     1,      0,      0,      0,      0,      0,      0,      1,      true,    0,      null,   true,    0,      null,   true];
-        // rate: 1.5 => timesheet hourly rate , internal: 2.5 => activity hourly rate (30 min)
+        // rate: 1.5 => timesheet hourly rate , internal: 2.5 => worktype hourly rate (30 min)
         yield 'b1' => [1.5,     0.5,    1800,   1,      1,      3,      null,   5,      null,   false,   7,      null,   false,   9,      null,   false];
         yield 'b2' => [2.5,     4.5,    1800,   1,      9,      null,   null,   5,      null,   false,   7,      null,   false,   9,      null,   false];
         yield 'b3' => [3.5,     6.5,    1800,   1,      1,      null,   null,   null,   null,   false,   7,      13,     false,   9,      9,      false];
         yield 'b4' => [4.5,     6.5,    1800,   1,      15,     null,   null,   null,   null,   false,   null,   null,   false,   9,      13,     false];
-        // rate: 2.0 => timesheet fixed rate , internal: 3.0 => activity fixed rate
+        // rate: 2.0 => timesheet fixed rate , internal: 3.0 => worktype fixed rate
         yield 'b5' => [2.0,     1.0,    1800,   1,      1,      null,   2,      3,      null,   true,    4,      null,   true,    5,      null,   true];
         yield 'b6' => [3.0,     3.0,    1800,   1,      3,      null,   null,   3,      null,   true,    4,      null,   true,    5,      null,   true];
         yield 'b7' => [4.0,     7.0,    1800,   1,      7,      null,   null,   null,   null,   false,   4,      null,   true,    5,      null,   true];
@@ -113,9 +113,9 @@ class RateCalculatorTest extends TestCase
         $userInternalRate,
         $timesheetHourly,
         $timesheetFixed,
-        $activityRate,
-        $activityInternal,
-        $activityIsFixed,
+        $worktypeRate,
+        $worktypeInternal,
+        $worktypeIsFixed,
         $projectRate,
         $projectInternal,
         $projectIsFixed,
@@ -128,15 +128,15 @@ class RateCalculatorTest extends TestCase
         $project = new Project();
         $project->setCustomer($customer);
 
-        $activity = new Activity();
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
             ->setEnd(new \DateTime())
             ->setHourlyRate($timesheetHourly)
             ->setFixedRate($timesheetFixed)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setDuration($duration)
             ->setUser($this->getTestUser($userRate, $userInternalRate))
@@ -164,12 +164,12 @@ class RateCalculatorTest extends TestCase
             $rates[] = $rate;
         }
 
-        if (null !== $activityRate) {
-            $rate = new ActivityRate();
-            $rate->setRate($activityRate);
-            $rate->setIsFixed($activityIsFixed);
-            if (null !== $activityInternal) {
-                $rate->setInternalRate($activityInternal);
+        if (null !== $worktypeRate) {
+            $rate = new WorktypeRate();
+            $rate->setRate($worktypeRate);
+            $rate->setIsFixed($worktypeIsFixed);
+            if (null !== $worktypeInternal) {
+                $rate->setInternalRate($worktypeInternal);
             }
             $rates[] = $rate;
         }
@@ -199,7 +199,7 @@ class RateCalculatorTest extends TestCase
         $record->setDuration(1800);
         $record->setFixedRate(100);
         $record->setHourlyRate(100);
-        $record->setActivity(new Activity());
+        $record->setWorktype(new Worktype());
 
         $this->assertEquals(0, $record->getRate());
 
@@ -223,7 +223,7 @@ class RateCalculatorTest extends TestCase
         $record->setUser($this->getTestUser());
         $record->setBegin($start);
         $record->setDuration($duration);
-        $record->setActivity(new Activity());
+        $record->setWorktype(new Worktype());
 
         $this->assertEquals(0, $record->getRate());
 

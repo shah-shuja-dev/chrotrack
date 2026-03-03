@@ -9,7 +9,7 @@
 
 namespace App\Tests\Form\MultiUpdate;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -94,9 +94,9 @@ class TimesheetMultiUpdateDTOTest extends TestCase
         $sut->setUser($user);
         self::assertSame($user, $sut->getUser());
 
-        $activity = (new Activity())->setName('sdfsdfsd');
-        $sut->setActivity($activity);
-        self::assertSame($activity, $sut->getActivity());
+        $worktype = (new Worktype())->setName('sdfsdfsd');
+        $sut->setWorktype($worktype);
+        self::assertSame($worktype, $sut->getWorktype());
 
         $project = (new Project())->setName('sdfsdfsd');
         $sut->setProject($project);

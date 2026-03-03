@@ -9,13 +9,13 @@
 
 namespace App\Tests\Repository\Query;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Bookmark;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
 use App\Form\Model\DateRange;
-use App\Repository\Query\ActivityQuery;
+use App\Repository\Query\WorktypeQuery;
 use App\Repository\Query\BaseQuery;
 use App\Repository\Query\ProjectQuery;
 use App\Repository\Query\TimesheetQuery;
@@ -209,46 +209,46 @@ class BaseQueryTest extends TestCase
         self::assertSame($term, $sut->getSearchTerm());
     }
 
-    protected function assertActivity(TimesheetQuery $sut): void
+    protected function assertWorktype(TimesheetQuery $sut): void
     {
-        $this->assertEquals([], $sut->getActivities());
-        $this->assertFalse($sut->hasActivities());
+        $this->assertEquals([], $sut->getWorktypes());
+        $this->assertFalse($sut->hasWorktypes());
 
-        $expected = new Activity();
+        $expected = new Worktype();
         $expected->setName('foo-bar');
 
-        $sut->addActivity($expected);
-        $this->assertEquals([$expected], $sut->getActivities());
-        $this->assertTrue($sut->hasActivities());
+        $sut->addWorktype($expected);
+        $this->assertEquals([$expected], $sut->getWorktypes());
+        $this->assertTrue($sut->hasWorktypes());
 
-        $expected2 = new Activity();
+        $expected2 = new Worktype();
         $expected2->setName('foo-bar2');
 
-        $sut->addActivity($expected2);
-        $this->assertEquals([$expected, $expected2], $sut->getActivities());
-        $this->assertEquals([], $sut->getActivityIds());
+        $sut->addWorktype($expected2);
+        $this->assertEquals([$expected, $expected2], $sut->getWorktypes());
+        $this->assertEquals([], $sut->getWorktypeIds());
 
-        $sut->setActivities([]);
-        $this->assertEquals([], $sut->getActivities());
-        $this->assertFalse($sut->hasActivities());
+        $sut->setWorktypes([]);
+        $this->assertEquals([], $sut->getWorktypes());
+        $this->assertFalse($sut->hasWorktypes());
 
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(13);
-        $sut->addActivity($activity);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(13);
+        $sut->addWorktype($worktype);
 
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(27);
-        $sut->addActivity($activity);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(27);
+        $sut->addWorktype($worktype);
 
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(null);
-        $sut->addActivity($activity);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(null);
+        $sut->addWorktype($worktype);
 
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(27);
-        $sut->addActivity($activity);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(27);
+        $sut->addWorktype($worktype);
 
-        $this->assertEquals([13, 27], $sut->getActivityIds());
+        $this->assertEquals([13, 27], $sut->getWorktypeIds());
     }
 
     protected function assertCustomer(ProjectQuery $sut): void
@@ -291,7 +291,7 @@ class BaseQueryTest extends TestCase
         $this->assertEquals([13, 27], $sut->getCustomerIds());
     }
 
-    protected function assertProject(ActivityQuery $sut): void
+    protected function assertProject(WorktypeQuery $sut): void
     {
         $this->assertEquals([], $sut->getProjects());
         $this->assertFalse($sut->hasProjects());

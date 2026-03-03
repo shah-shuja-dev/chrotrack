@@ -68,7 +68,7 @@ class XlsxRendererTest extends TestCase
         $this->assertNotContains('${', $content);
         $this->assertStringContainsString(',"1,947.99" ', $content);
         $this->assertEquals(6, substr_count($content, PHP_EOL));
-        $this->assertEquals(5, substr_count($content, 'activity description'));
+        $this->assertEquals(5, substr_count($content, 'worktype description'));
         $this->assertEquals(1, substr_count($content, ',"kevin",'));
         $this->assertEquals(2, substr_count($content, ',"hello-world",'));
         $this->assertEquals(2, substr_count($content, ',"foo-bar",'));

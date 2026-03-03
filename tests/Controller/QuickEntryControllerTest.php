@@ -48,7 +48,7 @@ class QuickEntryControllerTest extends ControllerBaseTest
                 $columns[] = $childNode;
             }
         }
-        // project + activity + 7 days (duration) + row totals
+        // project + worktype + 7 days (duration) + row totals
         self::assertCount(10, $columns);
     }
 
@@ -86,7 +86,7 @@ class QuickEntryControllerTest extends ControllerBaseTest
                 $columns[] = $childNode;
             }
         }
-        // project + activity + 7 days (duration) + row totals
+        // project + worktype + 7 days (duration) + row totals
         self::assertCount(10, $columns);
     }
 }

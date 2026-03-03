@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -70,15 +70,15 @@ class TimesheetRestartValidatorTest extends ConstraintValidatorTestCase
 
         $begin = new \DateTime('-10 hour');
         $customer = new Customer('foo');
-        $activity = new Activity();
+        $worktype = new Worktype();
         $project = new Project();
         $project->setCustomer($customer);
-        $activity->setProject($project);
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
             ->setBegin($begin)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
         ;
 

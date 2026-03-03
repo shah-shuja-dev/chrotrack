@@ -37,7 +37,7 @@ class ProjectTest extends AbstractEntityTest
         self::assertNull($sut->getInvoiceText());
         self::assertTrue($sut->isVisible());
         self::assertTrue($sut->isBillable());
-        self::assertTrue($sut->isGlobalActivities());
+        self::assertTrue($sut->isGlobalWorktypes());
         self::assertNull($sut->getColor());
         self::assertFalse($sut->hasColor());
         self::assertInstanceOf(Collection::class, $sut->getMetaFields());
@@ -106,8 +106,8 @@ class ProjectTest extends AbstractEntityTest
         $sut->setVisible(true);
         self::assertTrue($sut->isVisible());
 
-        $sut->setGlobalActivities(false);
-        self::assertFalse($sut->isGlobalActivities());
+        $sut->setGlobalWorktypes(false);
+        self::assertFalse($sut->isGlobalWorktypes());
     }
 
     public function testMetaFields()

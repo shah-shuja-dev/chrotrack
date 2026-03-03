@@ -26,11 +26,11 @@ class ProjectDetailsModelTest extends TestCase
         $sut = new ProjectDetailsModel($project);
 
         self::assertSame($project, $sut->getProject());
-        self::assertIsArray($sut->getActivities());
+        self::assertIsArray($sut->getWorktypes());
         self::assertIsArray($sut->getUserStats());
         self::assertIsArray($sut->getYears());
         self::assertIsArray($sut->getUserYears('2999'));
-        self::assertIsArray($sut->getYearActivities('2999'));
+        self::assertIsArray($sut->getYearWorktypes('2999'));
         self::assertNull($sut->getYear('2999'));
         self::assertNull($sut->getUserYear('2999', new User()));
     }

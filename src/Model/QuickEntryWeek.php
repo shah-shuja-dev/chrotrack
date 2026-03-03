@@ -9,7 +9,7 @@
 
 namespace App\Model;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\User;
 
@@ -27,18 +27,18 @@ class QuickEntryWeek
     {
     }
 
-    public function addRow(?User $user = null, ?Project $project = null, ?Activity $activity = null): QuickEntryModel
+    public function addRow(?User $user = null, ?Project $project = null, ?Worktype $worktype = null): QuickEntryModel
     {
-        $model = $this->createRow($user, $project, $activity);
+        $model = $this->createRow($user, $project, $worktype);
 
         $this->rows[] = $model;
 
         return $model;
     }
 
-    public function createRow(?User $user = null, ?Project $project = null, ?Activity $activity = null): QuickEntryModel
+    public function createRow(?User $user = null, ?Project $project = null, ?Worktype $worktype = null): QuickEntryModel
     {
-        return new QuickEntryModel($user, $project, $activity);
+        return new QuickEntryModel($user, $project, $worktype);
     }
 
     public function getDate(): \DateTime

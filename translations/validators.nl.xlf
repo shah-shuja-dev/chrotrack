@@ -82,8 +82,8 @@
         <source>Sorry, the budget is used up.</source>
         <target state="translated">Sorry, het budget is op.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Er moet een activiteit geselecteerd worden.</target>
       </trans-unit>
     </body>

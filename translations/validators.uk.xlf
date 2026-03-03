@@ -70,8 +70,8 @@
         <source>Maximum duration of {{ value }} hours exceeded.</source>
         <target state="translated">Максимально дозволено {{ value }} годин.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Потрібно обрати діяльність.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

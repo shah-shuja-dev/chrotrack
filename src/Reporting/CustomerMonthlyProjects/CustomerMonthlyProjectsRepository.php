@@ -9,7 +9,7 @@
 
 namespace App\Reporting\CustomerMonthlyProjects;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\User;
@@ -32,7 +32,7 @@ final class CustomerMonthlyProjectsRepository
      * @return array
      * @internal
      */
-    public function getGroupedByCustomerProjectActivityUser(DateTime $begin, DateTime $end, array $users, ?Customer $customer): array
+    public function getGroupedByCustomerProjectWorktypeUser(DateTime $begin, DateTime $end, array $users, ?Customer $customer): array
     {
         $stats = [];
 
@@ -42,7 +42,7 @@ final class CustomerMonthlyProjectsRepository
             ->addSelect('COALESCE(SUM(t.duration), 0) as duration')
             ->addSelect('COALESCE(SUM(t.internalRate), 0) as internalRate')
             ->addSelect('IDENTITY(t.user) as user')
-            ->addSelect('IDENTITY(t.activity) as activity')
+            ->addSelect('IDENTITY(t.worktype) as worktype')
             ->addSelect('IDENTITY(t.project) as project')
             ->where($qb->expr()->isNotNull('t.end'))
             ->andWhere($qb->expr()->between('t.begin', ':begin', ':end'))
@@ -51,7 +51,7 @@ final class CustomerMonthlyProjectsRepository
             ->setParameter('end', $end)
             ->setParameter('user', $users)
             ->groupBy('project')
-            ->addGroupBy('activity')
+            ->addGroupBy('worktype')
             ->addGroupBy('user')
         ;
 
@@ -74,16 +74,16 @@ final class CustomerMonthlyProjectsRepository
         $results = $qb->getQuery()->getResult();
 
         $projectIds = [];
-        $activityIds = [];
+        $worktypeIds = [];
         $userIds = [];
 
         foreach ($results as $row) {
             $projectId = $row['project'];
-            $activityId = $row['activity'];
+            $worktypeId = $row['worktype'];
             $userId = $row['user'];
 
             $projectIds[$projectId] = $projectId;
-            $activityIds[$activityId] = $activityId;
+            $worktypeIds[$worktypeId] = $worktypeId;
             $userIds[$userId] = $userId;
 
             if (!isset($stats[$projectId])) {
@@ -92,7 +92,7 @@ final class CustomerMonthlyProjectsRepository
                     'customer' => '',
                     'customer_id' => null,
                     'name' => null,
-                    'activities' => [],
+                    'worktypes' => [],
                     'duration' => 0,
                     'rate' => 0,
                     'internalRate' => 0,
@@ -104,9 +104,9 @@ final class CustomerMonthlyProjectsRepository
             $stats[$projectId]['rate'] += (int) $row['rate'];
             $stats[$projectId]['internalRate'] += (int) $row['internalRate'];
 
-            if (!isset($stats[$projectId]['activities'][$activityId])) {
-                $stats[$projectId]['activities'][$activityId] = [
-                    'id' => $activityId,
+            if (!isset($stats[$projectId]['worktypes'][$worktypeId])) {
+                $stats[$projectId]['worktypes'][$worktypeId] = [
+                    'id' => $worktypeId,
                     'name' => null,
                     'users' => [],
                     'duration' => 0,
@@ -115,12 +115,12 @@ final class CustomerMonthlyProjectsRepository
                 ];
             }
 
-            $stats[$projectId]['activities'][$activityId]['duration'] += (int) $row['duration'];
-            $stats[$projectId]['activities'][$activityId]['rate'] += (int) $row['rate'];
-            $stats[$projectId]['activities'][$activityId]['internalRate'] += (int) $row['internalRate'];
+            $stats[$projectId]['worktypes'][$worktypeId]['duration'] += (int) $row['duration'];
+            $stats[$projectId]['worktypes'][$worktypeId]['rate'] += (int) $row['rate'];
+            $stats[$projectId]['worktypes'][$worktypeId]['internalRate'] += (int) $row['internalRate'];
 
-            if (!isset($stats[$projectId]['activities'][$activityId]['users'][$userId])) {
-                $stats[$projectId]['activities'][$activityId]['users'][$userId] = [
+            if (!isset($stats[$projectId]['worktypes'][$worktypeId]['users'][$userId])) {
+                $stats[$projectId]['worktypes'][$worktypeId]['users'][$userId] = [
                     'id' => $userId,
                     'name' => null,
                     'duration' => 0,
@@ -129,19 +129,19 @@ final class CustomerMonthlyProjectsRepository
                 ];
             }
 
-            $stats[$projectId]['activities'][$activityId]['users'][$userId]['duration'] += (int) $row['duration'];
-            $stats[$projectId]['activities'][$activityId]['users'][$userId]['rate'] += (int) $row['rate'];
-            $stats[$projectId]['activities'][$activityId]['users'][$userId]['internalRate'] += (int) $row['internalRate'];
+            $stats[$projectId]['worktypes'][$worktypeId]['users'][$userId]['duration'] += (int) $row['duration'];
+            $stats[$projectId]['worktypes'][$worktypeId]['users'][$userId]['rate'] += (int) $row['rate'];
+            $stats[$projectId]['worktypes'][$worktypeId]['users'][$userId]['internalRate'] += (int) $row['internalRate'];
         }
 
         $qb = $this->entityManager->createQueryBuilder();
         $qb
             ->select('a.id, a.name')
-            ->from(Activity::class, 'a', 'a.id')
+            ->from(Worktype::class, 'a', 'a.id')
             ->where($qb->expr()->in('a.id', ':id'))
-            ->setParameter('id', array_values($activityIds))
+            ->setParameter('id', array_values($worktypeIds))
         ;
-        $activities = $qb->getQuery()->getResult();
+        $worktypes = $qb->getQuery()->getResult();
 
         $qb = $this->entityManager->createQueryBuilder();
         $qb
@@ -166,19 +166,19 @@ final class CustomerMonthlyProjectsRepository
             $stats[$pid]['name'] = $projects[$pid]['name'];
             $stats[$pid]['customer'] = $projects[$pid]['customer'];
             $stats[$pid]['customer_id'] = $projects[$pid]['customer_id'];
-            foreach (array_keys($stats[$pid]['activities']) as $aid) {
-                $stats[$pid]['activities'][$aid]['name'] = $activities[$aid]['name'];
-                foreach (array_keys($stats[$pid]['activities'][$aid]['users']) as $uid) {
-                    $stats[$pid]['activities'][$aid]['users'][$uid]['name'] = $users[$uid]->getDisplayName();
+            foreach (array_keys($stats[$pid]['worktypes']) as $aid) {
+                $stats[$pid]['worktypes'][$aid]['name'] = $worktypes[$aid]['name'];
+                foreach (array_keys($stats[$pid]['worktypes'][$aid]['users']) as $uid) {
+                    $stats[$pid]['worktypes'][$aid]['users'][$uid]['name'] = $users[$uid]->getDisplayName();
                 }
-                $stats[$pid]['max_users'] = max($stats[$pid]['max_users'], \count($stats[$pid]['activities'][$aid]['users']));
+                $stats[$pid]['max_users'] = max($stats[$pid]['max_users'], \count($stats[$pid]['worktypes'][$aid]['users']));
             }
         }
 
         return [
             'stats' => $stats,
             'projects' => $projects,
-            'activities' => $activities,
+            'worktypes' => $worktypes,
             'users' => $users,
         ];
     }

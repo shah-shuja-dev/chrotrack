@@ -30,7 +30,7 @@ final class Version20200205115244 extends AbstractMigration
     public function up(Schema $schema): void
     {
         $migrates = [
-            ['chrotrack_activities', 'activity_id', 'chrotrack_activities_rates'],
+            ['chrotrack_worktypes', 'worktype_id', 'chrotrack_worktypes_rates'],
             ['chrotrack_projects', 'project_id', 'chrotrack_projects_rates'],
             ['chrotrack_customers', 'customer_id', 'chrotrack_customers_rates'],
         ];
@@ -56,7 +56,7 @@ final class Version20200205115244 extends AbstractMigration
 
         $schema->getTable('chrotrack_customers')->dropColumn('fixed_rate')->dropColumn('hourly_rate');
         $schema->getTable('chrotrack_projects')->dropColumn('fixed_rate')->dropColumn('hourly_rate');
-        $schema->getTable('chrotrack_activities')->dropColumn('fixed_rate')->dropColumn('hourly_rate');
+        $schema->getTable('chrotrack_worktypes')->dropColumn('fixed_rate')->dropColumn('hourly_rate');
     }
 
     public function down(Schema $schema): void
@@ -67,7 +67,7 @@ final class Version20200205115244 extends AbstractMigration
         $this->addSql('ALTER TABLE chrotrack_projects ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
         $this->addSql('ALTER TABLE chrotrack_projects ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
 
-        $this->addSql('ALTER TABLE chrotrack_activities ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
-        $this->addSql('ALTER TABLE chrotrack_activities ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
+        $this->addSql('ALTER TABLE chrotrack_worktypes ADD COLUMN fixed_rate NUMERIC(10, 2) DEFAULT NULL');
+        $this->addSql('ALTER TABLE chrotrack_worktypes ADD COLUMN hourly_rate NUMERIC(10, 2) DEFAULT NULL');
     }
 }

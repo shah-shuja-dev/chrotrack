@@ -9,7 +9,7 @@
 
 namespace App\Tests\Timesheet\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -24,7 +24,7 @@ class BillableCalculatorTest extends TestCase
     /**
      * @dataProvider getTestData
      */
-    public function testCalculate(bool $billable, string $mode, bool $expected, ?Customer $customer, ?Project $project, ?Activity $activity)
+    public function testCalculate(bool $billable, string $mode, bool $expected, ?Customer $customer, ?Project $project, ?Worktype $worktype)
     {
         $sut = new BillableCalculator();
 
@@ -37,8 +37,8 @@ class BillableCalculatorTest extends TestCase
             }
             $timesheet->setProject($project);
         }
-        if ($activity !== null) {
-            $timesheet->setActivity(clone $activity);
+        if ($worktype !== null) {
+            $timesheet->setWorktype(clone $worktype);
         }
         $timesheet->setBillable($billable);
         $timesheet->setBillableMode($mode);
@@ -61,11 +61,11 @@ class BillableCalculatorTest extends TestCase
         $projectNo = new Project();
         $projectNo->setBillable(false);
 
-        $activityYes = new Activity();
-        $activityYes->setBillable(true);
+        $worktypeYes = new Worktype();
+        $worktypeYes->setBillable(true);
 
-        $activityNo = new Activity();
-        $activityNo->setBillable(false);
+        $worktypeNo = new Worktype();
+        $worktypeNo->setBillable(false);
 
         return [
             0 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   null, null, null],
@@ -76,70 +76,70 @@ class BillableCalculatorTest extends TestCase
             5 => [false, Timesheet::BILLABLE_YES,        true,   null, null, null],
             6 => [true,  Timesheet::BILLABLE_AUTOMATIC,  true,   null, null, null],
             7 => [false, Timesheet::BILLABLE_AUTOMATIC,  true,   null, null, null],
-            8 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectYes, $activityYes],
-            9 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectYes, $activityYes],
-            10 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $activityYes],
-            11 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $activityYes],
-            12 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $activityYes],
-            13 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $activityYes],
-            14 => [true,  Timesheet::BILLABLE_AUTOMATIC,  true,   $customerYes, $projectYes, $activityYes],
-            15 => [false, Timesheet::BILLABLE_AUTOMATIC,  true,   $customerYes, $projectYes, $activityYes],
-            16 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectNo, $activityNo],
-            17 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectNo, $activityNo],
-            18 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $activityNo],
-            19 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $activityNo],
-            20 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $activityNo],
-            21 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $activityNo],
-            22 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectNo, $activityNo],
-            23 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectNo, $activityNo],
-            24 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectYes, $activityNo],
-            25 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectYes, $activityNo],
-            26 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $activityNo],
-            27 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $activityNo],
-            28 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $activityNo],
-            29 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $activityNo],
-            30 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectYes, $activityNo],
-            31 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectYes, $activityNo],
-            32 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectNo, $activityYes],
-            33 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectNo, $activityYes],
-            34 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $activityYes],
-            35 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $activityYes],
-            36 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $activityYes],
-            37 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $activityYes],
-            38 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectNo, $activityYes],
-            39 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectNo, $activityYes],
-            40 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectNo, $activityNo],
-            41 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectNo, $activityNo],
-            42 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $activityNo],
-            43 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $activityNo],
-            44 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $activityNo],
-            45 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $activityNo],
-            46 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectNo, $activityNo],
-            47 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectNo, $activityNo],
-            48 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectNo, $activityYes],
-            49 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectNo, $activityYes],
-            50 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $activityYes],
-            51 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $activityYes],
-            52 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $activityYes],
-            53 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $activityYes],
-            54 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectNo, $activityYes],
-            55 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectNo, $activityYes],
-            56 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectYes, $activityNo],
-            57 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectYes, $activityNo],
-            58 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $activityNo],
-            59 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $activityNo],
-            60 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $activityNo],
-            61 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $activityNo],
-            62 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectYes, $activityNo],
-            63 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectYes, $activityNo],
-            64 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectYes, $activityYes],
-            65 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectYes, $activityYes],
-            66 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $activityYes],
-            67 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $activityYes],
-            68 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $activityYes],
-            69 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $activityYes],
-            70 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectYes, $activityYes],
-            71 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectYes, $activityYes],
+            8 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectYes, $worktypeYes],
+            9 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectYes, $worktypeYes],
+            10 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $worktypeYes],
+            11 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $worktypeYes],
+            12 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $worktypeYes],
+            13 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $worktypeYes],
+            14 => [true,  Timesheet::BILLABLE_AUTOMATIC,  true,   $customerYes, $projectYes, $worktypeYes],
+            15 => [false, Timesheet::BILLABLE_AUTOMATIC,  true,   $customerYes, $projectYes, $worktypeYes],
+            16 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectNo, $worktypeNo],
+            17 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectNo, $worktypeNo],
+            18 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $worktypeNo],
+            19 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $worktypeNo],
+            20 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $worktypeNo],
+            21 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $worktypeNo],
+            22 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectNo, $worktypeNo],
+            23 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectNo, $worktypeNo],
+            24 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectYes, $worktypeNo],
+            25 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectYes, $worktypeNo],
+            26 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $worktypeNo],
+            27 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $worktypeNo],
+            28 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $worktypeNo],
+            29 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $worktypeNo],
+            30 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectYes, $worktypeNo],
+            31 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectYes, $worktypeNo],
+            32 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectNo, $worktypeYes],
+            33 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectNo, $worktypeYes],
+            34 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $worktypeYes],
+            35 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectNo, $worktypeYes],
+            36 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $worktypeYes],
+            37 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectNo, $worktypeYes],
+            38 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectNo, $worktypeYes],
+            39 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectNo, $worktypeYes],
+            40 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectNo, $worktypeNo],
+            41 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectNo, $worktypeNo],
+            42 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $worktypeNo],
+            43 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $worktypeNo],
+            44 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $worktypeNo],
+            45 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $worktypeNo],
+            46 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectNo, $worktypeNo],
+            47 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectNo, $worktypeNo],
+            48 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectNo, $worktypeYes],
+            49 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectNo, $worktypeYes],
+            50 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $worktypeYes],
+            51 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectNo, $worktypeYes],
+            52 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $worktypeYes],
+            53 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectNo, $worktypeYes],
+            54 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectNo, $worktypeYes],
+            55 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectNo, $worktypeYes],
+            56 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerYes, $projectYes, $worktypeNo],
+            57 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerYes, $projectYes, $worktypeNo],
+            58 => [true,  Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $worktypeNo],
+            59 => [false, Timesheet::BILLABLE_NO,         false,  $customerYes, $projectYes, $worktypeNo],
+            60 => [true,  Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $worktypeNo],
+            61 => [false, Timesheet::BILLABLE_YES,        true,   $customerYes, $projectYes, $worktypeNo],
+            62 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerYes, $projectYes, $worktypeNo],
+            63 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerYes, $projectYes, $worktypeNo],
+            64 => [true,  Timesheet::BILLABLE_DEFAULT,    true,   $customerNo, $projectYes, $worktypeYes],
+            65 => [false, Timesheet::BILLABLE_DEFAULT,    false,  $customerNo, $projectYes, $worktypeYes],
+            66 => [true,  Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $worktypeYes],
+            67 => [false, Timesheet::BILLABLE_NO,         false,  $customerNo, $projectYes, $worktypeYes],
+            68 => [true,  Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $worktypeYes],
+            69 => [false, Timesheet::BILLABLE_YES,        true,   $customerNo, $projectYes, $worktypeYes],
+            70 => [true,  Timesheet::BILLABLE_AUTOMATIC,  false,   $customerNo, $projectYes, $worktypeYes],
+            71 => [false, Timesheet::BILLABLE_AUTOMATIC,  false,  $customerNo, $projectYes, $worktypeYes],
         ];
     }
 }

@@ -38,7 +38,7 @@ tabler:
 
     icons:
         about: fas fa-info-circle
-        activity: fas fa-tasks
+        worktype: fas fa-tasks
         admin: fas fa-wrench
         administration: fas fa-toolbox
         applications: fas fa-rocket

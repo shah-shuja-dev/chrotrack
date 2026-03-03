@@ -87,7 +87,7 @@ abstract class AbstractSpreadsheetRenderer extends AbstractRenderer
 
                 // we can have mixed cell content, which makes it much more complicated
                 // templates can have a formula, which utilize the timesheet records content like this:
-                // =IF("${entry.category}"="work";"${entry.activity}";"")
+                // =IF("${entry.category}"="work";"${entry.worktype}";"")
                 $contentLooksLikeFormula = false;
                 foreach ($replacer as $key => $content) {
                     $searchKey = '${' . $key . '}';

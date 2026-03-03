@@ -21,13 +21,13 @@ final class Version20220531145920 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Add invoice text columns to project and activity';
+        return 'Add invoice text columns to project and worktype';
     }
 
     public function up(Schema $schema): void
     {
-        $activities = $schema->getTable('chrotrack_activities');
-        $activities->addColumn('invoice_text', 'text', ['notnull' => false, 'default' => null]);
+        $worktypes = $schema->getTable('chrotrack_worktypes');
+        $worktypes->addColumn('invoice_text', 'text', ['notnull' => false, 'default' => null]);
 
         $projects = $schema->getTable('chrotrack_projects');
         $projects->addColumn('invoice_text', 'text', ['notnull' => false, 'default' => null]);
@@ -35,8 +35,8 @@ final class Version20220531145920 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $activities = $schema->getTable('chrotrack_activities');
-        $activities->dropColumn('invoice_text');
+        $worktypes = $schema->getTable('chrotrack_worktypes');
+        $worktypes->dropColumn('invoice_text');
 
         $projects = $schema->getTable('chrotrack_projects');
         $projects->dropColumn('invoice_text');

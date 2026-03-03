@@ -194,8 +194,8 @@
         <source>quick_entry.minimum_rows</source>
         <target state="translated">Rivien vähimmäismäärä</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">Ota merkinnät viimeiseltä X viikolta (tyhjä tai 0 koko ajalta)</target>
       </trans-unit>
       <trans-unit id="udkGKEU" resname="authentication">
@@ -262,8 +262,8 @@
         <source>lockdown_period</source>
         <target state="translated">Lukituskausi</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target state="translated">Edellisiltä viikoilta otettujen merkintöjen määrä</target>
       </trans-unit>
       <trans-unit id="wrnXs_a" resname="timesheet.rules.lockdown_period_timezone">

@@ -31,7 +31,7 @@ class ProjectQueryTest extends BaseQueryTest
 
         self::assertNull($sut->getProjectStart());
         self::assertNull($sut->getProjectEnd());
-        self::assertNull($sut->getGlobalActivities());
+        self::assertNull($sut->getGlobalWorktypes());
     }
 
     public function testSetter()
@@ -46,10 +46,10 @@ class ProjectQueryTest extends BaseQueryTest
         $sut->setProjectEnd($end);
         self::assertSame($end, $sut->getProjectEnd());
 
-        $sut->setGlobalActivities(false);
-        self::assertFalse($sut->getGlobalActivities());
+        $sut->setGlobalWorktypes(false);
+        self::assertFalse($sut->getGlobalWorktypes());
 
-        $sut->setGlobalActivities(true);
-        self::assertTrue($sut->getGlobalActivities());
+        $sut->setGlobalWorktypes(true);
+        self::assertTrue($sut->getGlobalWorktypes());
     }
 }

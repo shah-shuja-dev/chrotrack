@@ -258,8 +258,8 @@
         <source>theme.avatar_url</source>
         <target>Να επιτρέπετε η χρήση συνδέσμων για εικόνες προφίλ</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>Αριθμός καταχωρήσεων που λήφθηκαν από προηγούμενες εβδομάδες</target>
       </trans-unit>
       <trans-unit id="9efN4Oc" resname="calendar.dragdrop_data">
@@ -274,8 +274,8 @@
         <source>quick_entry.minimum_rows</source>
         <target state="translated">Ελάχιστος αριθμός γραμμών</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">Πάρε τον έλεγχο καταχωρήσεων από τις τελευταίες X εβδομάδες</target>
       </trans-unit>
       <trans-unit id="pBxkAF_" resname="copy_teams_on_create" approved="no">

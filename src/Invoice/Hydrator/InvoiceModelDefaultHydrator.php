@@ -105,13 +105,13 @@ final class InvoiceModelDefaultHydrator implements InvoiceModelHydrator
             }
 
             // since 2.0.15
-            $activity = $query->getActivity();
-            if ($activity !== null) {
-                $prefix = 'query.activity.';
+            $worktype = $query->getWorktype();
+            if ($worktype !== null) {
+                $prefix = 'query.worktype.';
 
                 $values = array_merge($values, [
-                    $prefix . 'name' => $activity->getName() ?? '',
-                    $prefix . 'comment' => $activity->getComment() ?? '',
+                    $prefix . 'name' => $worktype->getName() ?? '',
+                    $prefix . 'comment' => $worktype->getComment() ?? '',
                 ]);
             }
 

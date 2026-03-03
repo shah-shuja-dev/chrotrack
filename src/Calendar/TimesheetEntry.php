@@ -9,7 +9,7 @@
 
 namespace App\Calendar;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 
@@ -25,7 +25,7 @@ final class TimesheetEntry implements DragAndDropEntry
     public function getData(): array
     {
         $data = [
-            'activity' => $this->timesheet->getActivity()?->getId(),
+            'worktype' => $this->timesheet->getWorktype()?->getId(),
             'project' => $this->timesheet->getProject()?->getId(),
         ];
 
@@ -44,8 +44,8 @@ final class TimesheetEntry implements DragAndDropEntry
 
     public function getTitle(): string
     {
-        if ($this->timesheet->getActivity() !== null && $this->timesheet->getActivity()->getName() !== null) {
-            return $this->timesheet->getActivity()->getName();
+        if ($this->timesheet->getWorktype() !== null && $this->timesheet->getWorktype()->getName() !== null) {
+            return $this->timesheet->getWorktype()->getName();
         }
 
         if (null !== $this->timesheet->getProject() && $this->timesheet->getProject()->getName() !== null) {
@@ -65,9 +65,9 @@ final class TimesheetEntry implements DragAndDropEntry
         return 'dd_timesheet';
     }
 
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        return $this->timesheet->getActivity();
+        return $this->timesheet->getWorktype();
     }
 
     public function getProject(): ?Project

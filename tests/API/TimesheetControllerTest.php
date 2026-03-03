@@ -10,7 +10,7 @@
 namespace App\Tests\API;
 
 use App\API\BaseApiController;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Tag;
@@ -179,7 +179,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $query = [
             'customers' => ['1'],
             'projects' => ['1'],
-            'activities' => ['1'],
+            'worktypes' => ['1'],
             'page' => 2,
             'size' => 4,
             'order' => 'DESC',
@@ -233,7 +233,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $query = [
             'customer' => '1',
             'project' => '1',
-            'activity' => '1',
+            'worktype' => '1',
             'page' => 2,
             'size' => 5,
             'order' => 'DESC',
@@ -338,7 +338,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $startDate = new \DateTime('2020-03-27 14:35:59', new \DateTimeZone('Pacific/Tongatapu'));
         $endDate = (clone $startDate)->modify('+ 46385 seconds');
         $project = $em->getRepository(Project::class)->find(1);
-        $activity = $em->getRepository(Activity::class)->find(1);
+        $worktype = $em->getRepository(Worktype::class)->find(1);
 
         $tag = new Tag();
         $tag->setName('test');
@@ -353,7 +353,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
             ->setDescription('**foo**' . PHP_EOL . 'bar')
             ->setUser($this->getUserByRole(User::ROLE_USER))
             ->setProject($project)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->addTag($tag)
         ;
         $em->persist($timesheet);
@@ -368,7 +368,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         self::assertApiResponseTypeStructure('TimesheetEntity', $result);
 
         $expected = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'user' => 2,
             'tags' => [
@@ -425,7 +425,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $dateTime = new DateTimeFactory(new \DateTimeZone(self::TEST_TIMEZONE));
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'begin' => ($dateTime->createDateTime('-8 hours'))->format('Y-m-d H:m:0'),
             'end' => ($dateTime->createDateTime())->format('Y-m-d H:m:0'),
@@ -454,7 +454,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $dateTime = new DateTimeFactory(new \DateTimeZone(self::TEST_TIMEZONE));
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'begin' => ($dateTime->createDateTime('-8 hours'))->format('Y-m-d H:m:0'),
             'end' => ($dateTime->createDateTime())->format('Y-m-d H:m:0'),
@@ -488,7 +488,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         self::assertNotEquals($admin->getId(), $user->getId());
 
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'user' => $user->getId(),
             'begin' => ($dateTime->createDateTime('- 8 hours'))->format('Y-m-d H:m:0'),
@@ -527,14 +527,14 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $project->setVisible(true);
         $project->setCustomer($customer);
         $em->persist($project);
-        $activity = new Activity();
-        $activity->setName('foo-bar-3');
-        $activity->setVisible(true);
-        $em->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('foo-bar-3');
+        $worktype->setVisible(true);
+        $em->persist($worktype);
         $em->flush();
 
         $data = [
-            'activity' => $activity->getId(),
+            'worktype' => $worktype->getId(),
             'project' => $project->getId(),
             'begin' => (new \DateTime('- 8 hours'))->format('Y-m-d H:m:s'),
             'end' => (new \DateTime())->format('Y-m-d H:m:s'),
@@ -544,9 +544,9 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $this->assertApiCallValidationError($client->getResponse(), ['project']);
     }
 
-    // check for activity, as this is a required field. It will not be included in the select, as it is
+    // check for worktype, as this is a required field. It will not be included in the select, as it is
     // already filtered within the repository due to the hidden flag
-    public function testPostActionWithInvisibleActivity(): void
+    public function testPostActionWithInvisibleWorktype(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_USER);
 
@@ -561,21 +561,21 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $project->setVisible(true);
         $project->setCustomer($customer);
         $em->persist($project);
-        $activity = new Activity();
-        $activity->setName('foo-bar-3');
-        $activity->setVisible(false);
-        $em->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('foo-bar-3');
+        $worktype->setVisible(false);
+        $em->persist($worktype);
         $em->flush();
 
         $data = [
-            'activity' => $activity->getId(),
+            'worktype' => $worktype->getId(),
             'project' => $project->getId(),
             'begin' => (new \DateTime('- 8 hours'))->format('Y-m-d H:m'),
             'end' => (new \DateTime())->format('Y-m-d H:m'),
             'description' => 'foo',
         ];
         $this->request($client, '/api/timesheets', 'POST', [], json_encode($data));
-        $this->assertApiCallValidationError($client->getResponse(), ['activity']);
+        $this->assertApiCallValidationError($client->getResponse(), ['worktype']);
     }
 
     public function testPostActionWithNonBillableCustomer(): void
@@ -592,13 +592,13 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $project->setName('foo-bar-2');
         $project->setCustomer($customer);
         $em->persist($project);
-        $activity = new Activity();
-        $activity->setName('foo-bar-3');
-        $em->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('foo-bar-3');
+        $em->persist($worktype);
         $em->flush();
 
         $data = [
-            'activity' => $activity->getId(),
+            'worktype' => $worktype->getId(),
             'project' => $project->getId(),
             'begin' => (new \DateTime('- 8 hours'))->format('Y-m-d H:m'),
             'end' => (new \DateTime())->format('Y-m-d H:m'),
@@ -630,13 +630,13 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $project->setName('foo-bar-2');
         $project->setCustomer($customer);
         $em->persist($project);
-        $activity = new Activity();
-        $activity->setName('foo-bar-3');
-        $em->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('foo-bar-3');
+        $em->persist($worktype);
         $em->flush();
 
         $data = [
-            'activity' => $activity->getId(),
+            'worktype' => $worktype->getId(),
             'project' => $project->getId(),
             'begin' => (new \DateTime('- 8 hours'))->format('Y-m-d H:m'),
             'end' => (new \DateTime())->format('Y-m-d H:m'),
@@ -662,7 +662,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $client = $this->getClientForAuthenticatedUser(User::ROLE_TEAMLEAD);
         $timesheets = $this->importFixtureForUser(User::ROLE_USER);
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'begin' => ($dateTime->createDateTime('- 7 hours'))->format('Y-m-d\TH:m:0'),
             'end' => ($dateTime->createDateTime())->format('Y-m-d\TH:m:0'),
@@ -701,7 +701,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $timesheets = $this->importFixture($fixture);
 
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'begin' => (new \DateTime('- 7 hours'))->format('Y-m-d\TH:m:s'),
             'end' => (new \DateTime())->format('Y-m-d\TH:m:s'),
@@ -724,7 +724,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $timesheets = $this->importFixtureForUser(User::ROLE_USER);
 
         $data = [
-            'activity' => 10,
+            'worktype' => 10,
             'project' => 1,
             'begin' => (new \DateTime())->format('Y-m-d H:m'),
             'end' => (new \DateTime('- 1 hours'))->format('Y-m-d H:m'),
@@ -734,7 +734,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
 
         $response = $client->getResponse();
         self::assertEquals(400, $response->getStatusCode());
-        $this->assertApiCallValidationError($response, ['activity'], false, ['End date must not be earlier then start date.']);
+        $this->assertApiCallValidationError($response, ['worktype'], false, ['End date must not be earlier then start date.']);
     }
 
     // TODO: TEST PATCH FOR EXPORTED TIMESHEET FOR USER WITHOUT PERMISSION IS REJECTED
@@ -1058,7 +1058,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $timesheet = $em->getRepository(Timesheet::class)->find($result['id']);
         $this->assertInstanceOf(\DateTime::class, $timesheet->getBegin());
         $this->assertNull($timesheet->getEnd());
-        self::assertEquals(1, $timesheet->getActivity()->getId());
+        self::assertEquals(1, $timesheet->getWorktype()->getId());
         self::assertEquals(1, $timesheet->getProject()->getId());
         $this->assertEmpty($timesheet->getDescription());
         $this->assertEmpty($timesheet->getTags());
@@ -1094,7 +1094,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $this->assertInstanceOf(\DateTime::class, $timesheet->getBegin());
         self::assertEquals($begin->format(BaseApiController::DATE_FORMAT_PHP), $timesheet->getBegin()->format(BaseApiController::DATE_FORMAT_PHP));
         $this->assertNull($timesheet->getEnd());
-        self::assertEquals(1, $timesheet->getActivity()->getId());
+        self::assertEquals(1, $timesheet->getWorktype()->getId());
         self::assertEquals(1, $timesheet->getProject()->getId());
         $this->assertEmpty($timesheet->getDescription());
         $this->assertEmpty($timesheet->getTags());
@@ -1139,7 +1139,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $timesheet = $em->getRepository(Timesheet::class)->find($result['id']);
         $this->assertInstanceOf(\DateTime::class, $timesheet->getBegin());
         $this->assertNull($timesheet->getEnd());
-        self::assertEquals(1, $timesheet->getActivity()->getId());
+        self::assertEquals(1, $timesheet->getWorktype()->getId());
         self::assertEquals(1, $timesheet->getProject()->getId());
         self::assertEquals('foo', $timesheet->getDescription());
         self::assertEquals(['another', 'testing', 'bar'], $timesheet->getTagsAsArray());
@@ -1177,7 +1177,7 @@ class TimesheetControllerTest extends APIControllerBaseTest
         $dateTime = new DateTimeFactory(new \DateTimeZone(self::TEST_TIMEZONE));
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
-            'activity' => 1,
+            'worktype' => 1,
             'project' => 1,
             'begin' => ($dateTime->createDateTime('- 8 hours'))->format('Y-m-d H:m:0'),
             'end' => ($dateTime->createDateTime())->format('Y-m-d H:m:0'),

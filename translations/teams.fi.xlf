@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target state="translated">Projektilla on rajoitettu käyttöoikeus, koska tiimin käyttöoikeudet on asetettu asiakkaalle.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">Työtehtävällä on rajoitettu käyttöoikeus, koska tiimin käyttöoikeudet on asetettu projektille ja/tai asiakkaalle.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

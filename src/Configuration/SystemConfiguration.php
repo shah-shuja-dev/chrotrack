@@ -406,9 +406,9 @@ final class SystemConfiguration
         return (bool) $this->find('timesheet.markdown_content');
     }
 
-    public function isTimesheetRequiresActivity(): bool
+    public function isTimesheetRequiresWorktype(): bool
     {
-        return (bool) $this->find('timesheet.rules.require_activity');
+        return (bool) $this->find('timesheet.rules.require_worktype');
     }
 
     public function getTimesheetActiveEntriesHardLimit(): int
@@ -466,7 +466,7 @@ final class SystemConfiguration
 
     public function getQuickEntriesRecentAmount(): int
     {
-        return $this->getIncrement('quick_entry.recent_activities', 5, 5);
+        return $this->getIncrement('quick_entry.recent_worktypes', 5, 5);
     }
 
     // ========== Company configurations ==========

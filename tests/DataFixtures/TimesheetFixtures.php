@@ -9,7 +9,7 @@
 
 namespace App\Tests\DataFixtures;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Tag;
 use App\Entity\Timesheet;
@@ -37,9 +37,9 @@ final class TimesheetFixtures implements TestFixture
      */
     private $running = 0;
     /**
-     * @var Activity[]
+     * @var Worktype[]
      */
-    private $activities = [];
+    private $worktypes = [];
     /**
      * @var Project[]
      */
@@ -162,12 +162,12 @@ final class TimesheetFixtures implements TestFixture
     }
 
     /**
-     * @param Activity[] $activities
+     * @param Worktype[] $worktypes
      * @return TimesheetFixtures
      */
-    public function setActivities(array $activities): TimesheetFixtures
+    public function setWorktypes(array $worktypes): TimesheetFixtures
     {
-        $this->activities = $activities;
+        $this->worktypes = $worktypes;
 
         return $this;
     }
@@ -222,9 +222,9 @@ final class TimesheetFixtures implements TestFixture
     {
         $created = [];
 
-        $activities = $this->activities;
-        if (empty($activities)) {
-            $activities = $this->getAllActivities($manager);
+        $worktypes = $this->worktypes;
+        if (empty($worktypes)) {
+            $worktypes = $this->getAllWorktypes($manager);
         }
 
         $projects = $this->projects;
@@ -256,8 +256,8 @@ final class TimesheetFixtures implements TestFixture
             }
 
             $user = $users[array_rand($users)];
-            $activity = $activities[array_rand($activities)];
-            $project = $activity->getProject();
+            $worktype = $worktypes[array_rand($worktypes)];
+            $project = $worktype->getProject();
 
             if (null === $project) {
                 $project = $projects[array_rand($projects)];
@@ -265,7 +265,7 @@ final class TimesheetFixtures implements TestFixture
 
             $timesheet = $this->createTimesheetEntry(
                 $user,
-                $activity,
+                $worktype,
                 $project,
                 $description,
                 $this->getDateTime($i),
@@ -280,8 +280,8 @@ final class TimesheetFixtures implements TestFixture
         }
 
         for ($i = 0; $i < $this->running; $i++) {
-            $activity = $activities[array_rand($activities)];
-            $project = $activity->getProject();
+            $worktype = $worktypes[array_rand($worktypes)];
+            $project = $worktype->getProject();
             $user = $users[array_rand($users)];
 
             if (null === $project) {
@@ -290,7 +290,7 @@ final class TimesheetFixtures implements TestFixture
 
             $timesheet = $this->createTimesheetEntry(
                 $user,
-                $activity,
+                $worktype,
                 $project,
                 $faker->text(),
                 $this->getDateTime($i),
@@ -346,13 +346,13 @@ final class TimesheetFixtures implements TestFixture
 
     /**
      * @param ObjectManager $manager
-     * @return array<int|string, Activity>
+     * @return array<int|string, Worktype>
      */
-    private function getAllActivities(ObjectManager $manager): array
+    private function getAllWorktypes(ObjectManager $manager): array
     {
         $all = [];
-        /** @var Activity[] $entries */
-        $entries = $manager->getRepository(Activity::class)->findAll();
+        /** @var Worktype[] $entries */
+        $entries = $manager->getRepository(Worktype::class)->findAll();
         foreach ($entries as $temp) {
             $all[$temp->getId()] = $temp;
         }
@@ -394,7 +394,7 @@ final class TimesheetFixtures implements TestFixture
 
     /**
      * @param User $user
-     * @param Activity $activity
+     * @param Worktype $worktype
      * @param Project $project
      * @param string $description
      * @param \DateTime $start
@@ -402,7 +402,7 @@ final class TimesheetFixtures implements TestFixture
      * @param bool $setEndDate
      * @return Timesheet
      */
-    private function createTimesheetEntry(User $user, Activity $activity, Project $project, $description, \DateTime $start, $tagArray = [], $setEndDate = true)
+    private function createTimesheetEntry(User $user, Worktype $worktype, Project $project, $description, \DateTime $start, $tagArray = [], $setEndDate = true)
     {
         $end = clone $start;
         $end = $end->modify('+ ' . (rand(1, 86400)) . ' seconds');
@@ -412,7 +412,7 @@ final class TimesheetFixtures implements TestFixture
         $rate = Util::calculateRate($hourlyRate, $duration);
 
         $entry = new Timesheet();
-        $entry->setActivity($activity);
+        $entry->setWorktype($worktype);
         $entry->setProject($project);
         $entry->setDescription($description);
         $entry->setUser($user);

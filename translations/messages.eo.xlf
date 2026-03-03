@@ -143,8 +143,8 @@
         <source>projects</source>
         <target>Projektoj</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Aktivaĵoj</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -237,8 +237,8 @@
         <source>timeBudget</source>
         <target>Tempobuĝeto</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktivaĵo</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -661,8 +661,8 @@
         <source>stats.userTotal</source>
         <target>Uzantoj</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Aktivaĵoj</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -864,14 +864,14 @@
         <target>Kreita je la %date% per %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Viaj aktivaj tempomezuroj</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Restartigi unu de viaj lastaj aktivaĵoj</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">

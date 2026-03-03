@@ -281,7 +281,7 @@ export default class ChroTrackFormSelect extends ChroTrackFormPlugin {
         options.forEach(child => node.appendChild(child));
         emptyOpts.forEach(child => node.appendChild(child));
 
-        // if available, re-select the previous selected option (mostly usable for global activities)
+        // if available, re-select the previous selected option (mostly usable for global worktypes)
         node.value = selectedValue;
 
         // pre-select an option if it is the only available one
@@ -455,8 +455,8 @@ export default class ChroTrackFormSelect extends ChroTrackFormPlugin {
 
                 const selectValue = apiSelect.value;
 
-                // Problem: select a project with activities and then select a customer that has no project
-                // results in a wrong URL, it triggers "activities?project=" instead of using the "emptyUrl"
+                // Problem: select a project with worktypes and then select a customer that has no project
+                // results in a wrong URL, it triggers "worktypes?project=" instead of using the "emptyUrl"
                 if (selectValue === undefined || selectValue === null || selectValue === '' || (Array.isArray(selectValue) && selectValue.length === 0)) {
                     if (apiSelect.dataset['emptyUrl'] === undefined) {
                         this._updateSelect(targetSelectId, {});

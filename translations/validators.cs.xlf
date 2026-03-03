@@ -74,8 +74,8 @@
         <source>This timesheet is already exported.</source>
         <target state="translated">Tento pracovní výkaz už byl exportován.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Musí být vybrána aktivita.</target>
       </trans-unit>
       <trans-unit id="dcPei9G" resname="Sorry, the budget is used up.">

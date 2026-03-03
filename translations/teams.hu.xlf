@@ -26,8 +26,8 @@
         <source>team.project_visibility_inherited</source>
         <target>A projekt korlátolt hozzáférésű, mivel csoport engedélyek vannak beállítva a kliensnek.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>A tevékenység korlátolt hozzáférésű, mivel csoport engedélyek vannak beállítva a projektnek és/vagy a kliensnek.</target>
       </trans-unit>
     </body>

@@ -9,7 +9,7 @@
 
 namespace App\Repository\Query;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
@@ -78,15 +78,15 @@ class InvoiceQuery extends TimesheetQuery
     }
 
     /**
-     * Helper method, because many templates access {{ model.query.activity }} directly.
+     * Helper method, because many templates access {{ model.query.worktype }} directly.
      *
-     * @return Activity|null
+     * @return Worktype|null
      */
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        $activities = $this->getActivities();
-        if (\count($activities) === 1) {
-            return $activities[0];
+        $worktypes = $this->getWorktypes();
+        if (\count($worktypes) === 1) {
+            return $worktypes[0];
         }
 
         return null;

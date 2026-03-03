@@ -11,7 +11,7 @@ namespace App\Tests\Controller\Reporting;
 
 use App\Entity\User;
 use App\Tests\Controller\ControllerBaseTest;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\CustomerFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -41,14 +41,14 @@ class ProjectDetailsControllerTest extends ControllerBaseTest
         $projects->setIsVisible(true);
         $projects = $this->importFixture($projects);
 
-        $activities = new ActivityFixtures();
-        $activities->setAmount(1);
-        $activities->setIsGlobal(true);
-        $activities = $this->importFixture($activities);
+        $worktypes = new WorktypeFixtures();
+        $worktypes->setAmount(1);
+        $worktypes->setIsGlobal(true);
+        $worktypes = $this->importFixture($worktypes);
 
         $timesheets = new TimesheetFixtures();
         $timesheets->setAmount(50);
-        $timesheets->setActivities($activities);
+        $timesheets->setWorktypes($worktypes);
         $this->importFixture($timesheets);
 
         $this->assertAccessIsGranted($client, '/reporting/project_details');

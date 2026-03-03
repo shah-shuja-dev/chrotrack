@@ -121,8 +121,8 @@ mpdf-->
                     {% if invoiceLineItem['entry.description'] is not empty %}
                         {{ invoiceLineItem['entry.description']|nl2br }}
                     {% else %}
-                        {% if invoiceLineItem['entry.activity'] is defined %}
-                            {{ invoiceLineItem['entry.activity'] }} /
+                        {% if invoiceLineItem['entry.worktype'] is defined %}
+                            {{ invoiceLineItem['entry.worktype'] }} /
                         {% endif %}
                         {{ invoiceLineItem['entry.project'] }}
                     {% endif %}

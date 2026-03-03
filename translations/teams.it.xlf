@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target>Crea un nuovo gruppo per limitare l'accesso</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>L'attività ha un accesso limitato, perché le autorizzazioni del gruppo sono impostate per il progetto e/o il cliente.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">

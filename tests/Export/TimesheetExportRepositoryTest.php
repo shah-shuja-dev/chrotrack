@@ -9,7 +9,7 @@
 
 namespace App\Tests\Export;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -31,7 +31,7 @@ class TimesheetExportRepositoryTest extends TestCase
 
         $sut = new TimesheetExportRepository($repository);
 
-        $sut->setExported([new Timesheet(), null, new \stdClass(), new Timesheet(), new Activity()]);
+        $sut->setExported([new Timesheet(), null, new \stdClass(), new Timesheet(), new Worktype()]);
         // test else for empty array
         /* @phpstan-ignore-next-line */
         $sut->setExported([new Customer('foo'), new Project()]);

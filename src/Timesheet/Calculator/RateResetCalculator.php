@@ -27,7 +27,7 @@ final class RateResetCalculator implements CalculatorInterface
         // check if a field changed, that is relevant for the rate calculation
         // reset all rates, because most users do not even see their rates and would not be able
         // to change the rate, even if they knew that the changed project has another base rate
-        foreach (['project', 'activity', 'user'] as $field) {
+        foreach (['project', 'worktype', 'user'] as $field) {
             if (\array_key_exists($field, $changeset)) {
                 $record->resetRates();
                 break;

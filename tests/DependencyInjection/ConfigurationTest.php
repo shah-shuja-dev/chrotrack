@@ -289,7 +289,7 @@ class ConfigurationTest extends TestCase
                     'lockdown_period_timezone' => null,
                     'break_warning_duration' => 0,
                     'long_running_duration' => 0,
-                    'require_activity' => true,
+                    'require_worktype' => true,
                 ],
                 'duration_increment' => 15,
                 'time_increment' => 15,
@@ -339,7 +339,7 @@ class ConfigurationTest extends TestCase
                 'weekends' => true,
                 'dragdrop_amount' => 5,
                 'dragdrop_data' => false,
-                'title_pattern' => '{activity}',
+                'title_pattern' => '{worktype}',
             ],
             'theme' => [
                 'show_about' => true,
@@ -419,14 +419,14 @@ class ConfigurationTest extends TestCase
                 'financial_year' => null,
             ],
             'quick_entry' => [
-                'recent_activities' => 5,
-                'recent_activity_weeks' => null,
+                'recent_worktypes' => 5,
+                'recent_worktype_weeks' => null,
                 'minimum_rows' => 3,
             ],
             'project' => [
                 'copy_teams_on_create' => false,
             ],
-            'activity' => [
+            'worktype' => [
                 'allow_inline_create' => false,
             ],
             'customer' => [

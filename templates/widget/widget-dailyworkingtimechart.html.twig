@@ -2,7 +2,7 @@
 {% set chart_id = options.id %}
 {% set backgroundColor = config('theme.chart.background_color') %}
 {% set gridColor = config('theme.chart.grid_color') %}
-{% set activities = data.activities %}
+{% set worktypes = data.worktypes %}
 {% set data = data.data %}
 
 <div class="chart">
@@ -24,20 +24,20 @@
                         {%- endfor %}
                     ],
                     datasets: [
-                        {% for activityId, activity in activities -%}
-                        {% set activityColor = activity.activity|color|default(activity.project|color|default(backgroundColor)) %}
-                        {% set activityName = activity.activity.name %}
+                        {% for worktypeId, worktype in worktypes -%}
+                        {% set worktypeColor = worktype.worktype|color|default(worktype.project|color|default(backgroundColor)) %}
+                        {% set worktypeName = worktype.worktype.name %}
                         {
-                            label: '{{ activityName }}',
-                            backgroundColor: '{{ activityColor }}',
+                            label: '{{ worktypeName }}',
+                            backgroundColor: '{{ worktypeColor }}',
                             borderColor: '#fff',
                             borderWidth: 1,
                             data: [
                                 {%- for day in data -%}
                                     {% set realDayData = null %}
                                     {%- for entry in day.details -%}
-                                        {% set loopId = (entry.project.id ~ '_' ~ entry.activity.id) %}
-                                        {%- if loopId == activityId -%}
+                                        {% set loopId = (entry.project.id ~ '_' ~ entry.worktype.id) %}
+                                        {%- if loopId == worktypeId -%}
                                             {% set realDayData = entry.duration|chart_duration %}
                                         {%- endif -%}
                                     {%- endfor -%}
@@ -53,9 +53,9 @@
                                 {%- for day in data -%}
                                     {% set realDayData = null %}
                                     {%- for entry in day.details -%}
-                                        {% set loopId = (entry.project.id ~ '_' ~ entry.activity.id) %}
-                                        {%- if loopId == activityId -%}
-                                            {% set realDayData = {duration: entry.duration|duration, billable: day.totalDurationBillable|duration, project: entry.project.name, customer: entry.project.customer.name, activity: entry.activity.name, total: day.totalDuration|duration} %}
+                                        {% set loopId = (entry.project.id ~ '_' ~ entry.worktype.id) %}
+                                        {%- if loopId == worktypeId -%}
+                                            {% set realDayData = {duration: entry.duration|duration, billable: day.totalDurationBillable|duration, project: entry.project.name, customer: entry.project.customer.name, worktype: entry.worktype.name, total: day.totalDuration|duration} %}
                                         {%- endif -%}
                                     {%- endfor -%}
                                     {%- if realDayData is not null -%}
@@ -102,7 +102,7 @@
                             callbacks: {
                                 label: function(tooltipItem) {
                                     const tooltipData = tooltipItem.dataset.realData[tooltipItem.dataIndex];
-                                    return ' ' + tooltipData.duration + ': ' + tooltipData.activity;
+                                    return ' ' + tooltipData.duration + ': ' + tooltipData.worktype;
                                 },
                                 beforeTitle: function(tooltipItems) {
                                     const tooltipItem = tooltipItems[0];

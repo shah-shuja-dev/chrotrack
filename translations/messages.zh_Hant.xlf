@@ -199,8 +199,8 @@
         <source>projects</source>
         <target state="translated">專案</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target state="translated">活動</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -309,8 +309,8 @@
         <source>timeBudget</source>
         <target state="translated">時間預算</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">活動</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -665,8 +665,8 @@
         <source>stats.userTotal</source>
         <target state="translated">使用者</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">活動</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">

@@ -123,8 +123,8 @@
         <source>projects</source>
         <target state="translated">Projeler</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target state="translated">Etkinlikler</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -213,8 +213,8 @@
         <source>timeBudget</source>
         <target state="translated">Zaman bütçesi</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Etkinlik</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -590,8 +590,8 @@
         <source>stats.userTotal</source>
         <target state="translated">Kullanıcılar</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">Etkinlikler</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -773,14 +773,14 @@
         <target state="translated">%date% tarihinde %chrotrack% ile oluşturuldu</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target state="translated">Etkin zaman ölçümleriniz</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">Son etkinliklerinizden birini yeniden başlat</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1194,8 +1194,8 @@
         <source>invoiceText</source>
         <target state="translated">Fatura metni</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Genel etkinliklere izin ver</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">
@@ -1370,12 +1370,12 @@
         <source>help.invoiceTemplate</source>
         <target state="translated">Fatura bu şablon ile oluşturulur.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Ayar kapalıysa, süreler yalnızca projeye özgü etkinliklerle kaydedilebilir.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Bir proje seçmezseniz, bu etkinlik genel olur ve herhangi bir projeyle birleştirilebilir. Bir proje seçerseniz, etkinlik yalnızca o projeyle kullanılabilir. Ayar daha sonra değiştirilemez.</target>
       </trans-unit>
       <trans-unit id="1MfS6X5" resname="remove_filter">
@@ -1414,8 +1414,8 @@
         <source>api_password.intro</source>
         <target state="translated">API parolası ChroTrack ve uygulamalarınız arasındaki iletişim için kullanılır</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Etkinlik olmadan</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

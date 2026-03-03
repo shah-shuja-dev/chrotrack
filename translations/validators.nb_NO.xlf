@@ -34,8 +34,8 @@
         <source>This value is not a valid role.</source>
         <target>Denne verdien er ikke en gyldig rolle.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>En aktivitet må velges.</target>
       </trans-unit>
       <trans-unit id="mjlH0la" resname="This timesheet is already exported.">

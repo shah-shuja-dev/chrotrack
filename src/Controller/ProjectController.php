@@ -31,10 +31,10 @@ use App\Form\Type\ProjectType;
 use App\Project\ProjectDuplicationService;
 use App\Project\ProjectService;
 use App\Project\ProjectStatisticService;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\ProjectRateRepository;
 use App\Repository\ProjectRepository;
-use App\Repository\Query\ActivityQuery;
+use App\Repository\Query\WorktypeQuery;
 use App\Repository\Query\ProjectQuery;
 use App\Repository\TeamRepository;
 use App\Utils\Context;
@@ -294,25 +294,25 @@ final class ProjectController extends AbstractController
         return $this->redirectToRoute('project_details', ['id' => $project->getId()]);
     }
 
-    #[Route(path: '/{id}/activities/{page}', defaults: ['page' => 1], name: 'project_activities', methods: ['GET', 'POST'])]
+    #[Route(path: '/{id}/worktypes/{page}', defaults: ['page' => 1], name: 'project_worktypes', methods: ['GET', 'POST'])]
     #[IsGranted('view', 'project')]
-    public function activitiesAction(Project $project, int $page, ActivityRepository $activityRepository): Response
+    public function worktypesAction(Project $project, int $page, WorktypeRepository $worktypeRepository): Response
     {
-        $query = new ActivityQuery();
+        $query = new WorktypeQuery();
         $query->setCurrentUser($this->getUser());
         $query->setPage($page);
         $query->setPageSize(5);
         $query->addProject($project);
         $query->setExcludeGlobals(true);
         $query->setShowBoth();
-        $query->addOrderGroup('visible', ActivityQuery::ORDER_DESC);
-        $query->addOrderGroup('name', ActivityQuery::ORDER_ASC);
+        $query->addOrderGroup('visible', WorktypeQuery::ORDER_DESC);
+        $query->addOrderGroup('name', WorktypeQuery::ORDER_ASC);
 
-        $entries = $activityRepository->getPagerfantaForQuery($query);
+        $entries = $worktypeRepository->getPagerfantaForQuery($query);
 
-        return $this->render('project/embed_activities.html.twig', [
+        return $this->render('project/embed_worktypes.html.twig', [
             'project' => $project,
-            'activities' => $entries,
+            'worktypes' => $entries,
             'page' => $page,
             'now' => $this->getDateTimeFactory()->createDateTime(),
         ]);

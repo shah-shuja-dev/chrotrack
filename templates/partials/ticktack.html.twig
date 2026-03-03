@@ -2,7 +2,7 @@
 {% set hasActiveRecords = active_timesheets is not empty %}
 {% if not hasActiveRecords %}
     {# fake entry, because at least one html template node is needed #}
-    {% set active_timesheets = [{'id': '000', 'begin': null, 'activity': {'name': ''}, 'project': {'name': '', 'customer': {'name': ''}}}] %}
+    {% set active_timesheets = [{'id': '000', 'begin': null, 'worktype': {'name': ''}, 'project': {'name': '', 'customer': {'name': ''}}}] %}
 {% endif %}
 <div class="nav-item d-flex me-sm-3 me-1">
     <div class="btn-list">

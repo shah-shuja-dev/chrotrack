@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target>Projekt ima ograničen pristup jer su timske dozvole postavljene za kupca.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>Aktivnost ima ograničen pristup jer su timske dozvole postavljena za projekt i/ili kupca.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

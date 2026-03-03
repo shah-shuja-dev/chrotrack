@@ -10,7 +10,7 @@
 namespace App\Tests\Calendar;
 
 use App\Calendar\TimesheetEntry;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Tag;
 use App\Entity\Timesheet;
@@ -24,32 +24,32 @@ class TimesheetEntryTest extends TestCase
     public function testConstruct()
     {
         $project = new Project();
-        $activity = new Activity();
-        $activity->setName('a wonderful activity!!');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('a wonderful worktype!!');
+        $worktype->setProject($project);
         $timesheet = new Timesheet();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project);
         $timesheet->setDescription('hello foo bar');
         $timesheet->addTag((new Tag())->setName('bulb'));
         $timesheet->addTag((new Tag())->setName('action test'));
 
         $expectedData = [
-            'activity' => null,
+            'worktype' => null,
             'project' => null,
         ];
 
         $sut = new TimesheetEntry($timesheet, '#cccccc');
 
-        $this->assertEquals('a wonderful activity!!', $sut->getTitle());
+        $this->assertEquals('a wonderful worktype!!', $sut->getTitle());
         $this->assertEquals('#cccccc', $sut->getColor());
         $this->assertSame($project, $sut->getProject());
-        $this->assertSame($activity, $sut->getActivity());
+        $this->assertSame($worktype, $sut->getWorktype());
         $this->assertEquals('dd_timesheet', $sut->getBlockName());
         $this->assertEquals($expectedData, $sut->getData());
 
         $expectedData = [
-            'activity' => null,
+            'worktype' => null,
             'project' => null,
             'tags' => 'bulb,action test',
             'description' => 'hello foo bar',
@@ -65,7 +65,7 @@ class TimesheetEntryTest extends TestCase
         $timesheet = new Timesheet();
 
         $expectedData = [
-            'activity' => null,
+            'worktype' => null,
             'project' => null,
         ];
 
@@ -74,7 +74,7 @@ class TimesheetEntryTest extends TestCase
         $this->assertEquals('', $sut->getTitle());
         $this->assertEquals('#ddd', $sut->getColor());
         $this->assertNull($sut->getProject());
-        $this->assertNull($sut->getActivity());
+        $this->assertNull($sut->getWorktype());
         $this->assertEquals($expectedData, $sut->getData());
     }
 

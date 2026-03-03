@@ -9,7 +9,7 @@
 
 namespace App\Tests\Entity;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Tag;
@@ -40,7 +40,7 @@ class TimesheetTest extends TestCase
         self::assertSame(0, $sut->getDuration(false));
         self::assertNull($sut->getCalculatedDuration());
         self::assertNull($sut->getUser());
-        self::assertNull($sut->getActivity());
+        self::assertNull($sut->getWorktype());
         self::assertNull($sut->getProject());
         self::assertNull($sut->getDescription());
         self::assertSame(0.00, $sut->getRate());
@@ -83,13 +83,13 @@ class TimesheetTest extends TestCase
         $project->setName('Test Project');
         $project->setCustomer($customer);
 
-        $activity = new Activity();
-        $activity->setName('Test');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('Test');
+        $worktype->setProject($project);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
 
         return $entity;

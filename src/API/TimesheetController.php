@@ -11,12 +11,12 @@ namespace App\API;
 
 use App\Entity\Timesheet;
 use App\Entity\User;
-use App\Event\RecentActivityEvent;
+use App\Event\RecentWorktypeEvent;
 use App\Event\TimesheetDuplicatePostEvent;
 use App\Event\TimesheetDuplicatePreEvent;
 use App\Event\TimesheetMetaDefinitionEvent;
 use App\Form\API\TimesheetApiEditForm;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\CustomerRepository;
 use App\Repository\ProjectRepository;
 use App\Repository\Query\TimesheetQuery;
@@ -81,8 +81,8 @@ final class TimesheetController extends BaseApiController
     #[Rest\QueryParam(name: 'customers', map: true, requirements: '\d+', strict: true, nullable: true, default: [], description: 'List of customer IDs to filter, e.g.: customers[]=1&customers[]=2')]
     #[Rest\QueryParam(name: 'project', requirements: '\d+', strict: true, nullable: true, description: 'Project ID to filter timesheets')]
     #[Rest\QueryParam(name: 'projects', map: true, requirements: '\d+', strict: true, nullable: true, default: [], description: 'List of project IDs to filter, e.g.: projects[]=1&projects[]=2')]
-    #[Rest\QueryParam(name: 'activity', requirements: '\d+', strict: true, nullable: true, description: 'Activity ID to filter timesheets')]
-    #[Rest\QueryParam(name: 'activities', map: true, requirements: '\d+', strict: true, nullable: true, default: [], description: 'List of activity IDs to filter, e.g.: activities[]=1&activities[]=2')]
+    #[Rest\QueryParam(name: 'worktype', requirements: '\d+', strict: true, nullable: true, description: 'Worktype ID to filter timesheets')]
+    #[Rest\QueryParam(name: 'worktypes', map: true, requirements: '\d+', strict: true, nullable: true, default: [], description: 'List of worktype IDs to filter, e.g.: worktypes[]=1&worktypes[]=2')]
     #[Rest\QueryParam(name: 'page', requirements: '\d+', strict: true, nullable: true, description: 'The page to display, renders a 404 if not found (default: 1)')]
     #[Rest\QueryParam(name: 'size', requirements: '\d+', strict: true, nullable: true, description: 'The amount of entries for each page (default: 50)')]
     #[Rest\QueryParam(name: 'tags', map: true, strict: true, nullable: true, default: [], description: 'List of tag names, e.g. tags[]=bar&tags[]=foo')]
@@ -96,7 +96,7 @@ final class TimesheetController extends BaseApiController
     #[Rest\QueryParam(name: 'full', strict: true, nullable: true, description: 'Allows to fetch fully serialized objects including subresources. Allowed values: true (default: false)')]
     #[Rest\QueryParam(name: 'term', description: 'Free search term')]
     #[Rest\QueryParam(name: 'modified_after', requirements: [new Constraints\DateTime(format: 'Y-m-d\TH:i:s')], strict: true, nullable: true, description: 'Only records changed after this date will be included (format: HTML5). Available since ChroTrack 1.10 and works only for records that were created/updated since then.')]
-    public function cgetAction(ParamFetcherInterface $paramFetcher, CustomerRepository $customerRepository, ProjectRepository $projectRepository, ActivityRepository $activityRepository, UserRepository $userRepository): Response
+    public function cgetAction(ParamFetcherInterface $paramFetcher, CustomerRepository $customerRepository, ProjectRepository $projectRepository, WorktypeRepository $worktypeRepository, UserRepository $userRepository): Response
     {
         $query = new TimesheetQuery(false);
         $seeAll = false;
@@ -155,19 +155,19 @@ final class TimesheetController extends BaseApiController
             $query->addProject($project);
         }
 
-        /** @var array<int> $activities */
-        $activities = $paramFetcher->get('activities');
-        $activity = $paramFetcher->get('activity');
-        if (\is_string($activity) && $activity !== '') {
-            $activities[] = $activity;
+        /** @var array<int> $worktypes */
+        $worktypes = $paramFetcher->get('worktypes');
+        $worktype = $paramFetcher->get('worktype');
+        if (\is_string($worktype) && $worktype !== '') {
+            $worktypes[] = $worktype;
         }
 
-        foreach (array_unique($activities) as $activityId) {
-            $activity = $activityRepository->find($activityId);
-            if ($activity === null) {
-                throw $this->createNotFoundException('Unknown activity: ' . $activity);
+        foreach (array_unique($worktypes) as $worktypeId) {
+            $worktype = $worktypeRepository->find($worktypeId);
+            if ($worktype === null) {
+                throw $this->createNotFoundException('Unknown worktype: ' . $worktype);
             }
-            $query->addActivity($activity);
+            $query->addWorktype($worktype);
         }
 
         $page = $paramFetcher->get('page');
@@ -401,10 +401,10 @@ final class TimesheetController extends BaseApiController
     }
 
     /**
-     * Returns the collection of recent user activities
+     * Returns the collection of recent user worktypes
      */
     #[IsGranted('view_own_timesheet')]
-    #[OA\Response(response: 200, description: 'Returns the collection of recent user activities (always the latest entry of a unique working set grouped by customer, project and activity)', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/TimesheetCollectionExpanded')))]
+    #[OA\Response(response: 200, description: 'Returns the collection of recent user worktypes (always the latest entry of a unique working set grouped by customer, project and worktype)', content: new OA\JsonContent(type: 'array', items: new OA\Items(ref: '#/components/schemas/TimesheetCollectionExpanded')))]
     #[Rest\Get(path: '/recent', name: 'recent_timesheet')]
     #[ApiSecurity(name: 'apiUser')]
     #[ApiSecurity(name: 'apiToken')]
@@ -425,12 +425,12 @@ final class TimesheetController extends BaseApiController
             $begin = $this->getDateTimeFactory($user)->createDateTime($reqBegin);
         }
 
-        $data = $this->repository->getRecentActivities($user, $begin, $limit);
+        $data = $this->repository->getRecentWorktypes($user, $begin, $limit);
 
-        $recentActivity = new RecentActivityEvent($user, $data);
-        $this->dispatcher->dispatch($recentActivity);
+        $recentWorktype = new RecentWorktypeEvent($user, $data);
+        $this->dispatcher->dispatch($recentWorktype);
 
-        $view = new View($recentActivity->getRecentActivities(), 200);
+        $view = new View($recentWorktype->getRecentWorktypes(), 200);
         $view->getContext()->setGroups(self::GROUPS_COLLECTION_FULL);
 
         return $this->viewHandler->handle($view);
@@ -484,7 +484,7 @@ final class TimesheetController extends BaseApiController
      * Restarts a previously stopped timesheet record for the current user
      */
     #[IsGranted('start', 'timesheet')]
-    #[OA\Response(response: 200, description: 'Restarts a timesheet record for the same customer, project, activity combination. The current user will be the owner of the new record. ChroTrack tries to stop running records, which is expected to fail depending on the configured rules. Data will be copied from the original record if requested.', content: new OA\JsonContent(ref: '#/components/schemas/TimesheetEntity'))]
+    #[OA\Response(response: 200, description: 'Restarts a timesheet record for the same customer, project, worktype combination. The current user will be the owner of the new record. ChroTrack tries to stop running records, which is expected to fail depending on the configured rules. Data will be copied from the original record if requested.', content: new OA\JsonContent(ref: '#/components/schemas/TimesheetEntity'))]
     #[OA\Parameter(name: 'id', in: 'path', description: 'Timesheet record ID to restart', required: true)]
     #[Rest\Get(path: '/{id}/restart', name: 'restart_timesheet_get', requirements: ['id' => '\d+'])]
     #[Rest\Patch(path: '/{id}/restart', name: 'restart_timesheet', requirements: ['id' => '\d+'])]
@@ -508,7 +508,7 @@ final class TimesheetController extends BaseApiController
 
         $copyTimesheet
             ->setBegin($begin)
-            ->setActivity($timesheet->getActivity())
+            ->setWorktype($timesheet->getWorktype())
             ->setProject($timesheet->getProject())
         ;
 

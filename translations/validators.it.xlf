@@ -66,8 +66,8 @@
         <source>At least one team leader must be assigned to the team.</source>
         <target>Almeno un caposquadra deve essere assegnato alla squadra.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>È necessario selezionare un'attività.</target>
       </trans-unit>
       <trans-unit id="mjlH0la" resname="This timesheet is already exported.">

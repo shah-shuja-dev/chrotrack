@@ -251,8 +251,8 @@
         <source>project</source>
         <target>پروژه</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>فعالیت</target>
       </trans-unit>
       <trans-unit id="qbD0dHa" resname="timeBudget">
@@ -335,8 +335,8 @@
         <source>users</source>
         <target>کاربران</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>فعالیت ها</target>
       </trans-unit>
       <trans-unit id="JXfA9Ve" resname="projects">
@@ -687,8 +687,8 @@
         <source>stats.activeUsersFinancialYear</source>
         <target state="translated">کاربران فعال در این سال مالی</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">فعالیت ها</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -1079,8 +1079,8 @@
         <source>invoice.signature_user</source>
         <target state="translated">تایید: تاریخ / نام مشاور / امضا</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">یکی از آخرین فعالیت های خود را دوباره شروع کنید</target>
       </trans-unit>
       <trans-unit id="xm7mqoK" resname="entryState.running">
@@ -1135,8 +1135,8 @@
         <source>globalsOnly</source>
         <target state="translated">فقط جهانی</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">اجازه فعالیت های سراسری</target>
       </trans-unit>
       <trans-unit id="aOJITgv" resname="help.invoiceText">
@@ -1187,12 +1187,12 @@
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">صورت‌حساب‌های این مشتری به‌طور پیش‌فرض با این قالب تولید می‌شوند. در صورت لزوم می توان آن را در طی روند تولید صورتحساب تغییر داد.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">اگر تنظیم غیرفعال باشد، زمان‌ها را فقط می‌توان با فعالیت‌های خاص پروژه ثبت کرد.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">اگر پروژه ای را انتخاب نکنید، این فعالیت جهانی می شود و می توان آن را با هر پروژه ای ترکیب کرد. اگر پروژه ای را انتخاب کنید، فعالیت فقط با آن پروژه قابل استفاده است. تنظیم را نمی توان بعداً تغییر داد.</target>
       </trans-unit>
       <trans-unit id="fxFzCHd" resname="api_password.missing_description">
@@ -1379,8 +1379,8 @@
         <source>extended_settings</source>
         <target state="translated">تنظیمات توسعه یافته</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">بدون فعالیت</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

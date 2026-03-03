@@ -9,7 +9,7 @@
 
 namespace App\Export\Base;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Entity\ExportableItem;
 use App\Model\TimesheetCountedStatistic;
 use App\Project\ProjectStatisticService;
@@ -30,11 +30,11 @@ trait RendererTrait
         foreach ($exportItems as $exportItem) {
             $customerId = 'none';
             $projectId = 'none';
-            $activityId = 'none';
+            $worktypeId = 'none';
             $userId = 'none';
             $customer = null;
             $project = null;
-            $activity = null;
+            $worktype = null;
             $currency = null;
 
             if (null !== ($project = $exportItem->getProject())) {
@@ -44,8 +44,8 @@ trait RendererTrait
                 $currency = $customer->getCurrency();
             }
 
-            if (null !== ($activity = $exportItem->getActivity())) {
-                $activityId = $exportItem->getActivity()->getId();
+            if (null !== ($worktype = $exportItem->getWorktype())) {
+                $worktypeId = $exportItem->getWorktype()->getId();
             }
 
             if (null !== ($user = $exportItem->getUser())) {
@@ -62,7 +62,7 @@ trait RendererTrait
                     'customer_item' => null,
                     'project' => '',
                     'project_item' => null,
-                    'activities' => [],
+                    'worktypes' => [],
                     'currency' => $currency,
                     'rate' => 0,
                     'rate_internal' => 0,
@@ -96,9 +96,9 @@ trait RendererTrait
                 ];
             }
 
-            if (!isset($summary[$id]['activities'][$activityId])) {
-                $summary[$id]['activities'][$activityId] = [
-                    'activity' => '',
+            if (!isset($summary[$id]['worktypes'][$worktypeId])) {
+                $summary[$id]['worktypes'][$worktypeId] = [
+                    'worktype' => '',
                     'currency' => $currency,
                     'rate' => 0,
                     'rate_internal' => 0,
@@ -106,9 +106,9 @@ trait RendererTrait
                     'users' => []
                 ];
 
-                if ($activity !== null) {
-                    $summary[$id]['activities'][$activityId]['activity'] = $activity->getName();
-                    $summary[$id]['activities'][$activityId]['activity_item'] = $activity;
+                if ($worktype !== null) {
+                    $summary[$id]['worktypes'][$worktypeId]['worktype'] = $worktype->getName();
+                    $summary[$id]['worktypes'][$worktypeId]['worktype_item'] = $worktype;
                 }
             }
 
@@ -120,8 +120,8 @@ trait RendererTrait
                     'duration' => 0,
                 ];
             }
-            if (!isset($summary[$id]['activities'][$activityId]['users'][$userId])) {
-                $summary[$id]['activities'][$activityId]['users'][$userId] = [
+            if (!isset($summary[$id]['worktypes'][$worktypeId]['users'][$userId])) {
+                $summary[$id]['worktypes'][$worktypeId]['users'][$userId] = [
                     'user' => $user,
                     'rate' => 0,
                     'rate_internal' => 0,
@@ -142,24 +142,24 @@ trait RendererTrait
             $summary[$id]['type'][$type]['rate'] += $rate;
             $summary[$id]['types'][$type][$category]['rate'] += $rate;
             $summary[$id]['users'][$userId]['rate'] += $rate;
-            $summary[$id]['activities'][$activityId]['rate'] += $rate;
-            $summary[$id]['activities'][$activityId]['users'][$userId]['rate'] += $rate;
+            $summary[$id]['worktypes'][$worktypeId]['rate'] += $rate;
+            $summary[$id]['worktypes'][$worktypeId]['users'][$userId]['rate'] += $rate;
 
             // internal rate
             $summary[$id]['rate_internal'] += $internalRate;
             $summary[$id]['type'][$type]['rate_internal'] += $internalRate;
             $summary[$id]['types'][$type][$category]['rate_internal'] += $internalRate;
             $summary[$id]['users'][$userId]['rate_internal'] += $internalRate;
-            $summary[$id]['activities'][$activityId]['rate_internal'] += $internalRate;
-            $summary[$id]['activities'][$activityId]['users'][$userId]['rate_internal'] += $internalRate;
+            $summary[$id]['worktypes'][$worktypeId]['rate_internal'] += $internalRate;
+            $summary[$id]['worktypes'][$worktypeId]['users'][$userId]['rate_internal'] += $internalRate;
 
             // duration
             $summary[$id]['duration'] += $duration;
             $summary[$id]['type'][$type]['duration'] += $duration;
             $summary[$id]['types'][$type][$category]['duration'] += $duration;
             $summary[$id]['users'][$userId]['duration'] += $duration;
-            $summary[$id]['activities'][$activityId]['duration'] += $duration;
-            $summary[$id]['activities'][$activityId]['users'][$userId]['duration'] += $duration;
+            $summary[$id]['worktypes'][$worktypeId]['duration'] += $duration;
+            $summary[$id]['worktypes'][$worktypeId]['users'][$userId]['duration'] += $duration;
         }
 
         asort($summary);
@@ -255,30 +255,30 @@ trait RendererTrait
     /**
      * @param ExportableItem[] $exportItems
      * @param TimesheetQuery $query
-     * @param ActivityStatisticService $activityStatisticService
+     * @param WorktypeStatisticService $worktypeStatisticService
      * @return array
      */
-    protected function calculateActivityBudget(array $exportItems, TimesheetQuery $query, ActivityStatisticService $activityStatisticService): array
+    protected function calculateWorktypeBudget(array $exportItems, TimesheetQuery $query, WorktypeStatisticService $worktypeStatisticService): array
     {
         $summary = [];
-        $activities = [];
+        $worktypes = [];
         $empty = new TimesheetCountedStatistic();
 
         foreach ($exportItems as $exportItem) {
             $customerId = 'none';
             $projectId = 'none';
             $project = null;
-            $activity = null;
+            $worktype = null;
 
-            if (null === ($activity = $exportItem->getActivity())) {
+            if (null === ($worktype = $exportItem->getWorktype())) {
                 continue;
             }
 
-            if ($activity->isGlobal()) {
+            if ($worktype->isGlobal()) {
                 continue;
             }
 
-            $activities[] = $activity;
+            $worktypes[] = $worktype;
 
             if (null !== ($project = $exportItem->getProject())) {
                 $projectId = $project->getId();
@@ -291,13 +291,13 @@ trait RendererTrait
                 $summary[$id] = [];
             }
 
-            $activityId = $activity->getId();
+            $worktypeId = $worktype->getId();
 
-            if (!isset($summary[$id][$activityId])) {
-                $summary[$id][$activityId] = [
+            if (!isset($summary[$id][$worktypeId])) {
+                $summary[$id][$worktypeId] = [
                     'totals' => $empty->jsonSerialize(),
-                    'time' => $activity->getTimeBudget(),
-                    'money' => $activity->getBudget(),
+                    'time' => $worktype->getTimeBudget(),
+                    'money' => $worktype->getBudget(),
                     'time_left' => null,
                     'money_left' => null,
                     'time_left_total' => null,
@@ -308,20 +308,20 @@ trait RendererTrait
 
         $today = $this->getToday($query);
 
-        $allBudgets = $activityStatisticService->getBudgetStatisticModelForActivities($activities, $today);
+        $allBudgets = $worktypeStatisticService->getBudgetStatisticModelForWorktypes($worktypes, $today);
 
-        foreach ($allBudgets as $activityId => $statisticModel) {
-            $project = $statisticModel->getActivity()->getProject();
+        foreach ($allBudgets as $worktypeId => $statisticModel) {
+            $project = $statisticModel->getWorktype()->getProject();
             $id = $project->getCustomer()->getId() . '_' . $project->getId();
             $total = $statisticModel->getStatisticTotal();
-            $summary[$id][$activityId]['totals'] = $total->jsonSerialize();
+            $summary[$id][$worktypeId]['totals'] = $total->jsonSerialize();
             if ($statisticModel->hasTimeBudget()) {
-                $summary[$id][$activityId]['time_left'] = $statisticModel->getTimeBudgetOpenRelative();
-                $summary[$id][$activityId]['time_left_total'] = $statisticModel->getTimeBudgetOpen();
+                $summary[$id][$worktypeId]['time_left'] = $statisticModel->getTimeBudgetOpenRelative();
+                $summary[$id][$worktypeId]['time_left_total'] = $statisticModel->getTimeBudgetOpen();
             }
             if ($statisticModel->hasBudget()) {
-                $summary[$id][$activityId]['money_left'] = $statisticModel->getBudgetOpenRelative();
-                $summary[$id][$activityId]['money_left_total'] = $statisticModel->getBudgetOpen();
+                $summary[$id][$worktypeId]['money_left'] = $statisticModel->getBudgetOpenRelative();
+                $summary[$id][$worktypeId]['money_left_total'] = $statisticModel->getBudgetOpen();
             }
         }
 

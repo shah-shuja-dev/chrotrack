@@ -42,8 +42,8 @@
         <source>Filter projects</source>
         <target>Фильтр проектов</target>
       </trans-unit>
-      <trans-unit id="5G3QNHA" resname="activity.filter">
-        <source>Filter activities</source>
+      <trans-unit id="5G3QNHA" resname="worktype.filter">
+        <source>Filter worktypes</source>
         <target state="translated">Фильтр активности</target>
       </trans-unit>
       <trans-unit id="b1pgNOd" resname="copy">
@@ -58,8 +58,8 @@
         <source>create-project</source>
         <target>Создать проект</target>
       </trans-unit>
-      <trans-unit id="UbouFOs" resname="create-activity">
-        <source>create-activity</source>
+      <trans-unit id="UbouFOs" resname="create-worktype">
+        <source>create-worktype</source>
         <target state="translated">Создать активность</target>
       </trans-unit>
       <trans-unit id="QR1nvcR" resname="create-timesheet">

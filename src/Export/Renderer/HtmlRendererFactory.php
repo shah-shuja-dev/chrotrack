@@ -9,7 +9,7 @@
 
 namespace App\Export\Renderer;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Project\ProjectStatisticService;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Twig\Environment;
@@ -20,13 +20,13 @@ final class HtmlRendererFactory
         private Environment $twig,
         private EventDispatcherInterface $dispatcher,
         private ProjectStatisticService $projectStatisticService,
-        private ActivityStatisticService $activityStatisticService
+        private WorktypeStatisticService $worktypeStatisticService
     ) {
     }
 
     public function create(string $id, string $template): HtmlRenderer
     {
-        $renderer = new HtmlRenderer($this->twig, $this->dispatcher, $this->projectStatisticService, $this->activityStatisticService);
+        $renderer = new HtmlRenderer($this->twig, $this->dispatcher, $this->projectStatisticService, $this->worktypeStatisticService);
         $renderer->setId($id);
         $renderer->setTemplate($template);
 

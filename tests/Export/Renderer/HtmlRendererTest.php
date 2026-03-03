@@ -9,7 +9,7 @@
 
 namespace App\Tests\Export\Renderer;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Entity\User;
 use App\Export\Renderer\HtmlRenderer;
 use App\Project\ProjectStatisticService;
@@ -34,7 +34,7 @@ class HtmlRendererTest extends AbstractRendererTest
             $this->createMock(Environment::class),
             new EventDispatcher(),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
 
         $this->assertEquals('html', $sut->getId());
@@ -71,7 +71,7 @@ class HtmlRendererTest extends AbstractRendererTest
             $twig,
             new EventDispatcher(),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
 
         $response = $this->render($sut);
@@ -83,7 +83,7 @@ class HtmlRendererTest extends AbstractRendererTest
         $this->assertEquals(1, substr_count($content, 'id="export-summary"'));
         $this->assertEquals(1, substr_count($content, 'id="export-records"'));
         $this->assertEquals(1, substr_count($content, 'id="summary-project"'));
-        $this->assertEquals(1, substr_count($content, 'id="summary-activity"'));
+        $this->assertEquals(1, substr_count($content, 'id="summary-worktype"'));
 
         $this->assertStringContainsString('<td>Customer Name</td>', $content);
         $this->assertStringContainsString('<td>project name</td>', $content);
@@ -91,8 +91,8 @@ class HtmlRendererTest extends AbstractRendererTest
         $this->assertStringContainsString('<td class="cost summary-rate">€2,437.12</td>', $content);
         $this->assertStringContainsString('-€100.92', $content);
 
-        // 5 times in the "full list" and once in the "summary with activities"
-        $this->assertEquals(7, substr_count($content, 'activity description'));
-        $this->assertEquals(1, substr_count($content, '<td>activity description</td>'));
+        // 5 times in the "full list" and once in the "summary with worktypes"
+        $this->assertEquals(7, substr_count($content, 'worktype description'));
+        $this->assertEquals(1, substr_count($content, '<td>worktype description</td>'));
     }
 }

@@ -218,12 +218,12 @@
         <source>timesheet.rules.lockdown_grace_period</source>
         <target state="translated">Kết thúc thời gian gia hạn khóa (ngày tương đối với PHP đến ngày kết thúc thời gian khóa)</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target state="translated">Số lượng các mục nhập được tiếp nhận từ các tuần trước</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">Tiếp quản các mục nhập từ X tuần vừa rồi (Trống hoặc 0 cho tất cả)</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">

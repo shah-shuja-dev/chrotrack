@@ -12,7 +12,7 @@ namespace App\Tests\Controller\Reporting;
 use App\Entity\Project;
 use App\Entity\User;
 use App\Tests\Controller\ControllerBaseTest;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\CustomerFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -46,10 +46,10 @@ class ProjectDateRangeControllerTest extends ControllerBaseTest
         });
         $this->importFixture($projects);
 
-        $activities = new ActivityFixtures();
-        $activities->setAmount(5);
-        $activities->setIsGlobal(true);
-        $activities = $this->importFixture($activities);
+        $worktypes = new WorktypeFixtures();
+        $worktypes->setAmount(5);
+        $worktypes->setIsGlobal(true);
+        $worktypes = $this->importFixture($worktypes);
 
         $user = $this->getUserByRole(User::ROLE_TEAMLEAD);
         $dateTimeFactory = DateTimeFactory::createByUser($user);
@@ -59,7 +59,7 @@ class ProjectDateRangeControllerTest extends ControllerBaseTest
         $timesheets = new TimesheetFixtures();
         $timesheets->setStartDate($startDate);
         $timesheets->setAmount(50);
-        $timesheets->setActivities($activities);
+        $timesheets->setWorktypes($worktypes);
         $timesheets->setUser($user);
         $this->importFixture($timesheets);
 

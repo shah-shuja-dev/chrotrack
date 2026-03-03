@@ -61,16 +61,16 @@ final class Version20190617100845 extends AbstractMigration
         $projectMeta->addUniqueIndex(['project_id', 'name'], 'UNIQ_50536EF2166D1F9C5E237E06');
         $projectMeta->addForeignKeyConstraint('chrotrack_projects', ['project_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_50536EF2166D1F9C');
 
-        $activityMeta = $schema->createTable('chrotrack_activities_meta');
-        $activityMeta->addColumn('id', 'integer', ['autoincrement' => true, 'notnull' => true]);
-        $activityMeta->addColumn('activity_id', 'integer', ['notnull' => true]);
-        $activityMeta->addColumn('name', 'string', ['notnull' => true, 'length' => 50]);
-        $activityMeta->addColumn('value', 'string', ['notnull' => false, 'length' => 255]);
-        $activityMeta->addColumn('visible', 'boolean', ['notnull' => false, 'default' => false]);
-        $activityMeta->setPrimaryKey(['id']);
-        $activityMeta->addIndex(['activity_id'], 'IDX_A7C0A43D81C06096');
-        $activityMeta->addUniqueIndex(['activity_id', 'name'], 'UNIQ_A7C0A43D81C060965E237E06');
-        $activityMeta->addForeignKeyConstraint('chrotrack_activities', ['activity_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_A7C0A43D81C06096');
+        $worktypeMeta = $schema->createTable('chrotrack_worktypes_meta');
+        $worktypeMeta->addColumn('id', 'integer', ['autoincrement' => true, 'notnull' => true]);
+        $worktypeMeta->addColumn('worktype_id', 'integer', ['notnull' => true]);
+        $worktypeMeta->addColumn('name', 'string', ['notnull' => true, 'length' => 50]);
+        $worktypeMeta->addColumn('value', 'string', ['notnull' => false, 'length' => 255]);
+        $worktypeMeta->addColumn('visible', 'boolean', ['notnull' => false, 'default' => false]);
+        $worktypeMeta->setPrimaryKey(['id']);
+        $worktypeMeta->addIndex(['worktype_id'], 'IDX_A7C0A43D81C06096');
+        $worktypeMeta->addUniqueIndex(['worktype_id', 'name'], 'UNIQ_A7C0A43D81C060965E237E06');
+        $worktypeMeta->addForeignKeyConstraint('chrotrack_worktypes', ['worktype_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_A7C0A43D81C06096');
     }
 
     public function down(Schema $schema): void
@@ -78,6 +78,6 @@ final class Version20190617100845 extends AbstractMigration
         $schema->dropTable('chrotrack_timesheet_meta');
         $schema->dropTable('chrotrack_customers_meta');
         $schema->dropTable('chrotrack_projects_meta');
-        $schema->dropTable('chrotrack_activities_meta');
+        $schema->dropTable('chrotrack_worktypes_meta');
     }
 }

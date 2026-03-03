@@ -60,10 +60,10 @@ export default class ChroTrackTimesheetForm extends ChroTrackFormPlugin {
             delete this._durationToggle;
         }
 
-        if (this._activity !== undefined) {
-            this._activity.removeEventListener('create', this._activityListener);
-            delete this._activityListener;
-            delete this._activity;
+        if (this._worktype !== undefined) {
+            this._worktype.removeEventListener('create', this._worktypeListener);
+            delete this._worktypeListener;
+            delete this._worktype;
         }
 
         if (this._project !== undefined) {
@@ -79,15 +79,15 @@ export default class ChroTrackTimesheetForm extends ChroTrackFormPlugin {
 
         const formPrefix = form.name;
 
-        this._activity = document.getElementById(formPrefix + '_activity');
+        this._worktype = document.getElementById(formPrefix + '_worktype');
         this._project = document.getElementById(formPrefix + '_project');
 
         /** @param {CustomEvent} event */
-        this._activityListener = (event) => {
+        this._worktypeListener = (event) => {
             const project = this._project.value;
             /** @type {ChroTrackAPI} API */
             const API = this.getContainer().getPlugin('api');
-            API.post(this._activity.dataset['create'], {
+            API.post(this._worktype.dataset['create'], {
                 name: event.detail.value,
                 project: (project === '' ? null : project),
                 visible: true,
@@ -95,7 +95,7 @@ export default class ChroTrackTimesheetForm extends ChroTrackFormPlugin {
                 this._project.dispatchEvent(new Event('change'));
             });
         };
-        this._activity.addEventListener('create', this._activityListener);
+        this._worktype.addEventListener('create', this._worktypeListener);
 
         this._beginDate = document.getElementById(formPrefix + '_begin_date');
         this._beginTime = document.getElementById(formPrefix + '_begin_time');

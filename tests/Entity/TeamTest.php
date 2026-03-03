@@ -10,7 +10,7 @@
 namespace App\Tests\Entity;
 
 use App\Constants;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
@@ -36,8 +36,8 @@ class TeamTest extends TestCase
         self::assertEquals(0, $sut->getCustomers()->count());
         self::assertInstanceOf(Collection::class, $sut->getProjects());
         self::assertEquals(0, $sut->getProjects()->count());
-        self::assertInstanceOf(Collection::class, $sut->getActivities());
-        self::assertEquals(0, $sut->getActivities()->count());
+        self::assertInstanceOf(Collection::class, $sut->getWorktypes());
+        self::assertEquals(0, $sut->getWorktypes()->count());
     }
 
     public function testColor()
@@ -195,24 +195,24 @@ class TeamTest extends TestCase
         self::assertEquals(0, $sut->getProjects()->count());
     }
 
-    public function testActivities()
+    public function testWorktypes()
     {
-        $activity = new Activity();
-        $activity->setName('foo');
-        self::assertEmpty($activity->getTeams());
+        $worktype = new Worktype();
+        $worktype->setName('foo');
+        self::assertEmpty($worktype->getTeams());
 
         $sut = new Team('foo');
-        self::assertFalse($sut->hasActivity($activity));
-        $sut->addActivity($activity);
-        self::assertEquals(1, $sut->getActivities()->count());
-        self::assertTrue($sut->hasActivity($activity));
-        $actual = $sut->getActivities()[0];
-        self::assertSame($actual, $activity);
-        self::assertSame($sut, $activity->getTeams()[0]);
-        $sut->removeActivity(new Activity());
-        self::assertEquals(1, $sut->getActivities()->count());
-        $sut->removeActivity($activity);
-        self::assertEquals(0, $sut->getActivities()->count());
+        self::assertFalse($sut->hasWorktype($worktype));
+        $sut->addWorktype($worktype);
+        self::assertEquals(1, $sut->getWorktypes()->count());
+        self::assertTrue($sut->hasWorktype($worktype));
+        $actual = $sut->getWorktypes()[0];
+        self::assertSame($actual, $worktype);
+        self::assertSame($sut, $worktype->getTeams()[0]);
+        $sut->removeWorktype(new Worktype());
+        self::assertEquals(1, $sut->getWorktypes()->count());
+        $sut->removeWorktype($worktype);
+        self::assertEquals(0, $sut->getWorktypes()->count());
     }
 
     public function testUsers()
@@ -246,7 +246,7 @@ class TeamTest extends TestCase
         $c = new Customer('Foo');
         $p = new Project();
         $p->setName('Bar');
-        $a = new Activity();
+        $a = new Worktype();
         $a->setName('Hello');
         $u = new User();
         $u->setAlias('World');
@@ -258,8 +258,8 @@ class TeamTest extends TestCase
         $team->addCustomer(new Customer('foo'));
         $team->addProject($p);
         $team->addProject(new Project());
-        $team->addActivity($a);
-        $team->addActivity(new Activity());
+        $team->addWorktype($a);
+        $team->addWorktype(new Worktype());
 
         $team->addTeamlead($u);
         $team->addMember($member);
@@ -276,13 +276,13 @@ class TeamTest extends TestCase
         self::assertNull($sut->getId());
         self::assertCount(2, $sut->getCustomers());
         self::assertCount(2, $sut->getProjects());
-        self::assertCount(2, $sut->getActivities());
+        self::assertCount(2, $sut->getWorktypes());
         self::assertCount(1, $sut->getTeamleads());
         self::assertCount(3, $sut->getMembers());
         self::assertCount(3, $sut->getUsers());
         self::assertSame($c, $sut->getCustomers()[0]);
         self::assertSame($p, $sut->getProjects()[0]);
-        self::assertSame($a, $sut->getActivities()[0]);
+        self::assertSame($a, $sut->getWorktypes()[0]);
         self::assertSame($u, $sut->getTeamleads()[0]);
         self::assertSame($u, $sut->getMembers()[0]->getUser());
         self::assertSame($member->getUser(), $sut->getUsers()[1]);

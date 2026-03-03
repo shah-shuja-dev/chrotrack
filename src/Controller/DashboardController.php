@@ -109,7 +109,7 @@ final class DashboardController extends AbstractController
             //'TotalsUser',
             //'TotalsCustomer',
             //'TotalsProject',
-            //'TotalsActivity',
+            //'TotalsWorktype',
         ];
 
         foreach ($dashboard as $widgetName) {

@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Form\MultiUpdate\TimesheetMultiUpdateDTO;
@@ -40,24 +40,24 @@ class TimesheetMultiUpdateValidatorTest extends ConstraintValidatorTestCase
 
     public function testProjectMismatch()
     {
-        $activity = new Activity();
+        $worktype = new Worktype();
         $project1 = new Project();
         $project2 = new Project();
-        $activity->setProject($project1);
+        $worktype->setProject($project1);
 
         $timesheet = new TimesheetMultiUpdateDTO();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project2);
 
         $this->validator->validate($timesheet, new TimesheetMultiUpdateConstraint(['message' => 'myMessage']));
 
-        $this->buildViolation('Project mismatch, project specific activity and timesheet project are different.')
+        $this->buildViolation('Project mismatch, project specific worktype and timesheet project are different.')
             ->atPath('property.path.project')
-            ->setCode(TimesheetMultiUpdateConstraint::ACTIVITY_PROJECT_MISMATCH_ERROR)
+            ->setCode(TimesheetMultiUpdateConstraint::WORKTYPE_PROJECT_MISMATCH_ERROR)
             ->assertRaised();
     }
 
-    public function testProjectWithoutActivity()
+    public function testProjectWithoutWorktype()
     {
         $timesheet = new TimesheetMultiUpdateDTO();
         $timesheet
@@ -66,17 +66,17 @@ class TimesheetMultiUpdateValidatorTest extends ConstraintValidatorTestCase
 
         $this->validator->validate($timesheet, new TimesheetMultiUpdateConstraint(['message' => 'myMessage']));
 
-        $this->buildViolation('You need to choose an activity, if the project should be changed.')
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetMultiUpdateConstraint::MISSING_ACTIVITY_ERROR)
+        $this->buildViolation('You need to choose an worktype, if the project should be changed.')
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetMultiUpdateConstraint::MISSING_WORKTYPE_ERROR)
             ->assertRaised();
     }
 
-    public function testActivityWithoutProject()
+    public function testWorktypeWithoutProject()
     {
         $timesheet = new TimesheetMultiUpdateDTO();
         $timesheet
-            ->setActivity((new Activity())->setProject(new Project()))
+            ->setWorktype((new Worktype())->setProject(new Project()))
         ;
 
         $this->validator->validate($timesheet, new TimesheetMultiUpdateConstraint(['message' => 'myMessage']));
@@ -108,22 +108,22 @@ class TimesheetMultiUpdateValidatorTest extends ConstraintValidatorTestCase
     {
         $customer = new Customer('foo');
         $customer->setVisible(false);
-        $activity = new Activity();
-        $activity->setVisible(false);
+        $worktype = new Worktype();
+        $worktype->setVisible(false);
         $project = new Project();
         $project->setVisible(false);
         $project->setCustomer($customer);
-        $activity->setProject($project);
+        $worktype->setProject($project);
 
         $timesheet = new TimesheetMultiUpdateDTO();
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $timesheet->setProject($project);
 
         $this->validator->validate($timesheet, new TimesheetMultiUpdateConstraint(['message' => 'myMessage']));
 
-        $this->buildViolation('Cannot assign a disabled activity.')
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetMultiUpdateConstraint::DISABLED_ACTIVITY_ERROR)
+        $this->buildViolation('Cannot assign a disabled worktype.')
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetMultiUpdateConstraint::DISABLED_WORKTYPE_ERROR)
             ->buildNextViolation('Cannot assign a disabled project.')
             ->atPath('property.path.project')
             ->setCode(TimesheetMultiUpdateConstraint::DISABLED_PROJECT_ERROR)

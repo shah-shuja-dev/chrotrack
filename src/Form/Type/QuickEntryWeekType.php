@@ -33,7 +33,7 @@ final class QuickEntryWeekType extends AbstractType
             'join_customer' => true,
             'query_builder_for_user' => true,
             'placeholder' => '',
-            'activity_enabled' => true,
+            'worktype_enabled' => true,
             'project_date_start' => $options['start_date'],
             'project_date_end' => $options['end_date'],
         ];
@@ -54,43 +54,43 @@ final class QuickEntryWeekType extends AbstractType
 
         $builder->addEventListener(FormEvents::PRE_SET_DATA, $projectFunction);
 
-        $activityOptions = [
+        $worktypeOptions = [
             'label' => false,
             'required' => false,
             'placeholder' => '',
             'query_builder_for_user' => true,
         ];
 
-        $builder->add('activity', ActivityType::class, $activityOptions);
+        $builder->add('worktype', WorktypeType::class, $worktypeOptions);
 
-        $activityFunction = function (FormEvent $event) use ($activityOptions) {
+        $worktypeFunction = function (FormEvent $event) use ($worktypeOptions) {
             /** @var QuickEntryModel|null $data */
             $data = $event->getData();
-            if ($data === null || $data->getActivity() === null) {
+            if ($data === null || $data->getWorktype() === null) {
                 return;
             }
 
-            $activityOptions['activities'] = [$data->getActivity()];
-            $activityOptions['projects'] = [$data->getProject()];
+            $worktypeOptions['worktypes'] = [$data->getWorktype()];
+            $worktypeOptions['projects'] = [$data->getProject()];
 
-            $event->getForm()->add('activity', ActivityType::class, $activityOptions);
+            $event->getForm()->add('worktype', WorktypeType::class, $worktypeOptions);
         };
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, $activityFunction);
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, $worktypeFunction);
 
-        $activityPreSubmitFunction = function (FormEvent $event) use ($activityOptions) {
+        $worktypePreSubmitFunction = function (FormEvent $event) use ($worktypeOptions) {
             $data = $event->getData();
 
             if (isset($data['project']) && !empty($data['project'])) {
-                $activityOptions['projects'] = [$data['project']];
+                $worktypeOptions['projects'] = [$data['project']];
             }
 
-            if (isset($data['activity']) && !empty($data['activity'])) {
-                $activityOptions['activities'] = [$data['activity']];
+            if (isset($data['worktype']) && !empty($data['worktype'])) {
+                $worktypeOptions['worktypes'] = [$data['worktype']];
             }
 
-            $event->getForm()->add('activity', ActivityType::class, $activityOptions);
+            $event->getForm()->add('worktype', WorktypeType::class, $worktypeOptions);
         };
-        $builder->addEventListener(FormEvents::PRE_SUBMIT, $activityPreSubmitFunction);
+        $builder->addEventListener(FormEvents::PRE_SUBMIT, $worktypePreSubmitFunction);
 
         $builder->add('timesheets', CollectionType::class, [
             'entry_type' => QuickEntryTimesheetType::class,
@@ -104,7 +104,7 @@ final class QuickEntryWeekType extends AbstractType
             ],
             'allow_add' => true,
             'constraints' => [
-                // having "new Valid()," here will trigger constraint violations on activity and project for completely empty rows
+                // having "new Valid()," here will trigger constraint violations on worktype and project for completely empty rows
                 new All(['constraints' => [new QuickEntryTimesheet()]])
             ],
         ]);
@@ -123,10 +123,10 @@ final class QuickEntryWeekType extends AbstractType
                 }
 
                 $project = $transformValue->getProject();
-                $activity = $transformValue->getActivity();
+                $worktype = $transformValue->getWorktype();
 
                 // this case needs to be handled by the validator
-                if ($project === null || $activity === null) {
+                if ($project === null || $worktype === null) {
                     return $transformValue;
                 }
 
@@ -137,7 +137,7 @@ final class QuickEntryWeekType extends AbstractType
                 foreach ($transformValue->getTimesheets() as $timesheet) {
                     $timesheet->setUser($user);
                     $timesheet->setProject($project);
-                    $timesheet->setActivity($activity);
+                    $timesheet->setWorktype($worktype);
                 }
 
                 return $transformValue;
@@ -157,7 +157,7 @@ final class QuickEntryWeekType extends AbstractType
 
                 $user = $data->getUser();
                 $project = $data->getProject();
-                $activity = $data->getActivity();
+                $worktype = $data->getWorktype();
 
                 foreach ($newRecords as $record) {
                     if ($user !== null) {
@@ -166,8 +166,8 @@ final class QuickEntryWeekType extends AbstractType
                     if ($project !== null) {
                         $record->setProject($project);
                     }
-                    if ($activity !== null) {
-                        $record->setActivity($activity);
+                    if ($worktype !== null) {
+                        $record->setWorktype($worktype);
                     }
                 }
             }

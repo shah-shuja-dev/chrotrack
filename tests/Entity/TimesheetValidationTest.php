@@ -9,7 +9,7 @@
 
 namespace App\Tests\Entity;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -32,19 +32,19 @@ class TimesheetValidationTest extends KernelTestCase
         $project->setName('Test Project');
         $project->setCustomer($customer);
 
-        $activity = new Activity();
-        $activity->setName('Test');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('Test');
+        $worktype->setProject($project);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
 
         return $entity;
     }
 
-    public function testValidationNeedsActivity()
+    public function testValidationNeedsWorktype()
     {
         $project = new Project();
         $project->setCustomer(new Customer('foo'));
@@ -54,14 +54,14 @@ class TimesheetValidationTest extends KernelTestCase
         $entity->setProject($project);
         $entity->setBegin(new \DateTime());
 
-        $this->assertHasViolationForField($entity, 'activity');
+        $this->assertHasViolationForField($entity, 'worktype');
     }
 
     public function testValidationNeedsProject()
     {
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity(new Activity());
+        $entity->setWorktype(new Worktype());
         $entity->setBegin(new \DateTime());
 
         $this->assertHasViolationForField($entity, 'project');
@@ -72,11 +72,11 @@ class TimesheetValidationTest extends KernelTestCase
         $customer = new Customer('foo');
         $project = (new Project())->setName('foo')->setCustomer($customer);
         $project2 = (new Project())->setName('bar')->setCustomer($customer);
-        $activity = (new Activity())->setName('hello-world')->setProject($project);
+        $worktype = (new Worktype())->setName('hello-world')->setProject($project);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project2);
         $entity->setBegin(new \DateTime());
 
@@ -90,13 +90,13 @@ class TimesheetValidationTest extends KernelTestCase
         $project = new Project();
         $project->setName('foo');
         $project->setCustomer($customer);
-        $activity = new Activity();
-        $activity->setName('hello-world');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('hello-world');
+        $worktype->setProject($project);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
         $entity->setBegin(new \DateTime());
         $entity->setEnd(new \DateTime());
@@ -104,11 +104,11 @@ class TimesheetValidationTest extends KernelTestCase
         $this->assertHasViolationForField($entity, 'customer');
     }
 
-    private function createStoppedTimesheet(Project $project, Activity $activity, ?int $id = null): Timesheet
+    private function createStoppedTimesheet(Project $project, Worktype $worktype, ?int $id = null): Timesheet
     {
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
         $entity->setBegin(new \DateTime());
         $entity->setEnd(new \DateTime());
@@ -131,11 +131,11 @@ class TimesheetValidationTest extends KernelTestCase
         $project = new Project();
         $project->setName('foo');
         $project->setCustomer($customer);
-        $activity = new Activity();
-        $activity->setName('hello-world');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('hello-world');
+        $worktype->setProject($project);
 
-        $entity = $this->createStoppedTimesheet($project, $activity, 99);
+        $entity = $this->createStoppedTimesheet($project, $worktype, 99);
 
         $this->assertHasNoViolations($entity);
     }
@@ -147,11 +147,11 @@ class TimesheetValidationTest extends KernelTestCase
         $project = new Project();
         $project->setName('foo');
         $project->setCustomer($customer);
-        $activity = new Activity();
-        $activity->setName('hello-world');
-        $activity->setProject($project);
+        $worktype = new Worktype();
+        $worktype->setName('hello-world');
+        $worktype->setProject($project);
 
-        $entity = $this->createStoppedTimesheet($project, $activity);
+        $entity = $this->createStoppedTimesheet($project, $worktype);
 
         $this->assertHasViolationForField($entity, 'customer');
     }
@@ -160,11 +160,11 @@ class TimesheetValidationTest extends KernelTestCase
     {
         $customer = new Customer('foo');
         $project = (new Project())->setName('foo')->setCustomer($customer)->setVisible(false);
-        $activity = (new Activity())->setName('hello-world')->setProject($project);
+        $worktype = (new Worktype())->setName('hello-world')->setProject($project);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
         $entity->setBegin(new \DateTime());
         $entity->setEnd(new \DateTime());
@@ -176,9 +176,9 @@ class TimesheetValidationTest extends KernelTestCase
     {
         $customer = new Customer('foo');
         $project = (new Project())->setName('foo')->setCustomer($customer)->setVisible(false);
-        $activity = (new Activity())->setName('hello-world')->setProject($project);
+        $worktype = (new Worktype())->setName('hello-world')->setProject($project);
 
-        $entity = $this->createStoppedTimesheet($project, $activity, 1);
+        $entity = $this->createStoppedTimesheet($project, $worktype, 1);
 
         $this->assertHasNoViolations($entity);
     }
@@ -187,59 +187,59 @@ class TimesheetValidationTest extends KernelTestCase
     {
         $customer = new Customer('foo');
         $project = (new Project())->setName('foo')->setCustomer($customer)->setVisible(false);
-        $activity = (new Activity())->setName('hello-world')->setProject($project);
+        $worktype = (new Worktype())->setName('hello-world')->setProject($project);
 
-        $entity = $this->createStoppedTimesheet($project, $activity);
+        $entity = $this->createStoppedTimesheet($project, $worktype);
 
         $this->assertHasViolationForField($entity, 'project');
     }
 
-    public function testValidationActivityInvisible()
+    public function testValidationWorktypeInvisible()
     {
         $customer = new Customer('foo');
         $project = (new Project())->setName('foo')->setCustomer($customer);
-        $activity = (new Activity())->setName('hello-world')->setProject($project)->setVisible(false);
+        $worktype = (new Worktype())->setName('hello-world')->setProject($project)->setVisible(false);
 
         $entity = new Timesheet();
         $entity->setUser(new User());
-        $entity->setActivity($activity);
+        $entity->setWorktype($worktype);
         $entity->setProject($project);
         $entity->setBegin(new \DateTime());
         $entity->setEnd(new \DateTime());
 
-        $this->assertHasViolationForField($entity, 'activity');
+        $this->assertHasViolationForField($entity, 'worktype');
     }
 
-    public function testValidationActivityInvisibleDoesNotTriggerOnStoppedEntities()
+    public function testValidationWorktypeInvisibleDoesNotTriggerOnStoppedEntities()
     {
         $customer = new Customer('foo');
         $project = new Project();
         $project->setName('foo');
         $project->setCustomer($customer);
-        $activity = new Activity();
-        $activity->setName('hello-world');
-        $activity->setProject($project);
-        $activity->setVisible(false);
+        $worktype = new Worktype();
+        $worktype->setName('hello-world');
+        $worktype->setProject($project);
+        $worktype->setVisible(false);
 
-        $entity = $this->createStoppedTimesheet($project, $activity, 2);
+        $entity = $this->createStoppedTimesheet($project, $worktype, 2);
 
         $this->assertHasNoViolations($entity);
     }
 
-    public function testValidationActivityInvisibleDoesTriggerOnNewEntities()
+    public function testValidationWorktypeInvisibleDoesTriggerOnNewEntities()
     {
         $customer = new Customer('foo');
         $project = new Project();
         $project->setName('foo');
         $project->setCustomer($customer);
-        $activity = new Activity();
-        $activity->setName('hello-world');
-        $activity->setProject($project);
-        $activity->setVisible(false);
+        $worktype = new Worktype();
+        $worktype->setName('hello-world');
+        $worktype->setProject($project);
+        $worktype->setVisible(false);
 
-        $entity = $this->createStoppedTimesheet($project, $activity);
+        $entity = $this->createStoppedTimesheet($project, $worktype);
 
-        $this->assertHasViolationForField($entity, 'activity');
+        $this->assertHasViolationForField($entity, 'worktype');
     }
 
     public function testValidationEndNotEarlierThanBegin()

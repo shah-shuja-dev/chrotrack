@@ -11,7 +11,7 @@ namespace App\Export\Base;
 
 use App\Entity\ExportableItem;
 use App\Entity\MetaTableTypeInterface;
-use App\Event\ActivityMetaDisplayEvent;
+use App\Event\WorktypeMetaDisplayEvent;
 use App\Event\CustomerMetaDisplayEvent;
 use App\Event\MetaDisplayEventInterface;
 use App\Event\ProjectMetaDisplayEvent;
@@ -78,7 +78,7 @@ abstract class AbstractSpreadsheetRenderer
         'username' => [],
         'customer' => [],
         'project' => [],
-        'activity' => [],
+        'worktype' => [],
         'description' => [
             'maxWidth' => 50,
             'wrapText' => false,
@@ -92,7 +92,7 @@ abstract class AbstractSpreadsheetRenderer
         'timesheet-meta' => [],
         'customer-meta' => [],
         'project-meta' => [],
-        'activity-meta' => [],
+        'worktype-meta' => [],
         'user-meta' => [],
         'type' => [],
         'category' => [],
@@ -338,13 +338,13 @@ abstract class AbstractSpreadsheetRenderer
             };
         }
 
-        if (isset($columns['activity']) && !isset($columns['activity']['render'])) {
-            $columns['activity']['render'] = function (Worksheet $sheet, int $row, int $column, ExportableItem $entity) {
-                $activity = '';
-                if (null !== $entity->getActivity()) {
-                    $activity = $entity->getActivity()->getName();
+        if (isset($columns['worktype']) && !isset($columns['worktype']['render'])) {
+            $columns['worktype']['render'] = function (Worksheet $sheet, int $row, int $column, ExportableItem $entity) {
+                $worktype = '';
+                if (null !== $entity->getWorktype()) {
+                    $worktype = $entity->getWorktype()->getName();
                 }
-                $sheet->setCellValue(CellAddress::fromColumnAndRow($column, $row), $activity);
+                $sheet->setCellValue(CellAddress::fromColumnAndRow($column, $row), $worktype);
             };
         }
 
@@ -505,21 +505,21 @@ abstract class AbstractSpreadsheetRenderer
             ];
         }
 
-        if (isset($columns['activity-meta'])) {
-            $activityMetaFields = $this->findMetaColumns(new ActivityMetaDisplayEvent($query, ActivityMetaDisplayEvent::EXPORT));
-            $columns['activity-meta'] = [
-                'header' => function (Worksheet $sheet, $row, $column) use ($activityMetaFields): int {
-                    foreach ($activityMetaFields as $metaField) {
+        if (isset($columns['worktype-meta'])) {
+            $worktypeMetaFields = $this->findMetaColumns(new WorktypeMetaDisplayEvent($query, WorktypeMetaDisplayEvent::EXPORT));
+            $columns['worktype-meta'] = [
+                'header' => function (Worksheet $sheet, $row, $column) use ($worktypeMetaFields): int {
+                    foreach ($worktypeMetaFields as $metaField) {
                         $sheet->setCellValue(CellAddress::fromColumnAndRow($column++, $row), $this->translator->trans($metaField->getLabel()));
                     }
 
-                    return \count($activityMetaFields);
+                    return \count($worktypeMetaFields);
                 },
-                'render' => function (Worksheet $sheet, int $row, int $column, ExportableItem $entity) use ($activityMetaFields): int {
-                    foreach ($activityMetaFields as $metaField) {
+                'render' => function (Worksheet $sheet, int $row, int $column, ExportableItem $entity) use ($worktypeMetaFields): int {
+                    foreach ($worktypeMetaFields as $metaField) {
                         $metaFieldValue = '';
-                        if (null !== $entity->getActivity()) {
-                            $metaField = $entity->getActivity()->getMetaField($metaField->getName());
+                        if (null !== $entity->getWorktype()) {
+                            $metaField = $entity->getWorktype()->getMetaField($metaField->getName());
                             if (null !== $metaField) {
                                 $metaFieldValue = $metaField->getValue();
                             }
@@ -527,7 +527,7 @@ abstract class AbstractSpreadsheetRenderer
                         $sheet->setCellValue(CellAddress::fromColumnAndRow($column++, $row), $metaFieldValue);
                     }
 
-                    return \count($activityMetaFields);
+                    return \count($worktypeMetaFields);
                 }
             ];
         }

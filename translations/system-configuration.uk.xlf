@@ -74,12 +74,12 @@
         <source>timesheet.active_entries.hard_limit</source>
         <target state="translated">Дозволена кількість одночасних записів часу</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target state="translated">Кількість записів, які переходять з попередніх тижнів</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">Взяти записи за останні X тижнів (порожні або 0 за весь час)</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">
@@ -286,8 +286,8 @@
         <source>copy_teams_on_create</source>
         <target state="translated">При створенні нових записів приймати команди (teams) від користувача, який увійшов в систему</target>
       </trans-unit>
-      <trans-unit id="12sQGSo" resname="activity.allow_inline_create">
-        <source>activity.allow_inline_create</source>
+      <trans-unit id="12sQGSo" resname="worktype.allow_inline_create">
+        <source>worktype.allow_inline_create</source>
         <target state="translated">Дозволити створення дій (діяльностей) у формі обліку часу</target>
       </trans-unit>
       <trans-unit id="LmOfuE5" resname="customer.number_format">

@@ -15,7 +15,7 @@ use App\Doctrine\AbstractMigration;
 use Doctrine\DBAL\Schema\Schema;
 
 /**
- * Migration that adds the project column to timesheets table, to allow global activities.
+ * Migration that adds the project column to timesheets table, to allow global worktypes.
  * It also fixes foreign-key columns on timesheet and projects table, which are not allowed.
  */
 final class Version20181031220003 extends AbstractMigration
@@ -27,19 +27,19 @@ final class Version20181031220003 extends AbstractMigration
         $this->addSql('ALTER TABLE chrotrack_projects CHANGE customer_id customer_id INT NOT NULL');
         $this->addSql('ALTER TABLE chrotrack_projects ADD CONSTRAINT FK_407F12069395C3F3 FOREIGN KEY (customer_id) REFERENCES chrotrack_customers (id) ON DELETE CASCADE');
         // timesheet table
-        $this->addSql('ALTER TABLE chrotrack_timesheet ADD project_id INT DEFAULT NULL AFTER activity_id');
+        $this->addSql('ALTER TABLE chrotrack_timesheet ADD project_id INT DEFAULT NULL AFTER worktype_id');
         $this->addSql('CREATE INDEX IDX_4F60C6B1166D1F9C ON chrotrack_timesheet (project_id)');
 
-        // update timesheet table and insert project_id from activity table
-        $this->addSql('UPDATE chrotrack_timesheet SET project_id = (SELECT project_id FROM chrotrack_activities WHERE id = activity_id)');
+        // update timesheet table and insert project_id from worktype table
+        $this->addSql('UPDATE chrotrack_timesheet SET project_id = (SELECT project_id FROM chrotrack_worktypes WHERE id = worktype_id)');
 
         // now update the timesheet table and disallow null values for all required columns (that was a bug before)
         $this->addSql('ALTER TABLE chrotrack_timesheet DROP FOREIGN KEY FK_4F60C6B18D93D649');
         $this->addSql('ALTER TABLE chrotrack_timesheet DROP FOREIGN KEY FK_4F60C6B181C06096');
-        $this->addSql('ALTER TABLE chrotrack_timesheet CHANGE project_id project_id INT NOT NULL, CHANGE user user INT NOT NULL, CHANGE activity_id activity_id INT NOT NULL');
+        $this->addSql('ALTER TABLE chrotrack_timesheet CHANGE project_id project_id INT NOT NULL, CHANGE user user INT NOT NULL, CHANGE worktype_id worktype_id INT NOT NULL');
         $this->addSql('ALTER TABLE chrotrack_timesheet ADD CONSTRAINT FK_4F60C6B1166D1F9C FOREIGN KEY (project_id) REFERENCES chrotrack_projects (id) ON DELETE CASCADE');
         $this->addSql('ALTER TABLE chrotrack_timesheet ADD CONSTRAINT FK_4F60C6B18D93D649 FOREIGN KEY (user) REFERENCES chrotrack_users (id) ON DELETE CASCADE');
-        $this->addSql('ALTER TABLE chrotrack_timesheet ADD CONSTRAINT FK_4F60C6B181C06096 FOREIGN KEY (activity_id) REFERENCES chrotrack_activities (id) ON DELETE CASCADE');
+        $this->addSql('ALTER TABLE chrotrack_timesheet ADD CONSTRAINT FK_4F60C6B181C06096 FOREIGN KEY (worktype_id) REFERENCES chrotrack_worktypes (id) ON DELETE CASCADE');
     }
 
     public function down(Schema $schema): void
@@ -51,6 +51,6 @@ final class Version20181031220003 extends AbstractMigration
         // timesheet table
         $this->addSql('ALTER TABLE chrotrack_timesheet DROP FOREIGN KEY FK_4F60C6B1166D1F9C');
         $this->addSql('DROP INDEX IDX_4F60C6B1166D1F9C ON chrotrack_timesheet');
-        $this->addSql('ALTER TABLE chrotrack_timesheet DROP project_id, CHANGE user user INT DEFAULT NULL, CHANGE activity_id activity_id INT DEFAULT NULL');
+        $this->addSql('ALTER TABLE chrotrack_timesheet DROP project_id, CHANGE user user INT DEFAULT NULL, CHANGE worktype_id worktype_id INT DEFAULT NULL');
     }
 }

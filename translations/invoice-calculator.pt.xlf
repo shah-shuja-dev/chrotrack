@@ -18,8 +18,8 @@
         <source>user</source>
         <target state="translated">Usuário: uma entrada por usuário</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Atividade agrupada - uma entrada por atividade</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

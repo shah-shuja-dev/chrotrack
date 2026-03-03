@@ -9,12 +9,12 @@
 
 namespace App\Tests\Repository;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Tag;
 use App\Entity\Timesheet;
 use App\Entity\User;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\ProjectRepository;
 use App\Repository\Query\TimesheetQuery;
 use App\Repository\TimesheetRepository;
@@ -44,9 +44,9 @@ class TimesheetRepositoryTest extends AbstractRepositoryTest
     public function testSave()
     {
         $em = $this->getEntityManager();
-        /** @var ActivityRepository $activityRepository */
-        $activityRepository = $em->getRepository(Activity::class);
-        $activity = $activityRepository->find(1);
+        /** @var WorktypeRepository $worktypeRepository */
+        $worktypeRepository = $em->getRepository(Worktype::class);
+        $worktype = $worktypeRepository->find(1);
         /** @var ProjectRepository $projectRepository */
         $projectRepository = $em->getRepository(Project::class);
         $project = $projectRepository->find(1);
@@ -60,7 +60,7 @@ class TimesheetRepositoryTest extends AbstractRepositoryTest
             ->setEnd(new \DateTime())
             ->setDescription('foo')
             ->setUser($user)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project);
 
         $this->assertNull($timesheet->getId());
@@ -71,9 +71,9 @@ class TimesheetRepositoryTest extends AbstractRepositoryTest
     public function testSaveWithTags()
     {
         $em = $this->getEntityManager();
-        /** @var ActivityRepository $activityRepository */
-        $activityRepository = $em->getRepository(Activity::class);
-        $activity = $activityRepository->find(1);
+        /** @var WorktypeRepository $worktypeRepository */
+        $worktypeRepository = $em->getRepository(Worktype::class);
+        $worktype = $worktypeRepository->find(1);
         /** @var ProjectRepository $projectRepository */
         $projectRepository = $em->getRepository(Project::class);
         $project = $projectRepository->find(1);
@@ -91,7 +91,7 @@ class TimesheetRepositoryTest extends AbstractRepositoryTest
             ->setEnd(new \DateTime())
             ->setDescription('foo')
             ->setUser($user)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->addTag($tagOne)
             ->addTag($tagTwo);

@@ -66,8 +66,8 @@
         <source>At least one team leader must be assigned to the team.</source>
         <target>Tem de ser atribuído pelo menos um líder à equipa.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>Tem de ser selecionada uma atividade.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

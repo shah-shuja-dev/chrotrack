@@ -47,9 +47,9 @@ parameters:
             path: src/API/ActionsController.php
 
         -
-            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Activity\\:\\:getMetaField\\(\\) expects string, mixed given\\.$#"
+            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Worktype\\:\\:getMetaField\\(\\) expects string, mixed given\\.$#"
             count: 1
-            path: src/API/ActivityController.php
+            path: src/API/WorktypeController.php
 
         -
             message: "#^Method App\\\\API\\\\Authentication\\\\TokenAuthenticator\\:\\:getCredentials\\(\\) return type has no value type specified in iterable type array\\.$#"
@@ -142,12 +142,12 @@ parameters:
             path: src/API/TimesheetController.php
 
         -
-            message: "#^Parameter \\#1 \\$user of class App\\\\Event\\\\RecentActivityEvent constructor expects App\\\\Entity\\\\User, App\\\\Entity\\\\User\\|null given\\.$#"
+            message: "#^Parameter \\#1 \\$user of class App\\\\Event\\\\RecentWorktypeEvent constructor expects App\\\\Entity\\\\User, App\\\\Entity\\\\User\\|null given\\.$#"
             count: 1
             path: src/API/TimesheetController.php
 
         -
-            message: "#^Parameter \\#1 \\$user of method App\\\\Repository\\\\TimesheetRepository\\:\\:getRecentActivities\\(\\) expects App\\\\Entity\\\\User, App\\\\Entity\\\\User\\|null given\\.$#"
+            message: "#^Parameter \\#1 \\$user of method App\\\\Repository\\\\TimesheetRepository\\:\\:getRecentWorktypes\\(\\) expects App\\\\Entity\\\\User, App\\\\Entity\\\\User\\|null given\\.$#"
             count: 1
             path: src/API/TimesheetController.php
 
@@ -159,57 +159,57 @@ parameters:
         -
             message: "#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'billable' on mixed\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'counter' on mixed\\.$#"
             count: 3
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'duration' on mixed\\.$#"
             count: 4
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'exported' on mixed\\.$#"
             count: 2
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'id' on mixed\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'internalRate' on mixed\\.$#"
             count: 3
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Cannot access offset 'rate' on mixed\\.$#"
             count: 4
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
-            message: "#^Method App\\\\Activity\\\\ActivityStatisticService\\:\\:createStatisticQueryBuilder\\(\\) has parameter \\$activities with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Worktype\\\\WorktypeStatisticService\\:\\:createStatisticQueryBuilder\\(\\) has parameter \\$worktypes with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
-            message: "#^Method App\\\\Activity\\\\ActivityStatisticService\\:\\:getBudgetStatistic\\(\\) should return array\\<int, App\\\\Model\\\\ActivityStatistic\\> but returns array\\<int\\|string, App\\\\Model\\\\ActivityStatistic\\>\\.$#"
+            message: "#^Method App\\\\Worktype\\\\WorktypeStatisticService\\:\\:getBudgetStatistic\\(\\) should return array\\<int, App\\\\Model\\\\WorktypeStatistic\\> but returns array\\<int\\|string, App\\\\Model\\\\WorktypeStatistic\\>\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
-            message: "#^Parameter \\#2 \\$statistic of class App\\\\Event\\\\ActivityStatisticEvent constructor expects App\\\\Model\\\\ActivityStatistic, App\\\\Model\\\\ActivityStatistic\\|null given\\.$#"
+            message: "#^Parameter \\#2 \\$statistic of class App\\\\Event\\\\WorktypeStatisticEvent constructor expects App\\\\Model\\\\WorktypeStatistic, App\\\\Model\\\\WorktypeStatistic\\|null given\\.$#"
             count: 1
-            path: src/Activity/ActivityStatisticService.php
+            path: src/Worktype/WorktypeStatisticService.php
 
         -
             message: "#^Method App\\\\Calendar\\\\CalendarService\\:\\:getConfiguration\\(\\) return type has no value type specified in iterable type array\\.$#"
@@ -924,22 +924,22 @@ parameters:
         -
             message: "#^Cannot call method getCurrency\\(\\) on App\\\\Entity\\\\Customer\\|null\\.$#"
             count: 1
-            path: src/Controller/ActivityController.php
+            path: src/Controller/WorktypeController.php
 
         -
             message: "#^Parameter \\#1 \\$name of class App\\\\Entity\\\\Team constructor expects string, string\\|null given\\.$#"
             count: 1
-            path: src/Controller/ActivityController.php
+            path: src/Controller/WorktypeController.php
 
         -
-            message: "#^Parameter \\#2 \\$entries of method App\\\\Export\\\\Spreadsheet\\\\EntityWithMetaFieldsExporter\\:\\:export\\(\\) expects array, iterable\\<App\\\\Entity\\\\Activity\\> given\\.$#"
+            message: "#^Parameter \\#2 \\$entries of method App\\\\Export\\\\Spreadsheet\\\\EntityWithMetaFieldsExporter\\:\\:export\\(\\) expects array, iterable\\<App\\\\Entity\\\\Worktype\\> given\\.$#"
             count: 1
-            path: src/Controller/ActivityController.php
+            path: src/Controller/WorktypeController.php
 
         -
-            message: "#^Parameter \\#2 \\$replace of method App\\\\Repository\\\\ActivityRepository\\:\\:deleteActivity\\(\\) expects App\\\\Entity\\\\Activity\\|null, mixed given\\.$#"
+            message: "#^Parameter \\#2 \\$replace of method App\\\\Repository\\\\WorktypeRepository\\:\\:deleteWorktype\\(\\) expects App\\\\Entity\\\\Worktype\\|null, mixed given\\.$#"
             count: 1
-            path: src/Controller/ActivityController.php
+            path: src/Controller/WorktypeController.php
 
         -
             message: "#^Method App\\\\Controller\\\\Auth\\\\SamlController\\:\\:assertionConsumerServiceAction\\(\\) has no return type specified\\.$#"
@@ -1172,7 +1172,7 @@ parameters:
             path: src/Controller/QuickEntryController.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 3
             path: src/Controller/QuickEntryController.php
 
@@ -1212,7 +1212,7 @@ parameters:
             path: src/Controller/Reporting/CustomerMonthlyProjectsController.php
 
         -
-            message: "#^Parameter \\#3 \\$users of method App\\\\Reporting\\\\CustomerMonthlyProjects\\\\CustomerMonthlyProjectsRepository\\:\\:getGroupedByCustomerProjectActivityUser\\(\\) expects array\\<App\\\\Entity\\\\User\\>, iterable\\<App\\\\Entity\\\\User\\> given\\.$#"
+            message: "#^Parameter \\#3 \\$users of method App\\\\Reporting\\\\CustomerMonthlyProjects\\\\CustomerMonthlyProjectsRepository\\:\\:getGroupedByCustomerProjectWorktypeUser\\(\\) expects array\\<App\\\\Entity\\\\User\\>, iterable\\<App\\\\Entity\\\\User\\> given\\.$#"
             count: 1
             path: src/Controller/Reporting/CustomerMonthlyProjectsController.php
 
@@ -1587,49 +1587,49 @@ parameters:
             path: src/Doctrine/UTCDateTimeType.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Activity\\:\\:__toString\\(\\) should return string but returns string\\|null\\.$#"
+            message: "#^Method App\\\\Entity\\\\Worktype\\:\\:__toString\\(\\) should return string but returns string\\|null\\.$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Activity\\:\\:addTeam\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Entity\\\\Worktype\\:\\:addTeam\\(\\) has no return type specified\\.$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Activity\\:\\:getMetaFields\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Method App\\\\Entity\\\\Worktype\\:\\:getMetaFields\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Activity\\:\\:getTeams\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Method App\\\\Entity\\\\Worktype\\:\\:getTeams\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Activity\\:\\:removeTeam\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Entity\\\\Worktype\\:\\:removeTeam\\(\\) has no return type specified\\.$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Activity\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
+            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Worktype\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
             message: "#^Parameter \\#1 \\$string of function strtolower expects string, string\\|null given\\.$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Property App\\\\Entity\\\\Activity\\:\\:\\$meta with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Property App\\\\Entity\\\\Worktype\\:\\:\\$meta with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
-            message: "#^Property App\\\\Entity\\\\Activity\\:\\:\\$teams with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Property App\\\\Entity\\\\Worktype\\:\\:\\$teams with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
-            path: src/Entity/Activity.php
+            path: src/Entity/Worktype.php
 
         -
             message: "#^Method App\\\\Entity\\\\Bookmark\\:\\:getContent\\(\\) return type has no value type specified in iterable type array\\.$#"
@@ -1832,7 +1832,7 @@ parameters:
             path: src/Entity/Team.php
 
         -
-            message: "#^Method App\\\\Entity\\\\Team\\:\\:getActivities\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Method App\\\\Entity\\\\Team\\:\\:getWorktypes\\(\\) return type with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
             path: src/Entity/Team.php
 
@@ -1862,7 +1862,7 @@ parameters:
             path: src/Entity/Team.php
 
         -
-            message: "#^Property App\\\\Entity\\\\Team\\:\\:\\$activities with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
+            message: "#^Property App\\\\Entity\\\\Team\\:\\:\\$worktypes with generic interface Doctrine\\\\Common\\\\Collections\\\\Collection does not specify its types\\: TKey, T$#"
             count: 1
             path: src/Entity/Team.php
 
@@ -2224,17 +2224,17 @@ parameters:
         -
             message: "#^Cannot call method getCustomer\\(\\) on App\\\\Entity\\\\Project\\|null\\.$#"
             count: 1
-            path: src/EventSubscriber/Actions/ActivitySubscriber.php
+            path: src/EventSubscriber/Actions/WorktypeSubscriber.php
 
         -
             message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Customer\\|null\\.$#"
             count: 1
-            path: src/EventSubscriber/Actions/ActivitySubscriber.php
+            path: src/EventSubscriber/Actions/WorktypeSubscriber.php
 
         -
             message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Project\\|null\\.$#"
             count: 2
-            path: src/EventSubscriber/Actions/ActivitySubscriber.php
+            path: src/EventSubscriber/Actions/WorktypeSubscriber.php
 
         -
             message: "#^Cannot call method getHomepage\\(\\) on App\\\\Plugin\\\\PluginMetadata\\|null\\.$#"
@@ -2297,7 +2297,7 @@ parameters:
             path: src/Export/Base/AbstractSpreadsheetRenderer.php
 
         -
-            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Activity\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
+            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Worktype\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
             count: 1
             path: src/Export/Base/AbstractSpreadsheetRenderer.php
 
@@ -2337,7 +2337,7 @@ parameters:
             path: src/Export/Base/HtmlRenderer.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: src/Export/Base/HtmlRenderer.php
 
@@ -2367,7 +2367,7 @@ parameters:
             path: src/Export/Base/HtmlRenderer.php
 
         -
-            message: "#^Method App\\\\Export\\\\Base\\\\HtmlRenderer\\:\\:calculateActivityBudget\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Export\\\\Base\\\\HtmlRenderer\\:\\:calculateWorktypeBudget\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Export/Base/HtmlRenderer.php
 
@@ -2402,7 +2402,7 @@ parameters:
             path: src/Export/Base/PDFRenderer.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: src/Export/Base/PDFRenderer.php
 
@@ -2432,7 +2432,7 @@ parameters:
             path: src/Export/Base/PDFRenderer.php
 
         -
-            message: "#^Method App\\\\Export\\\\Base\\\\PDFRenderer\\:\\:calculateActivityBudget\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Export\\\\Base\\\\PDFRenderer\\:\\:calculateWorktypeBudget\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Export/Base/PDFRenderer.php
 
@@ -2614,42 +2614,42 @@ parameters:
         -
             message: "#^Cannot access offset mixed on mixed\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
             message: "#^Cannot call method getCurrency\\(\\) on App\\\\Entity\\\\Customer\\|null\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
             message: "#^Cannot call method getCustomer\\(\\) on App\\\\Entity\\\\Project\\|null\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\ActivityEditForm\\:\\:addCommonFields\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\WorktypeEditForm\\:\\:addCommonFields\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
             message: "#^Parameter \\#1 \\$user of method App\\\\Repository\\\\Query\\\\BaseFormTypeQuery\\:\\:setUser\\(\\) expects App\\\\Entity\\\\User, mixed given\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
             message: "#^Parameter \\#2 \\$haystack of function array_search expects array, mixed given\\.$#"
             count: 1
-            path: src/Form/ActivityEditForm.php
+            path: src/Form/WorktypeEditForm.php
 
         -
             message: "#^Cannot call method getCurrency\\(\\) on App\\\\Entity\\\\Customer\\|null\\.$#"
             count: 1
-            path: src/Form/ActivityRateForm.php
+            path: src/Form/WorktypeRateForm.php
 
         -
             message: "#^Cannot call method getCustomer\\(\\) on App\\\\Entity\\\\Project\\|null\\.$#"
             count: 1
-            path: src/Form/ActivityRateForm.php
+            path: src/Form/WorktypeRateForm.php
 
         -
             message: "#^Cannot access offset mixed on mixed\\.$#"
@@ -2754,27 +2754,27 @@ parameters:
         -
             message: "#^Parameter \\#1 \\$haystack of function stripos expects string, bool\\|float\\|int\\|string given\\.$#"
             count: 2
-            path: src/Form/Helper/ActivityHelper.php
+            path: src/Form/Helper/WorktypeHelper.php
 
         -
             message: "#^Parameter \\#1 \\$string of function substr expects string, string\\|null given\\.$#"
             count: 1
-            path: src/Form/Helper/ActivityHelper.php
+            path: src/Form/Helper/WorktypeHelper.php
 
         -
             message: "#^Parameter \\#2 \\$replace of function str_replace expects array\\|string, string\\|null given\\.$#"
             count: 1
-            path: src/Form/Helper/ActivityHelper.php
+            path: src/Form/Helper/WorktypeHelper.php
 
         -
             message: "#^Parameter \\#3 \\$subject of function str_replace expects array\\|string, bool\\|float\\|int\\|string given\\.$#"
             count: 1
-            path: src/Form/Helper/ActivityHelper.php
+            path: src/Form/Helper/WorktypeHelper.php
 
         -
-            message: "#^Property App\\\\Form\\\\Helper\\\\ActivityHelper\\:\\:\\$pattern \\(string\\|null\\) does not accept bool\\|float\\|int\\|string\\|null\\.$#"
+            message: "#^Property App\\\\Form\\\\Helper\\\\WorktypeHelper\\:\\:\\$pattern \\(string\\|null\\) does not accept bool\\|float\\|int\\|string\\|null\\.$#"
             count: 1
-            path: src/Form/Helper/ActivityHelper.php
+            path: src/Form/Helper/WorktypeHelper.php
 
         -
             message: "#^Parameter \\#1 \\$haystack of function stripos expects string, bool\\|float\\|int\\|string given\\.$#"
@@ -3002,7 +3002,7 @@ parameters:
             path: src/Form/TimesheetEditForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\TimesheetEditForm\\:\\:addActivity\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\TimesheetEditForm\\:\\:addWorktype\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/TimesheetEditForm.php
 
@@ -3082,7 +3082,7 @@ parameters:
             path: src/Form/TimesheetPreCreateForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\TimesheetPreCreateForm\\:\\:addActivity\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\TimesheetPreCreateForm\\:\\:addWorktype\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/TimesheetPreCreateForm.php
 
@@ -3097,12 +3097,12 @@ parameters:
             path: src/Form/TimesheetPreCreateForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\AbstractToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\AbstractToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/AbstractToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\AbstractToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\AbstractToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/AbstractToolbarForm.php
 
@@ -3152,67 +3152,67 @@ parameters:
             path: src/Form/Toolbar/AbstractToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addCustomerMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addCustomerMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addCustomerSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addCustomerSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addDateRange\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addDateRange\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addOrderBy\\(\\) has parameter \\$allowedColumns with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addOrderBy\\(\\) has parameter \\$allowedColumns with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addProjectMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addProjectMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addProjectSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addProjectSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addTeamsChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addTeamsChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ActivityToolbarForm\\:\\:addUsersChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\WorktypeToolbarForm\\:\\:addUsersChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
             message: "#^Parameter \\#1 \\$user of method App\\\\Repository\\\\Query\\\\BaseFormTypeQuery\\:\\:setUser\\(\\) expects App\\\\Entity\\\\User, mixed given\\.$#"
             count: 2
-            path: src/Form/Toolbar/ActivityToolbarForm.php
+            path: src/Form/Toolbar/WorktypeToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\CustomerToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\CustomerToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/CustomerToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\CustomerToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\CustomerToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/CustomerToolbarForm.php
 
@@ -3262,12 +3262,12 @@ parameters:
             path: src/Form/Toolbar/CustomerToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ExportToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\ExportToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/ExportToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ExportToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\ExportToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/ExportToolbarForm.php
 
@@ -3317,12 +3317,12 @@ parameters:
             path: src/Form/Toolbar/ExportToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceArchiveForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceArchiveForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/InvoiceArchiveForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceArchiveForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceArchiveForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/InvoiceArchiveForm.php
 
@@ -3372,12 +3372,12 @@ parameters:
             path: src/Form/Toolbar/InvoiceArchiveForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/InvoiceToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\InvoiceToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/InvoiceToolbarForm.php
 
@@ -3427,12 +3427,12 @@ parameters:
             path: src/Form/Toolbar/InvoiceToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ProjectToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\ProjectToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/ProjectToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\ProjectToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\ProjectToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/ProjectToolbarForm.php
 
@@ -3482,12 +3482,12 @@ parameters:
             path: src/Form/Toolbar/ProjectToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TagToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TagToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TagToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TagToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TagToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TagToolbarForm.php
 
@@ -3537,12 +3537,12 @@ parameters:
             path: src/Form/Toolbar/TagToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TeamToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TeamToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TeamToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TeamToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TeamToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TeamToolbarForm.php
 
@@ -3592,12 +3592,12 @@ parameters:
             path: src/Form/Toolbar/TeamToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetExportToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetExportToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TimesheetExportToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetExportToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetExportToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TimesheetExportToolbarForm.php
 
@@ -3647,12 +3647,12 @@ parameters:
             path: src/Form/Toolbar/TimesheetExportToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TimesheetToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\TimesheetToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/TimesheetToolbarForm.php
 
@@ -3702,12 +3702,12 @@ parameters:
             path: src/Form/Toolbar/TimesheetToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\UserToolbarForm\\:\\:addActivityMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\UserToolbarForm\\:\\:addWorktypeMultiChoice\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/UserToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Toolbar\\\\UserToolbarForm\\:\\:addActivitySelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Form\\\\Toolbar\\\\UserToolbarForm\\:\\:addWorktypeSelect\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Form/Toolbar/UserToolbarForm.php
 
@@ -3757,14 +3757,14 @@ parameters:
             path: src/Form/Toolbar/UserToolbarForm.php
 
         -
-            message: "#^Method App\\\\Form\\\\Type\\\\ActivityType\\:\\:groupBy\\(\\) has parameter \\$index with no type specified\\.$#"
+            message: "#^Method App\\\\Form\\\\Type\\\\WorktypeType\\:\\:groupBy\\(\\) has parameter \\$index with no type specified\\.$#"
             count: 1
-            path: src/Form/Type/ActivityType.php
+            path: src/Form/Type/WorktypeType.php
 
         -
-            message: "#^Method App\\\\Form\\\\Type\\\\ActivityType\\:\\:groupBy\\(\\) has parameter \\$key with no type specified\\.$#"
+            message: "#^Method App\\\\Form\\\\Type\\\\WorktypeType\\:\\:groupBy\\(\\) has parameter \\$key with no type specified\\.$#"
             count: 1
-            path: src/Form/Type/ActivityType.php
+            path: src/Form/Type/WorktypeType.php
 
         -
             message: "#^Class App\\\\Form\\\\Type\\\\ColorChoiceType implements generic interface Symfony\\\\Component\\\\Form\\\\DataTransformerInterface but does not specify its types\\: T, R$#"
@@ -3887,7 +3887,7 @@ parameters:
             path: src/Form/Type/QuickEntryTimesheetType.php
 
         -
-            message: "#^Cannot access offset 'activity' on mixed\\.$#"
+            message: "#^Cannot access offset 'worktype' on mixed\\.$#"
             count: 3
             path: src/Form/Type/QuickEntryWeekType.php
 
@@ -4012,19 +4012,19 @@ parameters:
             path: src/Invoice/Hydrator/InvoiceItemDefaultHydrator.php
 
         -
-            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydrator\\:\\:getBudgetValues\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydrator\\:\\:getBudgetValues\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Invoice/Hydrator/InvoiceModelActivityHydrator.php
+            path: src/Invoice/Hydrator/InvoiceModelWorktypeHydrator.php
 
         -
-            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydrator\\:\\:getValuesFromActivity\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydrator\\:\\:getValuesFromWorktype\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Invoice/Hydrator/InvoiceModelActivityHydrator.php
+            path: src/Invoice/Hydrator/InvoiceModelWorktypeHydrator.php
 
         -
-            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydrator\\:\\:hydrate\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydrator\\:\\:hydrate\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Invoice/Hydrator/InvoiceModelActivityHydrator.php
+            path: src/Invoice/Hydrator/InvoiceModelWorktypeHydrator.php
 
         -
             message: "#^Cannot call method getEnd\\(\\) on App\\\\Repository\\\\Query\\\\InvoiceQuery\\|null\\.$#"
@@ -4484,7 +4484,7 @@ parameters:
         -
             message: "#^Parameter \\#1 \\.\\.\\.\\$arrays of function array_merge expects array, mixed given\\.$#"
             count: 1
-            path: src/Model/ActivityStatistic.php
+            path: src/Model/WorktypeStatistic.php
 
         -
             message: "#^Method App\\\\Model\\\\BudgetStatisticModel\\:\\:setStatistic\\(\\) has no return type specified\\.$#"
@@ -4737,7 +4737,7 @@ parameters:
             path: src/Project/ProjectStatisticService.php
 
         -
-            message: "#^Parameter \\#1 \\$year of method App\\\\Reporting\\\\ProjectDetails\\\\ProjectDetailsModel\\:\\:addYearActivity\\(\\) expects string, int\\|string given\\.$#"
+            message: "#^Parameter \\#1 \\$year of method App\\\\Reporting\\\\ProjectDetails\\\\ProjectDetailsModel\\:\\:addYearWorktype\\(\\) expects string, int\\|string given\\.$#"
             count: 1
             path: src/Project/ProjectStatisticService.php
 
@@ -4747,7 +4747,7 @@ parameters:
             path: src/Project/ProjectStatisticService.php
 
         -
-            message: "#^Method App\\\\Reporting\\\\CustomerMonthlyProjects\\\\CustomerMonthlyProjectsRepository\\:\\:getGroupedByCustomerProjectActivityUser\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Reporting\\\\CustomerMonthlyProjects\\\\CustomerMonthlyProjectsRepository\\:\\:getGroupedByCustomerProjectWorktypeUser\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
             path: src/Reporting/CustomerMonthlyProjects/CustomerMonthlyProjectsRepository.php
 
@@ -4762,7 +4762,7 @@ parameters:
             path: src/Reporting/ProjectDetails/ProjectDetailsForm.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: src/Reporting/ProjectDetails/ProjectDetailsModel.php
 
@@ -4784,47 +4784,47 @@ parameters:
         -
             message: "#^Cannot call method getSearchFields\\(\\) on App\\\\Utils\\\\SearchTerm\\|null\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
             message: "#^Cannot call method getSearchTerm\\(\\) on App\\\\Utils\\\\SearchTerm\\|null\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
             message: "#^Cannot call method hasSearchTerm\\(\\) on App\\\\Utils\\\\SearchTerm\\|null\\.$#"
             count: 2
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
             message: "#^Cannot cast mixed to int\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
-            message: "#^Method App\\\\Repository\\\\ActivityRepository\\:\\:addPermissionCriteria\\(\\) has parameter \\$teams with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Repository\\\\WorktypeRepository\\:\\:addPermissionCriteria\\(\\) has parameter \\$teams with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
-            message: "#^Method App\\\\Repository\\\\ActivityRepository\\:\\:deleteActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Repository\\\\WorktypeRepository\\:\\:deleteWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
-            message: "#^Method App\\\\Repository\\\\ActivityRepository\\:\\:getPermissionCriteria\\(\\) has parameter \\$teams with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Repository\\\\WorktypeRepository\\:\\:getPermissionCriteria\\(\\) has parameter \\$teams with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
-            message: "#^Method App\\\\Repository\\\\ActivityRepository\\:\\:saveActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Repository\\\\WorktypeRepository\\:\\:saveWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
             message: "#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_merge expects array, iterable\\<App\\\\Entity\\\\Team\\> given\\.$#"
             count: 1
-            path: src/Repository/ActivityRepository.php
+            path: src/Repository/WorktypeRepository.php
 
         -
             message: "#^Method App\\\\Repository\\\\BookmarkRepository\\:\\:deleteBookmark\\(\\) has no return type specified\\.$#"
@@ -4964,12 +4964,12 @@ parameters:
         -
             message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Customer\\|null\\.$#"
             count: 1
-            path: src/Repository/Loader/ActivityLoader.php
+            path: src/Repository/Loader/WorktypeLoader.php
 
         -
-            message: "#^Parameter \\#1 \\$results \\(array\\<App\\\\Entity\\\\Activity\\|int\\>\\) of method App\\\\Repository\\\\Loader\\\\ActivityLoader\\:\\:loadResults\\(\\) should be contravariant with parameter \\$results \\(array\\) of method App\\\\Repository\\\\Loader\\\\LoaderInterface\\:\\:loadResults\\(\\)$#"
+            message: "#^Parameter \\#1 \\$results \\(array\\<App\\\\Entity\\\\Worktype\\|int\\>\\) of method App\\\\Repository\\\\Loader\\\\WorktypeLoader\\:\\:loadResults\\(\\) should be contravariant with parameter \\$results \\(array\\) of method App\\\\Repository\\\\Loader\\\\LoaderInterface\\:\\:loadResults\\(\\)$#"
             count: 1
-            path: src/Repository/Loader/ActivityLoader.php
+            path: src/Repository/Loader/WorktypeLoader.php
 
         -
             message: "#^Parameter \\#1 \\$results \\(array\\<App\\\\Entity\\\\Customer\\|int\\>\\) of method App\\\\Repository\\\\Loader\\\\CustomerLoader\\:\\:loadResults\\(\\) should be contravariant with parameter \\$results \\(array\\) of method App\\\\Repository\\\\Loader\\\\LoaderInterface\\:\\:loadResults\\(\\)$#"
@@ -6307,7 +6307,7 @@ parameters:
             path: src/Validator/Constraints/TimesheetBudgetUsedValidator.php
 
         -
-            message: "#^Parameter \\#2 \\$today of method App\\\\Activity\\\\ActivityStatisticService\\:\\:getBudgetStatisticModel\\(\\) expects DateTime, DateTime\\|null given\\.$#"
+            message: "#^Parameter \\#2 \\$today of method App\\\\Worktype\\\\WorktypeStatisticService\\:\\:getBudgetStatisticModel\\(\\) expects DateTime, DateTime\\|null given\\.$#"
             count: 1
             path: src/Validator/Constraints/TimesheetBudgetUsedValidator.php
 
@@ -6452,7 +6452,7 @@ parameters:
             path: src/Widget/DataProvider/DailyWorkingTimeChartProvider.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: src/Widget/DataProvider/DailyWorkingTimeChartProvider.php
 
@@ -6677,9 +6677,9 @@ parameters:
             path: src/Widget/Type/PaginatedWorkingTimeChart.php
 
         -
-            message: "#^Method App\\\\Widget\\\\Type\\\\TotalsActivity\\:\\:getData\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Widget\\\\Type\\\\TotalsWorktype\\:\\:getData\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"
             count: 1
-            path: src/Widget/Type/TotalsActivity.php
+            path: src/Widget/Type/TotalsWorktype.php
 
         -
             message: "#^Method App\\\\Widget\\\\Type\\\\TotalsCustomer\\:\\:getData\\(\\) has parameter \\$options with no value type specified in iterable type array\\.$#"

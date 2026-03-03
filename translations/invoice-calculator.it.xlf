@@ -22,8 +22,8 @@
         <source>user</source>
         <target state="translated">Utente</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Attività</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -42,8 +42,8 @@
         <source>invoice_calculator.help</source>
         <target state="translated">Seleziona in base a quali campi devono essere raggruppate le voci della fattura</target>
       </trans-unit>
-      <trans-unit id="oRa0mkz" resname="activity_user">
-        <source>activity_user</source>
+      <trans-unit id="oRa0mkz" resname="worktype_user">
+        <source>worktype_user</source>
         <target state="translated">Attività e utente</target>
       </trans-unit>
       <trans-unit id="AJm1952" resname="project_user">

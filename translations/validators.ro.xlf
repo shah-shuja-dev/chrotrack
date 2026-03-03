@@ -74,8 +74,8 @@
         <source>A project needs to be selected.</source>
         <target>Trebuie să fie selectat un proiect.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>Trebuie să se selecteze o activitate.</target>
       </trans-unit>
       <trans-unit id="Jz1y3yB" resname="Duration cannot be zero.">

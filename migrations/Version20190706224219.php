@@ -34,14 +34,14 @@ final class Version20190706224219 extends AbstractMigration
         $timesheet->addIndex(['start_time', 'end_time'], 'IDX_4F60C6B1502DF58741561401');
         $timesheet->addIndex(['start_time', 'end_time', 'user'], 'IDX_4F60C6B1502DF587415614018D93D649');
 
-        $activity = $schema->getTable('chrotrack_activities');
-        $name = $activity->getColumn('name');
+        $worktype = $schema->getTable('chrotrack_worktypes');
+        $name = $worktype->getColumn('name');
         if ($name->getLength() !== 150) {
             $name->setLength(150);
         }
-        $activity->addIndex(['visible', 'project_id'], 'IDX_8811FE1C7AB0E859166D1F9C');
-        $activity->addIndex(['visible', 'project_id', 'name'], 'IDX_8811FE1C7AB0E859166D1F9C5E237E06');
-        $activity->addIndex(['visible', 'name'], 'IDX_8811FE1C7AB0E8595E237E06');
+        $worktype->addIndex(['visible', 'project_id'], 'IDX_8811FE1C7AB0E859166D1F9C');
+        $worktype->addIndex(['visible', 'project_id', 'name'], 'IDX_8811FE1C7AB0E859166D1F9C5E237E06');
+        $worktype->addIndex(['visible', 'name'], 'IDX_8811FE1C7AB0E8595E237E06');
 
         $project = $schema->getTable('chrotrack_projects');
         $name = $project->getColumn('name');
@@ -61,11 +61,11 @@ final class Version20190706224219 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $activity = $schema->getTable('chrotrack_activities');
-        $activity->dropIndex('IDX_8811FE1C7AB0E859166D1F9C');
-        $activity->dropIndex('IDX_8811FE1C7AB0E859166D1F9C5E237E06');
-        $activity->dropIndex('IDX_8811FE1C7AB0E8595E237E06');
-        $activity->getColumn('name')->setLength(255);
+        $worktype = $schema->getTable('chrotrack_worktypes');
+        $worktype->dropIndex('IDX_8811FE1C7AB0E859166D1F9C');
+        $worktype->dropIndex('IDX_8811FE1C7AB0E859166D1F9C5E237E06');
+        $worktype->dropIndex('IDX_8811FE1C7AB0E8595E237E06');
+        $worktype->getColumn('name')->setLength(255);
 
         $customer = $schema->getTable('chrotrack_customers');
         $customer->dropIndex('IDX_5A9760447AB0E859');

@@ -9,7 +9,7 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -34,12 +34,12 @@ final class CustomerFixtures extends Fixture
     public const MAX_BUDGET = 100000;
     public const MIN_TIME_BUDGET = 0;
     public const MAX_TIME_BUDGET = 10000000;
-    public const MIN_GLOBAL_ACTIVITIES = 5;
-    public const MAX_GLOBAL_ACTIVITIES = 30;
+    public const MIN_GLOBAL_WORKTYPES = 5;
+    public const MAX_GLOBAL_WORKTYPES = 30;
     public const MIN_PROJECTS_PER_CUSTOMER = 2;
     public const MAX_PROJECTS_PER_CUSTOMER = 25;
-    public const MIN_ACTIVITIES_PER_PROJECT = 0;
-    public const MAX_ACTIVITIES_PER_PROJECT = 25;
+    public const MIN_WORKTYPES_PER_PROJECT = 0;
+    public const MAX_WORKTYPES_PER_PROJECT = 25;
 
     public function load(ObjectManager $manager): void
     {
@@ -57,11 +57,11 @@ final class CustomerFixtures extends Fixture
                 $project = $this->createProject($faker, $customer, $visibleProject);
                 $manager->persist($project);
 
-                $activityForProject = rand(self::MIN_ACTIVITIES_PER_PROJECT, self::MAX_ACTIVITIES_PER_PROJECT);
-                for ($a = 1; $a <= $activityForProject; $a++) {
-                    $visibleActivity = 0 !== $a % 6;
-                    $activity = $this->createActivity($faker, $project, $visibleActivity);
-                    $manager->persist($activity);
+                $worktypeForProject = rand(self::MIN_WORKTYPES_PER_PROJECT, self::MAX_WORKTYPES_PER_PROJECT);
+                for ($a = 1; $a <= $worktypeForProject; $a++) {
+                    $visibleWorktype = 0 !== $a % 6;
+                    $worktype = $this->createWorktype($faker, $project, $visibleWorktype);
+                    $manager->persist($worktype);
                 }
             }
 
@@ -69,11 +69,11 @@ final class CustomerFixtures extends Fixture
             $manager->clear();
         }
 
-        $amountGlobalActivities = rand(self::MIN_GLOBAL_ACTIVITIES, self::MAX_GLOBAL_ACTIVITIES);
-        for ($c = 1; $c <= $amountGlobalActivities; $c++) {
-            $visibleActivity = 0 !== $c % 4;
-            $activity = $this->createActivity($faker, null, $visibleActivity);
-            $manager->persist($activity);
+        $amountGlobalWorktypes = rand(self::MIN_GLOBAL_WORKTYPES, self::MAX_GLOBAL_WORKTYPES);
+        for ($c = 1; $c <= $amountGlobalWorktypes; $c++) {
+            $visibleWorktype = 0 !== $c % 4;
+            $worktype = $this->createWorktype($faker, null, $visibleWorktype);
+            $manager->persist($worktype);
         }
 
         $manager->flush();
@@ -128,12 +128,12 @@ final class CustomerFixtures extends Fixture
         return $entry;
     }
 
-    private function createActivity(Generator $faker, ?Project $project, bool $visible): Activity
+    private function createWorktype(Generator $faker, ?Project $project, bool $visible): Worktype
     {
         /** @var string $name */
         $name = $faker->words(2, true);
 
-        $entry = new Activity();
+        $entry = new Worktype();
         $entry->setName(ucfirst($name));
         $entry->setProject($project);
         $entry->setComment($faker->text());

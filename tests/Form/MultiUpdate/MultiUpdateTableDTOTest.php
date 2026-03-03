@@ -9,7 +9,7 @@
 
 namespace App\Tests\Form\MultiUpdate;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Tag;
@@ -52,13 +52,13 @@ class MultiUpdateTableDTOTest extends TestCase
         self::assertInstanceOf(MultiUpdateTableDTO::class, $sut->setAction('sdfsdfsdf'));
         self::assertEquals('sdfsdfsdf', $sut->getAction());
 
-        $activity = new Activity();
+        $worktype = new Worktype();
         $project = new Project();
         $customer = new Customer('foo');
         $timesheet = new Timesheet();
         $tag = new Tag();
 
-        self::assertInstanceOf(MultiUpdateTableDTO::class, $sut->setEntities([$tag, $timesheet, $activity, $customer, $project]));
-        self::assertEquals([$tag, $timesheet, $activity, $customer, $project], $sut->getEntities());
+        self::assertInstanceOf(MultiUpdateTableDTO::class, $sut->setEntities([$tag, $timesheet, $worktype, $customer, $project]));
+        self::assertEquals([$tag, $timesheet, $worktype, $customer, $project], $sut->getEntities());
     }
 }

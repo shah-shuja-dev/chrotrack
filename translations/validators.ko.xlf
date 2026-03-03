@@ -70,8 +70,8 @@
         <source>Maximum duration of {{ value }} hours exceeded.</source>
         <target>최대 {{ value }}시간이 허용됩니다.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>활동을 선택해야 합니다.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

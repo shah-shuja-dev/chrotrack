@@ -26,7 +26,7 @@ class ProjectQuery extends BaseQuery implements VisibilityInterface
     private array $customers = [];
     private ?\DateTime $projectStart = null;
     private ?\DateTime $projectEnd = null;
-    private ?bool $globalActivities = null;
+    private ?bool $globalWorktypes = null;
 
     public function __construct()
     {
@@ -36,7 +36,7 @@ class ProjectQuery extends BaseQuery implements VisibilityInterface
             'projectStart' => null,
             'projectEnd' => null,
             'visibility' => VisibilityInterface::SHOW_VISIBLE,
-            'globalActivities' => null,
+            'globalWorktypes' => null,
         ]);
     }
 
@@ -107,13 +107,13 @@ class ProjectQuery extends BaseQuery implements VisibilityInterface
         return $this;
     }
 
-    public function getGlobalActivities(): ?bool
+    public function getGlobalWorktypes(): ?bool
     {
-        return $this->globalActivities;
+        return $this->globalWorktypes;
     }
 
-    public function setGlobalActivities(?bool $globalActivities): void
+    public function setGlobalWorktypes(?bool $globalWorktypes): void
     {
-        $this->globalActivities = $globalActivities;
+        $this->globalWorktypes = $globalWorktypes;
     }
 }

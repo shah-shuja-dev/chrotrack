@@ -75,7 +75,7 @@
                                     </div>
                                 {% endif %}
                                 <span class="small">
-                                {% if entry.activity is not null %}{{ 'activity'|trans }}: {{ entry.activity.name }} |{% endif %}
+                                {% if entry.worktype is not null %}{{ 'worktype'|trans }}: {{ entry.worktype.name }} |{% endif %}
                                     {{ 'project'|trans }}: {{ entry.project.name }} |
                                 {{ 'customer'|trans }}: {{ entry.project.customer.name }}
                             </span>

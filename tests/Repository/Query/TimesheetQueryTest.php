@@ -32,7 +32,7 @@ class TimesheetQueryTest extends BaseQueryTest
         $this->assertUsers($sut);
         $this->assertCustomer($sut);
         $this->assertProject($sut);
-        $this->assertActivity($sut);
+        $this->assertWorktype($sut);
         $this->assertState($sut);
         $this->assertExported($sut);
         $this->assertSearchTerm($sut);

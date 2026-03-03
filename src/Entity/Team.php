@@ -75,15 +75,15 @@ class Team
     #[OA\Property(type: 'array', items: new OA\Items(ref: '#/components/schemas/Project'))]
     private Collection $projects;
     /**
-     * Activities assigned to the team
+     * Worktypes assigned to the team
      *
-     * @var Collection<Activity>
+     * @var Collection<Worktype>
      */
-    #[ORM\ManyToMany(targetEntity: Activity::class, mappedBy: 'teams', fetch: 'EXTRA_LAZY', cascade: ['persist'])]
+    #[ORM\ManyToMany(targetEntity: Worktype::class, mappedBy: 'teams', fetch: 'EXTRA_LAZY', cascade: ['persist'])]
     #[Serializer\Expose]
     #[Serializer\Groups(['Team_Entity', 'Expanded'])]
-    #[OA\Property(type: 'array', items: new OA\Items(ref: '#/components/schemas/Activity'))]
-    private Collection $activities;
+    #[OA\Property(type: 'array', items: new OA\Items(ref: '#/components/schemas/Worktype'))]
+    private Collection $worktypes;
 
     use ColorTrait;
 
@@ -93,7 +93,7 @@ class Team
         $this->members = new ArrayCollection();
         $this->customers = new ArrayCollection();
         $this->projects = new ArrayCollection();
-        $this->activities = new ArrayCollection();
+        $this->worktypes = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -350,37 +350,37 @@ class Team
         return $this->projects;
     }
 
-    public function hasActivity(Activity $activity): bool
+    public function hasWorktype(Worktype $worktype): bool
     {
-        return $this->activities->contains($activity);
+        return $this->worktypes->contains($worktype);
     }
 
-    public function addActivity(Activity $activity): void
+    public function addWorktype(Worktype $worktype): void
     {
-        if ($this->activities->contains($activity)) {
+        if ($this->worktypes->contains($worktype)) {
             return;
         }
 
-        $this->activities->add($activity);
-        $activity->addTeam($this);
+        $this->worktypes->add($worktype);
+        $worktype->addTeam($this);
     }
 
-    public function removeActivity(Activity $activity): void
+    public function removeWorktype(Worktype $worktype): void
     {
-        if (!$this->activities->contains($activity)) {
+        if (!$this->worktypes->contains($worktype)) {
             return;
         }
 
-        $this->activities->removeElement($activity);
-        $activity->removeTeam($this);
+        $this->worktypes->removeElement($worktype);
+        $worktype->removeTeam($this);
     }
 
     /**
-     * @return Collection<Activity>
+     * @return Collection<Worktype>
      */
-    public function getActivities(): iterable
+    public function getWorktypes(): iterable
     {
-        return $this->activities;
+        return $this->worktypes;
     }
 
     public function __toString(): string
@@ -414,10 +414,10 @@ class Team
             $this->addProject($project);
         }
 
-        $activities = $this->activities;
-        $this->activities = new ArrayCollection();
-        foreach ($activities as $activity) {
-            $this->addActivity($activity);
+        $worktypes = $this->worktypes;
+        $this->worktypes = new ArrayCollection();
+        foreach ($worktypes as $worktype) {
+            $this->addWorktype($worktype);
         }
     }
 }

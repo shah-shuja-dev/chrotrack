@@ -26,7 +26,7 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 #[ORM\Table(name: 'chrotrack_timesheet')]
 #[ORM\Index(columns: ['user'], name: 'IDX_4F60C6B18D93D649')]
-#[ORM\Index(columns: ['activity_id'], name: 'IDX_4F60C6B181C06096')]
+#[ORM\Index(columns: ['worktype_id'], name: 'IDX_4F60C6B181C06096')]
 #[ORM\Index(columns: ['user', 'start_time'], name: 'IDX_4F60C6B18D93D649502DF587')]
 #[ORM\Index(columns: ['start_time'], name: 'IDX_4F60C6B1502DF587')]
 #[ORM\Index(columns: ['start_time', 'end_time'], name: 'IDX_4F60C6B1502DF58741561401')]
@@ -34,13 +34,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(columns: ['end_time', 'user'], name: 'IDX_4F60C6B1415614018D93D649')]
 #[ORM\Index(columns: ['date_tz', 'user'], name: 'IDX_4F60C6B1BDF467148D93D649')]
 #[ORM\Index(columns: ['end_time', 'user', 'start_time'], name: 'IDX_TIMESHEET_TICKTAC')]
-#[ORM\Index(columns: ['user', 'project_id', 'activity_id'], name: 'IDX_TIMESHEET_RECENT_ACTIVITIES')]
+#[ORM\Index(columns: ['user', 'project_id', 'worktype_id'], name: 'IDX_TIMESHEET_RECENT_WORKTYPES')]
 #[ORM\Index(columns: ['user', 'id', 'duration'], name: 'IDX_TIMESHEET_RESULT_STATS')]
 #[ORM\Entity(repositoryClass: 'App\Repository\TimesheetRepository')]
 #[ORM\ChangeTrackingPolicy('DEFERRED_EXPLICIT')]
 #[ORM\HasLifecycleCallbacks]
 #[Serializer\ExclusionPolicy('all')]
-#[Serializer\VirtualProperty('ActivityAsId', exp: 'object.getActivity() === null ? null : object.getActivity().getId()', options: [new Serializer\SerializedName('activity'), new Serializer\Type(name: 'integer'), new Serializer\Groups(['Not_Expanded'])])]
+#[Serializer\VirtualProperty('WorktypeAsId', exp: 'object.getWorktype() === null ? null : object.getWorktype().getId()', options: [new Serializer\SerializedName('worktype'), new Serializer\Type(name: 'integer'), new Serializer\Groups(['Not_Expanded'])])]
 #[Serializer\VirtualProperty('ProjectAsId', exp: 'object.getProject() === null ? null : object.getProject().getId()', options: [new Serializer\SerializedName('project'), new Serializer\Type(name: 'integer'), new Serializer\Groups(['Not_Expanded'])])]
 #[Serializer\VirtualProperty('UserAsId', exp: 'object.getUser().getId()', options: [new Serializer\SerializedName('user'), new Serializer\Type(name: 'integer'), new Serializer\Groups(['Not_Expanded'])])]
 #[Serializer\VirtualProperty('TagsAsArray', exp: 'object.getTagsAsArray()', options: [new Serializer\SerializedName('tags'), new Serializer\Type(name: 'array<string>'), new Serializer\Groups(['Default'])])]
@@ -134,13 +134,13 @@ class Timesheet implements EntityWithMetaFields, ExportableItem
     #[Serializer\Groups(['Subresource', 'Expanded'])]
     #[OA\Property(ref: '#/components/schemas/User')]
     private ?User $user = null;
-    #[ORM\ManyToOne(targetEntity: 'App\Entity\Activity')]
+    #[ORM\ManyToOne(targetEntity: 'App\Entity\Worktype')]
     #[ORM\JoinColumn(onDelete: 'CASCADE', nullable: false)]
     #[Assert\NotNull]
     #[Serializer\Expose]
     #[Serializer\Groups(['Subresource', 'Expanded'])]
-    #[OA\Property(ref: '#/components/schemas/ActivityExpanded')]
-    private ?Activity $activity = null;
+    #[OA\Property(ref: '#/components/schemas/WorktypeExpanded')]
+    private ?Worktype $worktype = null;
     #[ORM\ManyToOne(targetEntity: 'App\Entity\Project')]
     #[ORM\JoinColumn(onDelete: 'CASCADE', nullable: false)]
     #[Assert\NotNull]
@@ -351,16 +351,16 @@ class Timesheet implements EntityWithMetaFields, ExportableItem
         return $this->user;
     }
 
-    public function setActivity(?Activity $activity): Timesheet
+    public function setWorktype(?Worktype $worktype): Timesheet
     {
-        $this->activity = $activity;
+        $this->worktype = $worktype;
 
         return $this;
     }
 
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        return $this->activity;
+        return $this->worktype;
     }
 
     public function getProject(): ?Project

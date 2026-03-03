@@ -74,12 +74,12 @@
         <source>timesheet.active_entries.hard_limit</source>
         <target>Erlaubte Anzahl an gleichzeitig laufenden Zeiteinträgen</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>Anzahl übernommener Einträge aus Vorwochen</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target>Verwende Einträge aus den letzten X Wochen (leer oder 0 für gesamte Zeit)</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">
@@ -294,8 +294,8 @@
         <source>calendar.title_pattern</source>
         <target>Darstellung der Titel von Kalendereinträgen</target>
       </trans-unit>
-      <trans-unit id="12sQGSo" resname="activity.allow_inline_create">
-        <source>activity.allow_inline_create</source>
+      <trans-unit id="12sQGSo" resname="worktype.allow_inline_create">
+        <source>worktype.allow_inline_create</source>
         <target>Erlaube die Erstellung von Tätigkeiten im Zeiterfassungsformular</target>
       </trans-unit>
       <trans-unit id="pBxkAF_" resname="copy_teams_on_create" approved="yes">

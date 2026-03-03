@@ -9,7 +9,7 @@
 
 namespace App\Tests\Widget\Type;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\User;
 use App\Model\Statistic\Day;
@@ -68,14 +68,14 @@ class DailyWorkingTimeChartTest extends TestCase
 
     public function testGetData()
     {
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(42);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(42);
 
         $project = $this->createMock(Project::class);
         $project->method('getId')->willReturn(4711);
 
         $repository = $this->getMockBuilder(DailyWorkingTimeChartProvider::class)->disableOriginalConstructor()->onlyMethods(['getDailyData'])->getMock();
-        $repository->expects($this->once())->method('getDailyData')->willReturnCallback(function ($begin, $end, $user) use ($activity, $project) {
+        $repository->expects($this->once())->method('getDailyData')->willReturnCallback(function ($begin, $end, $user) use ($worktype, $project) {
             return [
                 [
                     'year' => $begin->format('Y'),
@@ -86,7 +86,7 @@ class DailyWorkingTimeChartTest extends TestCase
                     'billable' => 1234,
                     'details' => [
                         [
-                            'activity' => $activity,
+                            'worktype' => $worktype,
                             'project' => $project,
                             'billable' => 1234,
                         ]
@@ -99,16 +99,16 @@ class DailyWorkingTimeChartTest extends TestCase
         $sut->setUser(new User());
         $data = $sut->getData($sut->getOptions());
         self::assertCount(2, $data);
-        self::assertArrayHasKey('activities', $data);
+        self::assertArrayHasKey('worktypes', $data);
         self::assertArrayHasKey('data', $data);
 
-        self::assertCount(1, $data['activities']);
-        self::assertArrayHasKey('4711_42', $data['activities']);
-        self::assertCount(2, $data['activities']['4711_42']);
-        self::assertArrayHasKey('activity', $data['activities']['4711_42']);
-        self::assertArrayHasKey('project', $data['activities']['4711_42']);
-        self::assertSame($activity, $data['activities']['4711_42']['activity']);
-        self::assertSame($project, $data['activities']['4711_42']['project']);
+        self::assertCount(1, $data['worktypes']);
+        self::assertArrayHasKey('4711_42', $data['worktypes']);
+        self::assertCount(2, $data['worktypes']['4711_42']);
+        self::assertArrayHasKey('worktype', $data['worktypes']['4711_42']);
+        self::assertArrayHasKey('project', $data['worktypes']['4711_42']);
+        self::assertSame($worktype, $data['worktypes']['4711_42']['worktype']);
+        self::assertSame($project, $data['worktypes']['4711_42']['project']);
 
         self::assertCount(7, $data['data']);
         foreach ($data['data'] as $statObj) {

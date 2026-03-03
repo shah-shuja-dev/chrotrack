@@ -10,7 +10,7 @@
 namespace App\Tests\API;
 
 use App\Entity\User;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\CustomerFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -71,7 +71,7 @@ class ActionsControllerTest extends APIControllerBaseTest
         }
     }
 
-    public function test_getActivityActions()
+    public function test_getWorktypeActions()
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_SUPER_ADMIN);
 
@@ -81,9 +81,9 @@ class ActionsControllerTest extends APIControllerBaseTest
         $projectFixture->setCustomers($customers);
         $projects = $this->importFixture($projectFixture);
 
-        $activityFixture = new ActivityFixtures(1);
-        $activityFixture->setProjects($projects);
-        $activities = $this->importFixture($activityFixture);
+        $worktypeFixture = new WorktypeFixtures(1);
+        $worktypeFixture->setProjects($projects);
+        $worktypes = $this->importFixture($worktypeFixture);
 
         $views = [
             'index' => [
@@ -105,7 +105,7 @@ class ActionsControllerTest extends APIControllerBaseTest
         ];
 
         foreach ($views as $view => $entries) {
-            $this->assertAccessIsGranted($client, sprintf('/api/actions/activity/%s/%s/en', $activities[0]->getId(), $view));
+            $this->assertAccessIsGranted($client, sprintf('/api/actions/worktype/%s/%s/en', $worktypes[0]->getId(), $view));
             $result = json_decode($client->getResponse()->getContent(), true);
 
             $this->assertIsArray($result);

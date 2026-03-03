@@ -10,7 +10,7 @@
 namespace App\Tests\Voter;
 
 use App\Configuration\ConfigLoaderInterface;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -63,7 +63,7 @@ class TimesheetVoterTest extends AbstractVoterTest
         $timesheet5 = $this->getTimesheet($user2);
         $timesheet5->setExported(true);
         $timesheet6 = $this->getTimesheet($user1);
-        $timesheet6->getActivity()->setVisible(false);
+        $timesheet6->getWorktype()->setVisible(false);
 
         $result = VoterInterface::ACCESS_GRANTED;
         $times = [
@@ -146,9 +146,9 @@ class TimesheetVoterTest extends AbstractVoterTest
         $this->assertVote($user4, $timesheet, 'edit', VoterInterface::ACCESS_GRANTED);
         $this->assertVote($user4, $timesheet, 'delete', VoterInterface::ACCESS_GRANTED);
 
-        // hidden activities might not be started
+        // hidden worktypes might not be started
         $timesheet = $this->getTimesheet($user1);
-        $timesheet->getActivity()->setVisible(false);
+        $timesheet->getWorktype()->setVisible(false);
         $this->assertVote($user2, $timesheet, 'start', VoterInterface::ACCESS_DENIED);
 
         // hidden projects might not be started
@@ -160,7 +160,7 @@ class TimesheetVoterTest extends AbstractVoterTest
         $timesheet = $this->getTimesheet($user1);
         $timesheet->getProject()->getCustomer()->setVisible(false);
         $this->assertVote($user2, $timesheet, 'start', VoterInterface::ACCESS_DENIED);
-        // cannot start timesheet without activity
+        // cannot start timesheet without worktype
         $timesheet = new Timesheet();
         $project = new Project();
         $project->setCustomer(new Customer('foo'));
@@ -168,7 +168,7 @@ class TimesheetVoterTest extends AbstractVoterTest
         $this->assertVote($user2, $timesheet, 'start', VoterInterface::ACCESS_DENIED);
         // cannot start timesheet without project
         $timesheet = new Timesheet();
-        $timesheet->setUser($user2)->setActivity(new Activity());
+        $timesheet->setUser($user2)->setWorktype(new Worktype());
         $this->assertVote($user2, $timesheet, 'start', VoterInterface::ACCESS_DENIED);
     }
 
@@ -177,11 +177,11 @@ class TimesheetVoterTest extends AbstractVoterTest
         $timesheet = new Timesheet();
         $timesheet->setUser($user);
 
-        $activity = new Activity();
+        $worktype = new Worktype();
         $project = new Project();
-        $activity->setProject($project);
+        $worktype->setProject($project);
         $timesheet->setProject($project);
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
         $customer = new Customer('foo');
         $project->setCustomer($customer);
 

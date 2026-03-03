@@ -14,12 +14,12 @@ use Symfony\Component\Validator\Constraint;
 #[\Attribute(\Attribute::TARGET_CLASS)]
 final class TimesheetDeactivated extends Constraint
 {
-    public const DISABLED_ACTIVITY_ERROR = 'chrotrack-timesheet-deactivated-activity';
+    public const DISABLED_WORKTYPE_ERROR = 'chrotrack-timesheet-deactivated-worktype';
     public const DISABLED_PROJECT_ERROR = 'chrotrack-timesheet-deactivated-project';
     public const DISABLED_CUSTOMER_ERROR = 'chrotrack-timesheet-deactivated-customer';
 
     protected const ERROR_NAMES = [
-        self::DISABLED_ACTIVITY_ERROR => 'Cannot start a disabled activity.',
+        self::DISABLED_WORKTYPE_ERROR => 'Cannot start a disabled worktype.',
         self::DISABLED_PROJECT_ERROR => 'Cannot start a disabled project.',
         self::DISABLED_CUSTOMER_ERROR => 'Cannot start a disabled customer.',
     ];

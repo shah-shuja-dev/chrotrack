@@ -11,7 +11,7 @@ namespace App\Tests\Controller\Reporting;
 
 use App\Entity\User;
 use App\Tests\Controller\ControllerBaseTest;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\CustomerFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -41,14 +41,14 @@ class ProjectViewControllerTest extends ControllerBaseTest
         $projects->setIsVisible(true);
         $this->importFixture($projects);
 
-        $activities = new ActivityFixtures();
-        $activities->setAmount(5);
-        $activities->setIsGlobal(true);
-        $activities = $this->importFixture($activities);
+        $worktypes = new WorktypeFixtures();
+        $worktypes->setAmount(5);
+        $worktypes->setIsGlobal(true);
+        $worktypes = $this->importFixture($worktypes);
 
         $timesheets = new TimesheetFixtures();
         $timesheets->setAmount(50);
-        $timesheets->setActivities($activities);
+        $timesheets->setWorktypes($worktypes);
         $timesheets->setUser($this->getUserByRole(User::ROLE_TEAMLEAD));
         $this->importFixture($timesheets);
 

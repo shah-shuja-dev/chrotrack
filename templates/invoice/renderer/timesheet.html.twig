@@ -67,11 +67,11 @@
                                 </td>
                             </tr>
                         {% endif %}
-                        {% if invoice['query.activity.name'] is defined %}
+                        {% if invoice['query.worktype.name'] is defined %}
                             <tr>
-                                <th class="ps-0">{{ 'activity'|trans }}</th>
+                                <th class="ps-0">{{ 'worktype'|trans }}</th>
                                 <td contenteditable="true">
-                                    {{ invoice['query.activity.name'] }}
+                                    {{ invoice['query.worktype.name'] }}
                                 </td>
                             </tr>
                         {% endif %}
@@ -88,7 +88,7 @@
                             {% if invoice['user.see_others'] %}
                                 <th>{{ 'user'|trans }}</th>
                             {% endif %}
-                            <th>{{ 'activity'|trans }}</th>
+                            <th>{{ 'worktype'|trans }}</th>
                             <th class="text-right">{{ 'hours'|trans }}</th>
                         </tr>
                         </thead>
@@ -103,8 +103,8 @@
                                     {% if timesheet['entry.description'] is not empty %}
                                         {{ timesheet['entry.description']|nl2br }}
                                     {% else %}
-                                        {% if timesheet['entry.activity'] is defined %}
-                                            {{ timesheet['entry.activity'] }} /
+                                        {% if timesheet['entry.worktype'] is defined %}
+                                            {{ timesheet['entry.worktype'] }} /
                                         {% endif %}
                                         {{ timesheet['entry.project'] }}
                                     {% endif %}

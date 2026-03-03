@@ -10,7 +10,7 @@
 namespace App\API;
 
 use App\API\Model\PageAction;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -87,18 +87,18 @@ final class ActionsController extends BaseApiController
     }
 
     /**
-     * Get all item actions for the given Activity [for internal use]
+     * Get all item actions for the given Worktype [for internal use]
      */
-    #[OA\Response(response: 200, description: 'Returns item actions for the activity', content: new OA\JsonContent(ref: new Model(type: PageAction::class)))]
-    #[OA\Parameter(name: 'id', in: 'path', description: 'Activity ID to fetch', required: true)]
+    #[OA\Response(response: 200, description: 'Returns item actions for the worktype', content: new OA\JsonContent(ref: new Model(type: PageAction::class)))]
+    #[OA\Parameter(name: 'id', in: 'path', description: 'Worktype ID to fetch', required: true)]
     #[OA\Parameter(name: 'view', in: 'path', description: 'View to display the actions at (e.g. index, custom)', required: true)]
     #[OA\Parameter(name: 'locale', in: 'path', description: 'Language to translate the action title to (e.g. de, en)', required: true)]
-    #[Rest\Get(path: '/activity/{id}/{view}/{locale}', name: 'get_activity_actions', requirements: ['id' => '\d+'])]
+    #[Rest\Get(path: '/worktype/{id}/{view}/{locale}', name: 'get_worktype_actions', requirements: ['id' => '\d+'])]
     #[ApiSecurity(name: 'apiUser')]
     #[ApiSecurity(name: 'apiToken')]
-    public function getActivityActions(Activity $activity, string $view, string $locale): Response
+    public function getWorktypeActions(Worktype $worktype, string $view, string $locale): Response
     {
-        $event = new PageActionsEvent($this->getUser(), ['activity' => $activity], 'activity', $view);
+        $event = new PageActionsEvent($this->getUser(), ['worktype' => $worktype], 'worktype', $view);
         $actions = $this->convertEvent($event, $locale);
 
         $view = new View($actions, 200);

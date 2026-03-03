@@ -112,11 +112,11 @@
                         </td>
                     </tr>
                 {% endif %}
-                {% if not project.globalActivities %}
+                {% if not project.globalWorktypes %}
                     <tr>
-                        <th>{{ 'globalActivities'|trans }}</th>
+                        <th>{{ 'globalWorktypes'|trans }}</th>
                         <td colspan="3">
-                            {{ widgets.label_boolean(project.globalActivities) }}
+                            {{ widgets.label_boolean(project.globalWorktypes) }}
                         </td>
                     </tr>
                 {% endif %}
@@ -130,7 +130,7 @@
         {% endblock %}
     {% endembed %}
 
-    {{ render(controller('App\\Controller\\ProjectController::activitiesAction', {'project': project.id, 'page': 1})) }}
+    {{ render(controller('App\\Controller\\ProjectController::worktypesAction', {'project': project.id, 'page': 1})) }}
 
     {% if can_edit %}
         {{ include('embeds/rates-table.html.twig', {'id': 'project_rates_box', 'entity': project, 'create_url': path('admin_project_rate_add', {'id': project.id}), 'delete_route': 'delete_project_rate', 'currency': project.customer.currency, 'edit_route': 'admin_project_rate_edit'}) }}
@@ -169,7 +169,7 @@
     {{ parent() }}
     <script type="text/javascript">
         document.addEventListener('chrotrack.initialized', function() {
-            ChroTrackReloadPageWidget.create('chrotrack.customerTeamUpdate chrotrack.projectTeamUpdate chrotrack.activityTeamUpdate chrotrack.projectUpdate chrotrack.teamUpdate chrotrack.customerUpdate chrotrack.rateUpdate');
+            ChroTrackReloadPageWidget.create('chrotrack.customerTeamUpdate chrotrack.projectTeamUpdate chrotrack.worktypeTeamUpdate chrotrack.projectUpdate chrotrack.teamUpdate chrotrack.customerUpdate chrotrack.rateUpdate');
         });
     </script>
 {% endblock %}

@@ -169,7 +169,7 @@ class TimesheetTeamControllerTest extends ControllerBaseTest
             'timesheet_admin_edit_form' => [
                 'description' => 'Testing is fun!',
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -205,7 +205,7 @@ class TimesheetTeamControllerTest extends ControllerBaseTest
             'timesheet_multi_user_edit_form' => [
                 'description' => 'Testing is more fun!',
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
                 'teams' => '1',
                 'tags' => 'test,1234,foo-bar',
             ]
@@ -239,7 +239,7 @@ class TimesheetTeamControllerTest extends ControllerBaseTest
             'timesheet_multi_user_edit_form' => [
                 'description' => 'Testing is more fun!',
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
                 // make sure the default validation for timesheets is applied as well
                 'begin_date' => $this->formatDate($begin),
                 'begin_time' => $this->formatTime($begin),

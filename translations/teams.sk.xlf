@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target>Vytvoriť nový tím na obmedzenie prístupu</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>Aktivita má obmedzený prístup, nakoľko tímové oprávnenia sú nastavené pre projekt alebo zákazníka.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">

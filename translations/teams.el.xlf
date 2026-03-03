@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target>Το έργο έχει περιορισμένη πρόσβαση, επειδή τα δικαιώματα ομάδα είναι ορισμένα για τον πελάτη.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>Η δραστηριότητα έχει περιορισμένη πρόσβαση, επειδή τα δικαιώματα της ομάδας έχουν οριστεί για το έργο ή / και τον πελάτη.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

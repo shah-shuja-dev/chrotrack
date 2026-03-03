@@ -15,7 +15,7 @@ use App\Event\SystemConfigurationEvent;
 use App\Form\Model\Configuration;
 use App\Form\Model\SystemConfiguration as SystemConfigurationModel;
 use App\Form\SystemConfigurationForm;
-use App\Form\Type\ActivityTypePatternType;
+use App\Form\Type\WorktypeTypePatternType;
 use App\Form\Type\ArrayToCommaStringType;
 use App\Form\Type\CalendarTitlePatternType;
 use App\Form\Type\CustomerTypePatternType;
@@ -351,14 +351,14 @@ final class SystemConfigurationController extends AbstractController
                 ->setTranslation('quick_entry.title')
                 ->setTranslationDomain('messages')
                 ->setConfiguration([
-                    (new Configuration('quick_entry.recent_activities'))
+                    (new Configuration('quick_entry.recent_worktypes'))
                         ->setType(IntegerType::class)
                         ->setTranslationDomain('system-configuration')
                         ->setRequired(false)
                         ->setConstraints([
                             new Range(['min' => 0, 'max' => 20]),
                         ]),
-                    (new Configuration('quick_entry.recent_activity_weeks'))
+                    (new Configuration('quick_entry.recent_worktype_weeks'))
                         ->setType(IntegerType::class)
                         ->setTranslationDomain('system-configuration')
                         ->setRequired(false)
@@ -483,15 +483,15 @@ final class SystemConfigurationController extends AbstractController
                         ->setType(YesNoType::class)
                         ->setTranslationDomain('system-configuration'),
                 ]),
-            (new SystemConfigurationModel('activity'))
+            (new SystemConfigurationModel('worktype'))
                 ->setConfiguration([
-                    (new Configuration('activity.choice_pattern'))
+                    (new Configuration('worktype.choice_pattern'))
                         ->setLabel('choice_pattern')
-                        ->setType(ActivityTypePatternType::class),
-                    // TODO see DependencyInjection/Configuration::getActivityNode()
+                        ->setType(WorktypeTypePatternType::class),
+                    // TODO see DependencyInjection/Configuration::getWorktypeNode()
                     /*
-                    (new Configuration('activity.allow_inline_create'))
-                        ->setLabel('activity.allow_inline_create')
+                    (new Configuration('worktype.allow_inline_create'))
+                        ->setLabel('worktype.allow_inline_create')
                         ->setType(YesNoType::class)
                         ->setTranslationDomain('system-configuration'), */
                 ]),

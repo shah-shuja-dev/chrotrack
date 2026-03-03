@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target state="translated">Utwórz nowy zespół w celu ograniczenia dostępu</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">Działanie ma ograniczony dostęp, ponieważ uprawnienia zespołu są ustawione dla projektu lub klienta.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">

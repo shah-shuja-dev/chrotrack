@@ -43,7 +43,7 @@ class Constants
      */
     public const DEFAULT_LOCALE = 'en';
     /**
-     * Default color for Customer, Project and Activity entities
+     * Default color for Customer, Project and Worktype entities
      */
     public const DEFAULT_COLOR = '#d2d6de';
 }

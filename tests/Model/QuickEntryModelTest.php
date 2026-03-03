@@ -9,7 +9,7 @@
 
 namespace App\Tests\Model;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 use App\Entity\User;
@@ -26,7 +26,7 @@ class QuickEntryModelTest extends TestCase
         $sut = new QuickEntryModel();
         self::assertFalse($sut->isPrototype());
         self::assertNull($sut->getProject());
-        self::assertNull($sut->getActivity());
+        self::assertNull($sut->getWorktype());
         self::assertNull($sut->getUser());
         self::assertEquals([], $sut->getNewTimesheet());
         self::assertEquals([], $sut->getTimesheets());
@@ -41,9 +41,9 @@ class QuickEntryModelTest extends TestCase
     {
         $user = new User();
         $project = new Project();
-        $activity = new Activity();
+        $worktype = new Worktype();
 
-        $sut = new QuickEntryModel($user, $project, $activity);
+        $sut = new QuickEntryModel($user, $project, $worktype);
 
         self::assertFalse($sut->hasNewTimesheet());
         $t = new Timesheet();
@@ -58,7 +58,7 @@ class QuickEntryModelTest extends TestCase
 
         self::assertFalse($sut->isPrototype());
         self::assertSame($project, $sut->getProject());
-        self::assertSame($activity, $sut->getActivity());
+        self::assertSame($worktype, $sut->getWorktype());
         self::assertSame($user, $sut->getUser());
 
         $t1 = new Timesheet();
@@ -90,11 +90,11 @@ class QuickEntryModelTest extends TestCase
         $sut->setProject($project2);
         self::assertSame($project2, $sut->getProject());
 
-        $sut->setActivity(null);
-        self::assertNull($sut->getActivity());
-        $activity2 = new Activity();
-        $sut->setActivity($activity2);
-        self::assertSame($activity2, $sut->getActivity());
+        $sut->setWorktype(null);
+        self::assertNull($sut->getWorktype());
+        $worktype2 = new Worktype();
+        $sut->setWorktype($worktype2);
+        self::assertSame($worktype2, $sut->getWorktype());
 
         $sut->setTimesheets([$t1, $t2, $t3, $t4]);
         self::assertCount(4, $sut->getNewTimesheet());
@@ -117,12 +117,12 @@ class QuickEntryModelTest extends TestCase
     {
         $user = new User();
         $project = new Project();
-        $activity = new Activity();
+        $worktype = new Worktype();
 
-        $sut = new QuickEntryModel($user, $project, $activity);
+        $sut = new QuickEntryModel($user, $project, $worktype);
         self::assertFalse($sut->isPrototype());
         self::assertSame($project, $sut->getProject());
-        self::assertSame($activity, $sut->getActivity());
+        self::assertSame($worktype, $sut->getWorktype());
         self::assertSame($user, $sut->getUser());
     }
 

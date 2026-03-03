@@ -29,8 +29,8 @@ final class BillableCalculator implements CalculatorInterface
             case Timesheet::BILLABLE_AUTOMATIC:
                 $billable = true;
 
-                $activity = $record->getActivity();
-                if ($activity !== null && !$activity->isBillable()) {
+                $worktype = $record->getWorktype();
+                if ($worktype !== null && !$worktype->isBillable()) {
                     $billable = false;
                 }
 

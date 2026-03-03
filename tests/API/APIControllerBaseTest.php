@@ -325,7 +325,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
 
             case 'CustomerMeta':
             case 'ProjectMeta':
-            case 'ActivityMeta':
+            case 'WorktypeMeta':
             case 'TimesheetMeta':
                 return [
                     'name' => 'string',
@@ -386,7 +386,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'members' => ['result' => 'array', 'type' => 'TeamMember'],
                     'customers' => ['result' => 'array', 'type' => '@Customer'],
                     'projects' => ['result' => 'array', 'type' => '@Project'],
-                    'activities' => ['result' => 'array', 'type' => '@Activity'],
+                    'worktypes' => ['result' => 'array', 'type' => '@Worktype'],
                 ];
 
                 // if the team is used inside the team context
@@ -468,7 +468,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'billable' => 'bool',
                     'color' => '@string',
                     'customer' => 'int',
-                    'globalActivities' => 'bool',
+                    'globalWorktypes' => 'bool',
                     'comment' => '@string',
                 ];
 
@@ -481,7 +481,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'billable' => 'bool',
                     'color' => '@string',
                     'customer' => ['result' => 'object', 'type' => 'Customer'],
-                    'globalActivities' => 'bool',
+                    'globalWorktypes' => 'bool',
                     'comment' => '@string',
                 ];
 
@@ -498,7 +498,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'parentTitle' => 'string',
                     'start' => '@datetime',
                     'end' => '@datetime',
-                    'globalActivities' => 'bool',
+                    'globalWorktypes' => 'bool',
                     'teams' => ['result' => 'array', 'type' => 'Team'],
                     'comment' => '@string',
                 ];
@@ -516,7 +516,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'parentTitle' => 'string',
                     'start' => '@date',
                     'end' => '@date',
-                    'globalActivities' => 'bool',
+                    'globalWorktypes' => 'bool',
                     'teams' => ['result' => 'array', 'type' => 'Team'],
                     'comment' => '@string',
                     'budget' => 'float',
@@ -526,8 +526,8 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'budgetType' => '@string', // since 1.15
                 ];
 
-                // embedded activities
-            case 'Activity':
+                // embedded worktypes
+            case 'Worktype':
                 return [
                     'id' => 'int',
                     'name' => 'string',
@@ -538,7 +538,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'comment' => '@string',
                 ];
 
-            case 'ActivityExpanded':
+            case 'WorktypeExpanded':
                 return [
                     'id' => 'int',
                     'name' => 'string',
@@ -549,8 +549,8 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'comment' => '@string',
                 ];
 
-                // collection of activities
-            case 'ActivityCollection':
+                // collection of worktypes
+            case 'WorktypeCollection':
                 return [
                     'id' => 'int',
                     'name' => 'string',
@@ -564,8 +564,8 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'teams' => ['result' => 'array', 'type' => 'Team'],
                 ];
 
-                // if a activity is explicitly loaded
-            case 'ActivityEntity':
+                // if a worktype is explicitly loaded
+            case 'WorktypeEntity':
                 return [
                     'id' => 'int',
                     'name' => 'string',
@@ -590,7 +590,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'duration' => '@int',
                     'description' => '@string',
                     'rate' => 'float',
-                    'activity' => 'int',
+                    'worktype' => 'int',
                     'project' => 'int',
                     'tags' => ['result' => 'array', 'type' => 'string'],
                     'user' => 'int',
@@ -611,7 +611,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'duration' => '@int',
                     'description' => '@string',
                     'rate' => 'float',
-                    'activity' => ['result' => 'object', 'type' => 'ActivityExpanded'],
+                    'worktype' => ['result' => 'object', 'type' => 'WorktypeExpanded'],
                     'project' => ['result' => 'object', 'type' => 'ProjectExpanded'],
                     'tags' => ['result' => 'array', 'type' => 'string'],
                     'user' => ['result' => 'object', 'type' => 'User'],
@@ -632,7 +632,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'duration' => '@int',
                     'description' => '@string',
                     'rate' => 'float',
-                    'activity' => 'int',
+                    'worktype' => 'int',
                     'project' => 'int',
                     'tags' => ['result' => 'array', 'type' => 'string'],
                     'user' => 'int',
@@ -650,7 +650,7 @@ abstract class APIControllerBaseTest extends ControllerBaseTest
                     'duration' => '@int',
                     'description' => '@string',
                     'rate' => 'float',
-                    'activity' => ['result' => 'object', 'type' => 'Activity'],
+                    'worktype' => ['result' => 'object', 'type' => 'Worktype'],
                     'project' => ['result' => 'object', 'type' => 'ProjectExpanded'],
                     'tags' => ['result' => 'array', 'type' => 'string'],
                     'user' => ['result' => 'object', 'type' => 'User'],

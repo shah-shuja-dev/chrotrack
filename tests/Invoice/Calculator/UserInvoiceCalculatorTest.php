@@ -9,7 +9,7 @@
 
 namespace App\Tests\Invoice\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
@@ -39,8 +39,8 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
         $template = new InvoiceTemplate();
         $template->setVat(19);
 
-        $activity = new Activity();
-        $activity->setName('activity description');
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
 
         $user1 = $this->getMockBuilder(User::class)->onlyMethods(['getId'])->disableOriginalConstructor()->getMock();
         $user1->method('getId')->willReturn(1);
@@ -58,7 +58,7 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject((new Project())->setName('bar'));
 
         $timesheet2 = new Timesheet();
@@ -68,7 +68,7 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(84.75)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject((new Project())->setName('bar'));
 
         $timesheet3 = new Timesheet();
@@ -78,7 +78,7 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(1800)
             ->setRate(111.11)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject((new Project())->setName('bar'));
 
         $timesheet4 = new Timesheet();
@@ -88,7 +88,7 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(1947.99)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject((new Project())->setName('bar'));
 
         $timesheet5 = new Timesheet();
@@ -98,13 +98,13 @@ class UserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(84)
             ->setUser($user3)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject((new Project())->setName('bar'));
 
         $entries = [$timesheet, $timesheet2, $timesheet3, $timesheet4, $timesheet5];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
 
         $model = (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
         $model->addEntries($entries);

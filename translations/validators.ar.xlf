@@ -46,8 +46,8 @@
         <source>An equal email is already used.</source>
         <target>تم استخدام بريد إلكتروني مشابه بالفعل.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>يجب اختيار نشاط.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

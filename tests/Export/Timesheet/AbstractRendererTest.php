@@ -10,8 +10,8 @@
 namespace App\Tests\Export\Timesheet;
 
 use App\Configuration\LocaleService;
-use App\Entity\Activity;
-use App\Entity\ActivityMeta;
+use App\Entity\Worktype;
+use App\Entity\WorktypeMeta;
 use App\Entity\Customer;
 use App\Entity\CustomerMeta;
 use App\Entity\MetaTableTypeInterface;
@@ -21,7 +21,7 @@ use App\Entity\Tag;
 use App\Entity\Timesheet;
 use App\Entity\TimesheetMeta;
 use App\Entity\User;
-use App\Event\ActivityMetaDisplayEvent;
+use App\Event\WorktypeMetaDisplayEvent;
 use App\Event\CustomerMetaDisplayEvent;
 use App\Event\ProjectMetaDisplayEvent;
 use App\Event\TimesheetMetaDisplayEvent;
@@ -85,10 +85,10 @@ abstract class AbstractRendererTest extends KernelTestCase
         $project->setMetaField((new ProjectMeta())->setName('project-bar')->setValue('project-bar')->setIsVisible(true));
         $project->setMetaField((new ProjectMeta())->setName('project-foo2')->setValue('project-foo2')->setIsVisible(true));
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
-        $activity->setMetaField((new ActivityMeta())->setName('activity-foo')->setValue('activity-bar')->setIsVisible(true));
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
+        $worktype->setMetaField((new WorktypeMeta())->setName('worktype-foo')->setValue('worktype-bar')->setIsVisible(true));
 
         $userMethods = ['getId', 'getPreferenceValue', 'getUsername', 'getUserIdentifier'];
         $user1 = $this->getMockBuilder(User::class)->onlyMethods($userMethods)->disableOriginalConstructor()->getMock();
@@ -107,7 +107,7 @@ abstract class AbstractRendererTest extends KernelTestCase
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -118,7 +118,7 @@ abstract class AbstractRendererTest extends KernelTestCase
             ->setDuration(400)
             ->setRate(84.75)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -129,7 +129,7 @@ abstract class AbstractRendererTest extends KernelTestCase
             ->setDuration(1800)
             ->setRate(111.11)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -140,7 +140,7 @@ abstract class AbstractRendererTest extends KernelTestCase
             ->setDuration(400)
             ->setRate(1947.99)
             ->setUser($user2)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -155,7 +155,7 @@ abstract class AbstractRendererTest extends KernelTestCase
             ->setDuration(400)
             ->setFixedRate(84)
             ->setUser($user)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime('2019-06-16 12:00:00'))
             ->setEnd(new \DateTime('2019-06-16 12:06:40'))
@@ -168,7 +168,7 @@ abstract class AbstractRendererTest extends KernelTestCase
         $entries = [$timesheet, $timesheet2, $timesheet3, $timesheet4, $timesheet5];
 
         $query = new TimesheetQuery();
-        $query->setActivities([$activity]);
+        $query->setWorktypes([$worktype]);
         $query->setBegin(new \DateTime());
         $query->setEnd(new \DateTime());
         $query->setProjects([$project]);
@@ -185,7 +185,7 @@ class MetaFieldColumnSubscriber implements EventSubscriberInterface
             TimesheetMetaDisplayEvent::class => ['loadTimesheetField', 200],
             CustomerMetaDisplayEvent::class => ['loadCustomerField', 200],
             ProjectMetaDisplayEvent::class => ['loadProjectField', 200],
-            ActivityMetaDisplayEvent::class => ['loadActivityField', 200],
+            WorktypeMetaDisplayEvent::class => ['loadWorktypeField', 200],
         ];
     }
 
@@ -206,9 +206,9 @@ class MetaFieldColumnSubscriber implements EventSubscriberInterface
         $event->addField($this->prepareEntity(new ProjectMeta(), 'project-foo2')->setIsVisible(false));
     }
 
-    public function loadActivityField(ActivityMetaDisplayEvent $event)
+    public function loadWorktypeField(WorktypeMetaDisplayEvent $event)
     {
-        $event->addField($this->prepareEntity(new ActivityMeta(), 'activity-foo'));
+        $event->addField($this->prepareEntity(new WorktypeMeta(), 'worktype-foo'));
     }
 
     private function prepareEntity(MetaTableTypeInterface $meta, string $name)

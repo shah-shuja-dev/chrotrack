@@ -133,23 +133,23 @@
 {#
     options = {'inherit': true}
 #}
-{% macro label_activity(activity, options) %}
+{% macro label_worktype(worktype, options) %}
     {% set inherit = options.inherit ?? true %}
-    {% set isVisible = activity.visible %}
-    {% set color = activity.color %}
-    {% if color is empty and inherit and activity.project is not null %}
-        {% set color = activity.project.color ?? activity.project.customer.color %}
+    {% set isVisible = worktype.visible %}
+    {% set color = worktype.color %}
+    {% if color is empty and inherit and worktype.project is not null %}
+        {% set color = worktype.project.color ?? worktype.project.customer.color %}
     {% endif %}
     {% if color is empty %}
-        {% set color = color|colorize(activity.name) %}
+        {% set color = color|colorize(worktype.name) %}
     {% endif %}
-    {% if isVisible and not activity.project is null %}
-        {% set isVisible = activity.project.visible %}
-        {% if isVisible and not activity.project.customer is null %}
-            {% set isVisible = activity.project.customer.visible %}
+    {% if isVisible and not worktype.project is null %}
+        {% set isVisible = worktype.project.visible %}
+        {% if isVisible and not worktype.project.customer is null %}
+            {% set isVisible = worktype.project.customer.visible %}
         {% endif %}
     {% endif %}
-    {{ _self.label_color_dot('activity', isVisible, activity.name, null, color) }}
+    {{ _self.label_color_dot('worktype', isVisible, worktype.name, null, color) }}
 {% endmacro %}
 
 {#
@@ -332,7 +332,7 @@
             {{ value|money(entity.currency) }}
         {% elseif classname == 'App\\Entity\\Project' %}
             {{ value|money(entity.customer.currency) }}
-        {% elseif classname == 'App\\Entity\\Activity' and entity.project is not null %}
+        {% elseif classname == 'App\\Entity\\Worktype' and entity.project is not null %}
             {{ value|money(entity.project.customer.currency) }}
         {% else %}
             {{ value }}
@@ -451,22 +451,22 @@
 
 {#
     To be used like this:
-    <tr {{ class_activity_row(activity, now) }}>
+    <tr {{ class_worktype_row(worktype, now) }}>
 #}
-{% macro class_activity_row(activity, now) %}
-    {%- if not activity.visible %}bg-orange-lt{% endif -%}
+{% macro class_worktype_row(worktype, now) %}
+    {%- if not worktype.visible %}bg-orange-lt{% endif -%}
 {% endmacro %}
 
 {#
     To be used like this:
-    <tr {{ activity_row_attr(activity, now) }}>
+    <tr {{ worktype_row_attr(worktype, now) }}>
 #}
-{% macro activity_row_attr(activity, now) %}
-    {%- set class = _self.class_activity_row(activity, now) %}
+{% macro worktype_row_attr(worktype, now) %}
+    {%- set class = _self.class_worktype_row(worktype, now) %}
     {% set dataHref = '' %}
-    {% if is_granted('view', activity) %}
+    {% if is_granted('view', worktype) %}
         {% set class = class ~ ' alternative-link open-edit' %}
-        {% set dataHref = path('activity_details', {'id': activity.id}) %}
+        {% set dataHref = path('worktype_details', {'id': worktype.id}) %}
     {% endif -%}
     class="{{ class }}" data-href="{{ dataHref }}"
 {% endmacro %}

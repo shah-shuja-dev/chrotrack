@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target>고객에게 팀 권한이 설정되어 있기 때문에, 프로젝트는 제한된 액세스 권한을 갖습니다.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>프로젝트 및 / 또는 고객에 대해 팀 권한이 설정되어 있으므로, 활동에 제한된 액세스 권한이 있습니다.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

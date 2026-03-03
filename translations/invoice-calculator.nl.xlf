@@ -18,8 +18,8 @@
         <source>user</source>
         <target>gebruikers gegroepeerd – één invoer per gebruiker</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>activiteiten gegroepeerd – één invoer per activiteit</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

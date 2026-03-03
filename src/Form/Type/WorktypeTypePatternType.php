@@ -1,0 +1,47 @@
+<?php
+
+/*
+ * This file is part of the ChroTrack time-tracking app.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace App\Form\Type;
+
+use App\Form\Helper\WorktypeHelper;
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+/**
+ * Select the pattern that will be used when rendering an worktype select.
+ */
+final class WorktypeTypePatternType extends AbstractType
+{
+    public function __construct(private TranslatorInterface $translator)
+    {
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $name = $this->translator->trans('name');
+        $comment = $this->translator->trans('description');
+        $spacer = WorktypeHelper::SPACER;
+
+        $resolver->setDefaults([
+            'label' => 'choice_pattern',
+            'choices' => [
+                $name => WorktypeHelper::PATTERN_NAME,
+                $comment => WorktypeHelper::PATTERN_COMMENT,
+                $name . $spacer . $comment => WorktypeHelper::PATTERN_NAME . WorktypeHelper::PATTERN_SPACER . WorktypeHelper::PATTERN_COMMENT,
+            ]
+        ]);
+    }
+
+    public function getParent(): string
+    {
+        return ChoiceType::class;
+    }
+}

@@ -297,7 +297,7 @@ class CustomerControllerTest extends ControllerBaseTest
         $customer = $em->getRepository(Customer::class)->find(1);
 
         $fixture = new ProjectFixtures();
-        $fixture->setAmount(9); // to trigger a second page (every third activity is hidden)
+        $fixture->setAmount(9); // to trigger a second page (every third worktype is hidden)
         $fixture->setCustomers([$customer]);
         $this->importFixture($fixture);
 
@@ -436,7 +436,7 @@ class CustomerControllerTest extends ControllerBaseTest
 
         /** @var Timesheet $entry */
         foreach ($timesheets as $entry) {
-            $this->assertEquals(1, $entry->getActivity()->getId());
+            $this->assertEquals(1, $entry->getWorktype()->getId());
         }
 
         $this->request($client, '/admin/customer/1/delete');

@@ -213,9 +213,9 @@
         <source>projects</source>
         <target>Projects</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
-        <target>Activities</target>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
+        <target>Worktypes</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
         <source>users</source>
@@ -355,9 +355,9 @@
         <source>timeBudget</source>
         <target>Time budget</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
-        <target>Activity</target>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
+        <target>Worktype</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
         <source>Project</source>
@@ -1040,9 +1040,9 @@
         <source>stats.userTotal</source>
         <target>Users</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
-        <target>Activities</target>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
+        <target>Worktypes</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
         <source>stats.projectTotal</source>
@@ -1314,14 +1314,14 @@
         <source>type</source>
         <target>Type</target>
       </trans-unit>
-      <!-- Navbar - recent entries and activities -->
+      <!-- Navbar - recent entries and worktypes -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Your active time measurements</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
-        <target>Restart one of your last activities</target>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
+        <target>Restart one of your last worktypes</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
         <source>timesheet.start</source>
@@ -1372,17 +1372,17 @@
         <source>globalsOnly</source>
         <target>Only global</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
-        <target>Allow global activities</target>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
+        <target>Allow global worktypes</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
-        <target>If the setting is off, times can only be recorded with project-specific activities.</target>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
+        <target>If the setting is off, times can only be recorded with project-specific worktypes.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
-        <target>If you do not select a project, this activity becomes global, and it can be combined with any project. If you select a project, the activity can only be used with that project. The setting cannot be changed later.</target>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
+        <target>If you do not select a project, this worktype becomes global, and it can be combined with any project. If you select a project, the worktype can only be used with that project. The setting cannot be changed later.</target>
       </trans-unit>
       <trans-unit id="8BPmHPa" resname="batch_meta_fields">
         <source>batch_meta_fields</source>
@@ -1517,9 +1517,9 @@
         <source>extended_settings</source>
         <target>Extended settings</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
-        <target>Without activity</target>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
+        <target>Without worktype</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">
         <source>Deactivated</source>

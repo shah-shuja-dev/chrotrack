@@ -9,12 +9,12 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Timesheet;
 use App\Entity\TimesheetMeta;
 use App\Entity\User;
 use App\Repository\TagRepository;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\TagFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
 use App\Tests\Mocks\TimesheetTestMetaFieldSubscriberMock;
@@ -68,7 +68,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'daterange' => $dateRange,
             'customers' => [1],
             'projects' => [1],
-            'activities' => [1],
+            'worktypes' => [1],
         ]);
 
         $this->assertTrue($client->getResponse()->isSuccessful());
@@ -176,7 +176,7 @@ class TimesheetControllerTest extends ControllerBaseTest
                 // there was a bug with end a mandatory field, so we manually set this field to be empty
                 'end_time' => null,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -214,7 +214,7 @@ class TimesheetControllerTest extends ControllerBaseTest
                 'end_time' => $end,
                 'duration' => $duration,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -290,7 +290,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -324,7 +324,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -355,7 +355,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
         $this->assertIsRedirect($client, $this->createUrl('/timesheet/'));
@@ -405,32 +405,32 @@ class TimesheetControllerTest extends ControllerBaseTest
                 'timesheet_edit_form' => [
                     //'hourlyRate' => 100,
                     'project' => 1,
-                    'activity' => 1,
+                    'worktype' => 1,
                 ]
             ],
             ['#timesheet_edit_form_begin_date']
         );
     }
 
-    public function testCreateActionWithOverbookedActivity(): void
+    public function testCreateActionWithOverbookedWorktype(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_SUPER_ADMIN);
 
-        $fixture = new ActivityFixtures();
+        $fixture = new WorktypeFixtures();
         $fixture->setAmount(1);
         $fixture->setIsGlobal(true);
         $fixture->setIsVisible(true);
-        $fixture->setCallback(function (Activity $activity) {
-            $activity->setBudget(1000);
-            $activity->setTimeBudget(3600);
+        $fixture->setCallback(function (Worktype $worktype) {
+            $worktype->setBudget(1000);
+            $worktype->setTimeBudget(3600);
         });
-        $activities = $this->importFixture($fixture);
-        /** @var Activity $activity */
-        $activity = $activities[0];
+        $worktypes = $this->importFixture($fixture);
+        /** @var Worktype $worktype */
+        $worktype = $worktypes[0];
 
         $fixture = new TimesheetFixtures();
         $fixture->setAmount(1);
-        $fixture->setActivities([$activity]);
+        $fixture->setWorktypes([$worktype]);
         $fixture->setUser($this->getUserByRole(User::ROLE_USER));
         $timesheets = $this->importFixture($fixture);
         $id = $timesheets[0]->getId();
@@ -454,10 +454,10 @@ class TimesheetControllerTest extends ControllerBaseTest
                     'end_time' => '02:10 AM',
                     'duration' => '01:10',
                     'project' => 1,
-                    'activity' => $activity->getId(),
+                    'worktype' => $worktype->getId(),
                 ]
             ],
-            ['#timesheet_edit_form_activity']
+            ['#timesheet_edit_form_worktype']
         );
     }
 
@@ -465,21 +465,21 @@ class TimesheetControllerTest extends ControllerBaseTest
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_SUPER_ADMIN);
 
-        $fixture = new ActivityFixtures();
+        $fixture = new WorktypeFixtures();
         $fixture->setAmount(1);
         $fixture->setIsGlobal(true);
         $fixture->setIsVisible(true);
-        $fixture->setCallback(function (Activity $activity) {
-            $activity->setBudget(1000);
-            $activity->setTimeBudget(3600);
+        $fixture->setCallback(function (Worktype $worktype) {
+            $worktype->setBudget(1000);
+            $worktype->setTimeBudget(3600);
         });
-        $activities = $this->importFixture($fixture);
-        /** @var Activity $activity */
-        $activity = $activities[0];
+        $worktypes = $this->importFixture($fixture);
+        /** @var Worktype $worktype */
+        $worktype = $worktypes[0];
 
         $fixture = new TimesheetFixtures();
         $fixture->setAmount(1);
-        $fixture->setActivities([$activity]);
+        $fixture->setWorktypes([$worktype]);
         $fixture->setUser($this->getUserByRole(User::ROLE_USER));
         $timesheets = $this->importFixture($fixture);
         $id = $timesheets[0]->getId();
@@ -503,7 +503,7 @@ class TimesheetControllerTest extends ControllerBaseTest
                     'end_time' => '01:00 AM',
                     'duration' => '00:00',
                     'project' => 1,
-                    'activity' => $activity->getId(),
+                    'worktype' => $worktype->getId(),
                 ]
             ],
             ['#timesheet_edit_form_duration']
@@ -526,7 +526,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -563,7 +563,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 
@@ -590,7 +590,7 @@ class TimesheetControllerTest extends ControllerBaseTest
             'timesheet_edit_form' => [
                 'hourlyRate' => 100,
                 'project' => 1,
-                'activity' => 1,
+                'worktype' => 1,
             ]
         ]);
 

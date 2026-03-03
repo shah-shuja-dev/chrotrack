@@ -97,7 +97,7 @@
                                 {% if entry.description is not empty %}
                                     {{ entry.description|nl2br }}
                                 {% else %}
-                                    {% if entry.activity is not null %}{{ entry.activity.name }} / {% endif %}{{ entry.project.name }}
+                                    {% if entry.worktype is not null %}{{ entry.worktype.name }} / {% endif %}{{ entry.project.name }}
                                 {% endif %}
                             </td>
                             <td nowrap class="text-nowrap text-right">{{ rate|money(currency) }}</td>

@@ -12,7 +12,7 @@ namespace App\Tests\Controller\Reporting;
 use App\Entity\Project;
 use App\Entity\User;
 use App\Tests\Controller\ControllerBaseTest;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\CustomerFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -52,20 +52,20 @@ class CustomerMonthlyProjectsControllerTest extends ControllerBaseTest
         });
         $this->importFixture($projects);
 
-        $activities = new ActivityFixtures();
-        $activities->setAmount(5);
-        $activities->setIsGlobal(true);
-        $activities = $this->importFixture($activities);
+        $worktypes = new WorktypeFixtures();
+        $worktypes->setAmount(5);
+        $worktypes->setIsGlobal(true);
+        $worktypes = $this->importFixture($worktypes);
 
         $timesheets = new TimesheetFixtures();
         $timesheets->setAmount(10);
-        $timesheets->setActivities($activities);
+        $timesheets->setWorktypes($worktypes);
         $timesheets->setStartDate(new \DateTime('first day of this month'));
         $timesheets->setUser($this->getUserByRole(User::ROLE_TEAMLEAD));
         $this->importFixture($timesheets);
         $timesheets = new TimesheetFixtures();
         $timesheets->setAmount(10);
-        $timesheets->setActivities($activities);
+        $timesheets->setWorktypes($worktypes);
         $timesheets->setStartDate(new \DateTime('first day of last month'));
         $timesheets->setUser($this->getUserByRole(User::ROLE_TEAMLEAD));
         $this->importFixture($timesheets);

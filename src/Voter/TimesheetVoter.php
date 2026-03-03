@@ -145,7 +145,7 @@ final class TimesheetVoter extends Voter
         // we could check the amount of active entries (maybe slow)
         // if a teamlead starts an entry for another user, check that this user is part of his team (needs to be done for teams)
 
-        if (null === $timesheet->getActivity()) {
+        if (null === $timesheet->getWorktype()) {
             return false;
         }
 
@@ -161,7 +161,7 @@ final class TimesheetVoter extends Voter
             return false;
         }
 
-        if (!$timesheet->getActivity()->isVisible()) {
+        if (!$timesheet->getWorktype()->isVisible()) {
             return false;
         }
 

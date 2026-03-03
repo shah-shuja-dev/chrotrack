@@ -183,8 +183,8 @@
         <source>projects</source>
         <target>Έργα</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Δραστηριότητες</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -277,8 +277,8 @@
         <source>timeBudget</source>
         <target>Χρονικός Προϋπολογισμός</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Δραστηριότητα</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -757,8 +757,8 @@
         <source>stats.userTotal</source>
         <target>Χρήστες</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Δραστηριότητες</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -968,14 +968,14 @@
         <target>Δημιουργήθηκε την %date% με το %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Οι ενεργές μετρήσεις του χρόνου σας</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Επανεκκινήστε μία από τις τελευταίες σας δραστηριότητες</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1201,8 +1201,8 @@
         <source>invoiceText</source>
         <target state="translated">Κείμενο Τιμολογίου</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Επέτρεψε καθολικές ενέργειες</target>
       </trans-unit>
     </body>

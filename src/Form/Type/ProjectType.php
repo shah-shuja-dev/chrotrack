@@ -13,7 +13,7 @@ use App\Entity\Project;
 use App\Form\Helper\CustomerHelper;
 use App\Form\Helper\ProjectHelper;
 use App\Repository\ProjectRepository;
-use App\Repository\Query\ActivityQuery;
+use App\Repository\Query\WorktypeQuery;
 use App\Repository\Query\ProjectFormTypeQuery;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
@@ -71,9 +71,9 @@ final class ProjectType extends AbstractType
                 return $this->customerHelper->getChoiceLabel($project->getCustomer());
             },
             'query_builder_for_user' => true,
-            'activity_enabled' => false,
-            'activity_select' => 'activity',
-            'activity_visibility' => ActivityQuery::SHOW_VISIBLE,
+            'worktype_enabled' => false,
+            'worktype_select' => 'worktype',
+            'worktype_visibility' => WorktypeQuery::SHOW_VISIBLE,
             'ignore_date' => false,
             'join_customer' => false,
             // @var Project|null
@@ -119,14 +119,14 @@ final class ProjectType extends AbstractType
         });
 
         $resolver->setDefault('api_data', function (Options $options) {
-            if (false !== $options['activity_enabled']) {
-                $name = \is_string($options['activity_enabled']) ? $options['activity_enabled'] : 'project';
+            if (false !== $options['worktype_enabled']) {
+                $name = \is_string($options['worktype_enabled']) ? $options['worktype_enabled'] : 'project';
 
                 return [
-                    'select' => $options['activity_select'],
-                    'route' => 'get_activities',
-                    'route_params' => [$name => '%' . $name . '%', 'visible' => $options['activity_visibility']],
-                    'empty_route_params' => ['globals' => 'true', 'visible' => $options['activity_visibility']],
+                    'select' => $options['worktype_select'],
+                    'route' => 'get_worktypes',
+                    'route_params' => [$name => '%' . $name . '%', 'visible' => $options['worktype_visibility']],
+                    'empty_route_params' => ['globals' => 'true', 'visible' => $options['worktype_visibility']],
                 ];
             }
 

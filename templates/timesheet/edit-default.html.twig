@@ -52,8 +52,8 @@
             {% if form.project is defined %}
                 {{ form_row(form.project, {'row_attr': {'class': 'mb-3 ' ~ form.vars.name ~ '_row_' ~ form.project.vars.name}}) }}
             {% endif %}
-            {% if form.activity is defined %}
-                {{ form_row(form.activity, {'row_attr': {'class': 'mb-3 ' ~ form.vars.name ~ '_row_' ~ form.activity.vars.name}}) }}
+            {% if form.worktype is defined %}
+                {{ form_row(form.worktype, {'row_attr': {'class': 'mb-3 ' ~ form.vars.name ~ '_row_' ~ form.worktype.vars.name}}) }}
             {% endif %}
             {% if form.description is defined %}
                 {{ form_row(form.description, {'row_attr': {'class': 'mb-3 ' ~ form.vars.name ~ '_row_' ~ form.description.vars.name}}) }}

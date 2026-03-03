@@ -50,8 +50,8 @@ final class ProjectSubscriber extends AbstractActionsSubscriber
             $event->addDivider();
         }
 
-        if ($this->isGranted('view_activity')) {
-            $event->addActionToSubmenu('filter', 'activity', ['title' => 'activity.filter', 'translation_domain' => 'actions', 'url' => $this->path('admin_activity', ['customers[]' => $customer->getId(), 'projects[]' => $project->getId()])]);
+        if ($this->isGranted('view_worktype')) {
+            $event->addActionToSubmenu('filter', 'worktype', ['title' => 'worktype.filter', 'translation_domain' => 'actions', 'url' => $this->path('admin_worktype', ['customers[]' => $customer->getId(), 'projects[]' => $project->getId()])]);
         }
 
         if ($this->isGranted('view_other_timesheet')) {
@@ -66,10 +66,10 @@ final class ProjectSubscriber extends AbstractActionsSubscriber
         }
 
         if ($isListingView) {
-            if ($project->isVisible() && $customer->isVisible() && $this->isGranted('create_activity')) {
-                $event->addAction('create-activity', [
+            if ($project->isVisible() && $customer->isVisible() && $this->isGranted('create_worktype')) {
+                $event->addAction('create-worktype', [
                     'icon' => 'create',
-                    'url' => $this->path('admin_activity_create_with_project', ['project' => $project->getId()]),
+                    'url' => $this->path('admin_worktype_create_with_project', ['project' => $project->getId()]),
                     'class' => 'modal-ajax-form'
                 ]);
             }

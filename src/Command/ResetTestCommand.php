@@ -9,7 +9,7 @@
 
 namespace App\Command;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
@@ -41,13 +41,13 @@ final class ResetTestCommand extends AbstractResetCommand
 
     protected function loadData(InputInterface $input, OutputInterface $output): void
     {
-        $activity = new Activity();
-        $activity->setName('Test');
-        $activity->setComment('Test comment');
-        $activity->setVisible(true);
-        $activity->setTimeBudget(100000);
-        $activity->setBudget(1000);
-        $this->entityManager->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('Test');
+        $worktype->setComment('Test comment');
+        $worktype->setVisible(true);
+        $worktype->setTimeBudget(100000);
+        $worktype->setBudget(1000);
+        $this->entityManager->persist($worktype);
 
         $customer = new Customer('Test');
         $customer->setNumber('1');

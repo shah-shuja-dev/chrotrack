@@ -14,8 +14,8 @@
         <source>team.create_default</source>
         <target>Erişimi sınırlandırmak için yeni bir takım oluştur</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>Takım izinleri proje ve/veya müşteri için ayarlandığından etkinlik sınırlı erişime sahip.</target>
       </trans-unit>
       <trans-unit id="sx7AVYH" resname="team.project_visibility_inherited">

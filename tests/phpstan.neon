@@ -138,7 +138,7 @@ parameters:
             path: API/ActionsControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActionsControllerTest\\:\\:test_getActivityActions\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\ActionsControllerTest\\:\\:test_getWorktypeActions\\(\\) has no return type specified\\.$#"
             count: 1
             path: API/ActionsControllerTest.php
 
@@ -165,242 +165,242 @@ parameters:
         -
             message: "#^Cannot call method addSubscriber\\(\\) on object\\|null\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 2
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
             message: "#^Cannot call method getValue\\(\\) on App\\\\Entity\\\\MetaTableTypeInterface\\|null\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:assertRateStructure\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:assertRateStructure\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:assertRateStructure\\(\\) has parameter \\$result with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:assertRateStructure\\(\\) has parameter \\$result with no value type specified in iterable type array\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:assertRateStructure\\(\\) has parameter \\$user with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:assertRateStructure\\(\\) has parameter \\$user with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:getRateUrl\\(\\) has parameter \\$id with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:getRateUrl\\(\\) has parameter \\$id with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:getRateUrl\\(\\) has parameter \\$rateId with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:getRateUrl\\(\\) has parameter \\$rateId with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:importTestRates\\(\\) has parameter \\$id with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:importTestRates\\(\\) has parameter \\$id with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:importTestRates\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:importTestRates\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testAddFixedRateAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testAddFixedRateAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testAddRateAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testAddRateAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testAddRateActionWithInvalidUser\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testAddRateActionWithInvalidUser\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testAddRateMissingEntityAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testAddRateMissingEntityAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testAddRateMissingUserAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testAddRateMissingUserAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testDeleteNotAllowed\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testDeleteNotAllowed\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testDeleteRate\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testDeleteRate\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testDeleteRateEntityNotFound\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testDeleteRateEntityNotFound\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testDeleteRateRateNotFound\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testDeleteRateRateNotFound\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testDeleteRateWithInvalidAssignment\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testDeleteRateWithInvalidAssignment\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$expected with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$expected with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$parameters with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$parameters with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$project with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$project with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$url with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetCollection\\(\\) has parameter \\$url with no type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetCollectionWithQuery\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetCollectionWithQuery\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetEntity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetEntity\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetRates\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetRates\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetRatesEmptyResult\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetRatesEmptyResult\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetRatesEntityNotFound\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetRatesEntityNotFound\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testGetRatesIsSecured\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testGetRatesIsSecured\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testInvalidPatchAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testInvalidPatchAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testIsSecure\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testIsSecure\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testMetaAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testMetaAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingMetafield\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingMetafield\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingName\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingName\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingValue\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testMetaActionThrowsExceptionOnMissingValue\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testMetaActionThrowsNotFound\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testMetaActionThrowsNotFound\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testNotFound\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testNotFound\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPatchAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPatchAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPatchActionWithInvalidUser\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPatchActionWithInvalidUser\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPatchActionWithNonGlobalActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPatchActionWithNonGlobalWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPatchActionWithUnknownActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPatchActionWithUnknownWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPostAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPostAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPostActionWithInvalidData\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPostActionWithInvalidData\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPostActionWithInvalidUser\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPostActionWithInvalidUser\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ActivityControllerTest\\:\\:testPostActionWithLeastFields\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\WorktypeControllerTest\\:\\:testPostActionWithLeastFields\\(\\) has no return type specified\\.$#"
             count: 1
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
             message: "#^Parameter \\#1 \\$json of function json_decode expects string, string\\|false given\\.$#"
             count: 12
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
             message: "#^Parameter \\#5 \\$content of method App\\\\Tests\\\\API\\\\APIControllerBaseTest\\:\\:request\\(\\) expects string\\|null, string\\|false given\\.$#"
             count: 13
-            path: API/ActivityControllerTest.php
+            path: API/WorktypeControllerTest.php
 
         -
             message: "#^Argument of an invalid type mixed supplied for foreach, only iterables are supported\\.$#"
@@ -753,7 +753,7 @@ parameters:
             path: API/CustomerControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\CustomerControllerTest\\:\\:testPatchActionWithUnknownActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\CustomerControllerTest\\:\\:testPatchActionWithUnknownWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: API/CustomerControllerTest.php
 
@@ -1003,7 +1003,7 @@ parameters:
             path: API/ProjectControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\API\\\\ProjectControllerTest\\:\\:testPatchActionWithUnknownActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\API\\\\ProjectControllerTest\\:\\:testPatchActionWithUnknownWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: API/ProjectControllerTest.php
 
@@ -1128,7 +1128,7 @@ parameters:
             path: API/TagControllerTest.php
 
         -
-            message: "#^Cannot access offset 'activities' on mixed\\.$#"
+            message: "#^Cannot access offset 'worktypes' on mixed\\.$#"
             count: 4
             path: API/TeamControllerTest.php
 
@@ -1208,7 +1208,7 @@ parameters:
             path: API/TimesheetControllerTest.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 3
             path: API/TimesheetControllerTest.php
 
@@ -1358,34 +1358,34 @@ parameters:
             path: API/UserControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testCannotSavePersistedProjectAsNew\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testCannotSavePersistedProjectAsNew\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testUpdateDispatchesEvents\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testUpdateDispatchesEvents\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testcreateNewActivityDispatchesEvents\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testcreateNewWorktypeDispatchesEvents\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testcreateNewActivityWithoutCustomer\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testcreateNewWorktypeWithoutCustomer\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testsaveNewActivityDispatchesEvents\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testsaveNewWorktypeDispatchesEvents\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Activity\\\\ActivityServiceTest\\:\\:testsaveNewActivityHasValidationError\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Worktype\\\\WorktypeServiceTest\\:\\:testsaveNewWorktypeHasValidationError\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Activity/ActivityServiceTest.php
+            path: Worktype/WorktypeServiceTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Calendar\\\\GoogleSourceTest\\:\\:testConstruct\\(\\) has no return type specified\\.$#"
@@ -1398,9 +1398,9 @@ parameters:
             path: Calendar/GoogleTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Calendar\\\\RecentActivitiesSourceTest\\:\\:testConstruct\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Calendar\\\\RecentWorktypesSourceTest\\:\\:testConstruct\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Calendar/RecentActivitiesSourceTest.php
+            path: Calendar/RecentWorktypesSourceTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Calendar\\\\TimesheetEntryTest\\:\\:testConstruct\\(\\) has no return type specified\\.$#"
@@ -2160,142 +2160,142 @@ parameters:
         -
             message: "#^Cannot call method addSubscriber\\(\\) on object\\|null\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 4
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
             message: "#^Cannot call method getValue\\(\\) on array\\<array\\<Symfony\\\\Component\\\\DomCrawler\\\\Field\\\\FormField\\>\\|Symfony\\\\Component\\\\DomCrawler\\\\Field\\\\FormField\\>\\|Symfony\\\\Component\\\\DomCrawler\\\\Field\\\\FormField\\.$#"
             count: 5
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:assertDetailsPage\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:assertDetailsPage\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:getValidationTestData\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:getValidationTestData\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testAddRateAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testAddRateAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testCreateAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testCreateAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testCreateActionShowsMetaFields\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testCreateActionShowsMetaFields\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testCreateDefaultTeamAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testCreateDefaultTeamAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testDeleteAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testDeleteAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testDeleteActionWithTimesheetEntries\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testDeleteActionWithTimesheetEntries\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testDeleteActionWithTimesheetEntriesAndReplacement\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testDeleteActionWithTimesheetEntriesAndReplacement\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testDetailsAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testDetailsAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testEditAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testEditAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testEditActionForGlobalActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testEditActionForGlobalWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testExportAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testExportAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testExportActionWithSearchTermQuery\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testExportActionWithSearchTermQuery\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testExportIsSecureForRole\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testExportIsSecureForRole\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testIndexAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testIndexAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testIndexActionAsSuperAdmin\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testIndexActionAsSuperAdmin\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testIndexActionWithSearchTermQuery\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testIndexActionWithSearchTermQuery\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testIsSecure\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testIsSecure\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testIsSecureForRole\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testIsSecureForRole\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testTeamPermissionAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testTeamPermissionAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testValidationForCreateAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testValidationForCreateAction\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testValidationForCreateAction\\(\\) has parameter \\$formData with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testValidationForCreateAction\\(\\) has parameter \\$formData with no value type specified in iterable type array\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ActivityControllerTest\\:\\:testValidationForCreateAction\\(\\) has parameter \\$validationFields with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\WorktypeControllerTest\\:\\:testValidationForCreateAction\\(\\) has parameter \\$validationFields with no value type specified in iterable type array\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
-            message: "#^Parameter \\#1 \\$projects of method App\\\\Tests\\\\DataFixtures\\\\ActivityFixtures\\:\\:setProjects\\(\\) expects array\\<App\\\\Entity\\\\Project\\>, array\\<int, App\\\\Entity\\\\Project\\|null\\> given\\.$#"
+            message: "#^Parameter \\#1 \\$projects of method App\\\\Tests\\\\DataFixtures\\\\WorktypeFixtures\\:\\:setProjects\\(\\) expects array\\<App\\\\Entity\\\\Project\\>, array\\<int, App\\\\Entity\\\\Project\\|null\\> given\\.$#"
             count: 1
-            path: Controller/ActivityControllerTest.php
+            path: Controller/WorktypeControllerTest.php
 
         -
             message: "#^Cannot access property \\$firstChild on DOMNode\\|null\\.$#"
@@ -2618,7 +2618,7 @@ parameters:
             path: Controller/CustomerControllerTest.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: Controller/CustomerControllerTest.php
 
@@ -3098,7 +3098,7 @@ parameters:
             path: Controller/ProjectControllerTest.php
 
         -
-            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Activity\\|null\\.$#"
+            message: "#^Cannot call method getId\\(\\) on App\\\\Entity\\\\Worktype\\|null\\.$#"
             count: 1
             path: Controller/ProjectControllerTest.php
 
@@ -3148,7 +3148,7 @@ parameters:
             path: Controller/ProjectControllerTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Controller\\\\ProjectControllerTest\\:\\:testActivitiesAction\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Controller\\\\ProjectControllerTest\\:\\:testWorktypesAction\\(\\) has no return type specified\\.$#"
             count: 1
             path: Controller/ProjectControllerTest.php
 
@@ -3293,7 +3293,7 @@ parameters:
             path: Controller/ProjectControllerTest.php
 
         -
-            message: "#^Parameter \\#1 \\$projects of method App\\\\Tests\\\\DataFixtures\\\\ActivityFixtures\\:\\:setProjects\\(\\) expects array\\<App\\\\Entity\\\\Project\\>, array\\<int, App\\\\Entity\\\\Project\\|null\\> given\\.$#"
+            message: "#^Parameter \\#1 \\$projects of method App\\\\Tests\\\\DataFixtures\\\\WorktypeFixtures\\:\\:setProjects\\(\\) expects array\\<App\\\\Entity\\\\Project\\>, array\\<int, App\\\\Entity\\\\Project\\|null\\> given\\.$#"
             count: 2
             path: Controller/ProjectControllerTest.php
 
@@ -4218,64 +4218,64 @@ parameters:
             path: Entity/AbstractMetaEntityTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityMetaTest\\:\\:testSetEntityThrowsException\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeMetaTest\\:\\:testSetEntityThrowsException\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityMetaTest.php
+            path: Entity/WorktypeMetaTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityRateTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeRateTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityRateTest.php
+            path: Entity/WorktypeRateTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityRateTest\\:\\:testSetterAndGetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeRateTest\\:\\:testSetterAndGetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityRateTest.php
+            path: Entity/WorktypeRateTest.php
 
         -
             message: "#^Cannot call method getValue\\(\\) on App\\\\Entity\\\\MetaTableTypeInterface\\|null\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testBudgets\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testBudgets\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testClone\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testClone\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testExportAnnotations\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testExportAnnotations\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testMetaFields\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testMetaFields\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testSetterAndGetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testSetterAndGetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\ActivityTest\\:\\:testTeams\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\WorktypeTest\\:\\:testTeams\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
-            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Activity\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
+            message: "#^Parameter \\#1 \\$name of method App\\\\Entity\\\\Worktype\\:\\:getMetaField\\(\\) expects string, string\\|null given\\.$#"
             count: 1
-            path: Entity/ActivityTest.php
+            path: Entity/WorktypeTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Entity\\\\BookmarkTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
@@ -4538,7 +4538,7 @@ parameters:
             path: Entity/TeamTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\TeamTest\\:\\:testActivities\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\TeamTest\\:\\:testWorktypes\\(\\) has no return type specified\\.$#"
             count: 1
             path: Entity/TeamTest.php
 
@@ -4638,17 +4638,17 @@ parameters:
             path: Entity/TimesheetValidationTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationActivityInvisible\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationWorktypeInvisible\\(\\) has no return type specified\\.$#"
             count: 1
             path: Entity/TimesheetValidationTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationActivityInvisibleDoesNotTriggerOnStoppedEntities\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationWorktypeInvisibleDoesNotTriggerOnStoppedEntities\\(\\) has no return type specified\\.$#"
             count: 1
             path: Entity/TimesheetValidationTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationActivityInvisibleDoesTriggerOnNewEntities\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationWorktypeInvisibleDoesTriggerOnNewEntities\\(\\) has no return type specified\\.$#"
             count: 1
             path: Entity/TimesheetValidationTest.php
 
@@ -4673,7 +4673,7 @@ parameters:
             path: Entity/TimesheetValidationTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationNeedsActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Entity\\\\TimesheetValidationTest\\:\\:testValidationNeedsWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: Entity/TimesheetValidationTest.php
 
@@ -4918,9 +4918,9 @@ parameters:
             path: Entity/UserValidationTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\AbstractActivityEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\AbstractWorktypeEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/AbstractActivityEventTest.php
+            path: Event/AbstractWorktypeEventTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Event\\\\AbstractCustomerEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
@@ -4948,24 +4948,24 @@ parameters:
             path: Event/AbstractTimesheetMultipleEventTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\ActivityBudgetStatisticEventTest\\:\\:testStatistic\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\WorktypeBudgetStatisticEventTest\\:\\:testStatistic\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/ActivityBudgetStatisticEventTest.php
+            path: Event/WorktypeBudgetStatisticEventTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\ActivityMetaDefinitionEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\WorktypeMetaDefinitionEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/ActivityMetaDefinitionEventTest.php
+            path: Event/WorktypeMetaDefinitionEventTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\ActivityMetaDisplayEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\WorktypeMetaDisplayEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/ActivityMetaDisplayEventTest.php
+            path: Event/WorktypeMetaDisplayEventTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\ActivityStatisticEventTest\\:\\:testStatistic\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\WorktypeStatisticEventTest\\:\\:testStatistic\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/ActivityStatisticEventTest.php
+            path: Event/WorktypeStatisticEventTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Event\\\\CalendarConfigurationEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
@@ -5108,9 +5108,9 @@ parameters:
             path: Event/ProjectStatisticEventTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Event\\\\RecentActivityEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Event\\\\RecentWorktypeEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Event/RecentActivityEventTest.php
+            path: Event/RecentWorktypeEventTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Event\\\\ReportingEventTest\\:\\:testGetterAndSetter\\(\\) has no return type specified\\.$#"
@@ -5248,14 +5248,14 @@ parameters:
             path: EventSubscriber/Actions/AbstractActionsSubscriberTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\EventSubscriber\\\\Actions\\\\ActivitiesSubscriberTest\\:\\:testEventName\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\EventSubscriber\\\\Actions\\\\WorktypesSubscriberTest\\:\\:testEventName\\(\\) has no return type specified\\.$#"
             count: 1
-            path: EventSubscriber/Actions/ActivitiesSubscriberTest.php
+            path: EventSubscriber/Actions/WorktypesSubscriberTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\EventSubscriber\\\\Actions\\\\ActivitySubscriberTest\\:\\:testEventName\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\EventSubscriber\\\\Actions\\\\WorktypeSubscriberTest\\:\\:testEventName\\(\\) has no return type specified\\.$#"
             count: 1
-            path: EventSubscriber/Actions/ActivitySubscriberTest.php
+            path: EventSubscriber/Actions/WorktypeSubscriberTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\EventSubscriber\\\\Actions\\\\CustomerSubscriberTest\\:\\:testEventName\\(\\) has no return type specified\\.$#"
@@ -5498,7 +5498,7 @@ parameters:
             path: Export/Renderer/AbstractRendererTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Export\\\\Renderer\\\\MetaFieldColumnSubscriber\\:\\:loadActivityField\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Export\\\\Renderer\\\\MetaFieldColumnSubscriber\\:\\:loadWorktypeField\\(\\) has no return type specified\\.$#"
             count: 1
             path: Export/Renderer/AbstractRendererTest.php
 
@@ -6003,7 +6003,7 @@ parameters:
             path: Export/Timesheet/AbstractRendererTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Export\\\\Timesheet\\\\MetaFieldColumnSubscriber\\:\\:loadActivityField\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Export\\\\Timesheet\\\\MetaFieldColumnSubscriber\\:\\:loadWorktypeField\\(\\) has no return type specified\\.$#"
             count: 1
             path: Export/Timesheet/AbstractRendererTest.php
 
@@ -6163,44 +6163,44 @@ parameters:
             path: Export/TimesheetExportRepositoryTest.php
 
         -
-            message: "#^Parameter \\#1 \\$items of method App\\\\Export\\\\TimesheetExportRepository\\:\\:setExported\\(\\) expects array\\<App\\\\Entity\\\\Timesheet\\>, array\\<int, App\\\\Entity\\\\Activity\\|App\\\\Entity\\\\Timesheet\\|stdClass\\|null\\> given\\.$#"
+            message: "#^Parameter \\#1 \\$items of method App\\\\Export\\\\TimesheetExportRepository\\:\\:setExported\\(\\) expects array\\<App\\\\Entity\\\\Timesheet\\>, array\\<int, App\\\\Entity\\\\Worktype\\|App\\\\Entity\\\\Timesheet\\|stdClass\\|null\\> given\\.$#"
             count: 1
             path: Export/TimesheetExportRepositoryTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithGlobalExistingActivityAndOptions\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithGlobalExistingWorktypeAndOptions\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithGlobalNewActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithGlobalNewWorktype\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithGlobalNewActivityAndOptionsAllBudget\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithGlobalNewWorktypeAndOptionsAllBudget\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithGlobalNewActivityAndOptionsBudget\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithGlobalNewWorktypeAndOptionsBudget\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithGlobalNewActivityAndOptionsTimeBudget\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithGlobalNewWorktypeAndOptionsTimeBudget\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Form\\\\ActivityEditFormTest\\:\\:testWithNonGlobalExistingActivityAndOptions\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Form\\\\WorktypeEditFormTest\\:\\:testWithNonGlobalExistingWorktypeAndOptions\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
             message: "#^Parameter \\#2 \\$array of static method PHPUnit\\\\Framework\\\\Assert\\:\\:assertArrayHasKey\\(\\) expects array\\|ArrayAccess, mixed given\\.$#"
             count: 1
-            path: Form/ActivityEditFormTest.php
+            path: Form/WorktypeEditFormTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Form\\\\CustomerEditFormTest\\:\\:testWithBudget\\(\\) has no return type specified\\.$#"
@@ -6543,7 +6543,7 @@ parameters:
             path: Form/Type/TypeTestModel.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Calculator\\\\AbstractCalculatorTest\\:\\:assertDescription\\(\\) has parameter \\$addActivity with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Calculator\\\\AbstractCalculatorTest\\:\\:assertDescription\\(\\) has parameter \\$addWorktype with no type specified\\.$#"
             count: 1
             path: Invoice/Calculator/AbstractCalculatorTest.php
 
@@ -6588,29 +6588,29 @@ parameters:
             path: Invoice/Hydrator/InvoiceItemDefaultHydratorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydratorTest\\:\\:assertModelStructure\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydratorTest\\:\\:assertModelStructure\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Invoice/Hydrator/InvoiceModelActivityHydratorTest.php
+            path: Invoice/Hydrator/InvoiceModelWorktypeHydratorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydratorTest\\:\\:assertModelStructure\\(\\) has parameter \\$model with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydratorTest\\:\\:assertModelStructure\\(\\) has parameter \\$model with no value type specified in iterable type array\\.$#"
             count: 1
-            path: Invoice/Hydrator/InvoiceModelActivityHydratorTest.php
+            path: Invoice/Hydrator/InvoiceModelWorktypeHydratorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydratorTest\\:\\:getAbstractRenderer\\(\\) should return App\\\\Invoice\\\\Renderer\\\\AbstractRenderer but returns object\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydratorTest\\:\\:getAbstractRenderer\\(\\) should return App\\\\Invoice\\\\Renderer\\\\AbstractRenderer but returns object\\.$#"
             count: 1
-            path: Invoice/Hydrator/InvoiceModelActivityHydratorTest.php
+            path: Invoice/Hydrator/InvoiceModelWorktypeHydratorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydratorTest\\:\\:getNumberGeneratorSut\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydratorTest\\:\\:getNumberGeneratorSut\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Invoice/Hydrator/InvoiceModelActivityHydratorTest.php
+            path: Invoice/Hydrator/InvoiceModelWorktypeHydratorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelActivityHydratorTest\\:\\:testHydrate\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelWorktypeHydratorTest\\:\\:testHydrate\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Invoice/Hydrator/InvoiceModelActivityHydratorTest.php
+            path: Invoice/Hydrator/InvoiceModelWorktypeHydratorTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Invoice\\\\Hydrator\\\\InvoiceModelCustomerHydratorTest\\:\\:assertModelStructure\\(\\) has parameter \\$model with no value type specified in iterable type array\\.$#"
@@ -6773,7 +6773,7 @@ parameters:
             path: Invoice/Renderer/DebugRendererTest.php
 
         -
-            message: "#^Cannot call method getActivities\\(\\) on App\\\\Repository\\\\Query\\\\InvoiceQuery\\|null\\.$#"
+            message: "#^Cannot call method getWorktypes\\(\\) on App\\\\Repository\\\\Query\\\\InvoiceQuery\\|null\\.$#"
             count: 1
             path: Invoice/Renderer/DebugRendererTest.php
 
@@ -7303,9 +7303,9 @@ parameters:
             path: Mocks/AbstractMockFactory.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Mocks\\\\ActivityTestMetaFieldSubscriberMock\\:\\:loadMeta\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Mocks\\\\WorktypeTestMetaFieldSubscriberMock\\:\\:loadMeta\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Mocks/ActivityTestMetaFieldSubscriberMock.php
+            path: Mocks/WorktypeTestMetaFieldSubscriberMock.php
 
         -
             message: "#^Method App\\\\Tests\\\\Mocks\\\\CustomerTestMetaFieldSubscriberMock\\:\\:loadMeta\\(\\) has no return type specified\\.$#"
@@ -7423,39 +7423,39 @@ parameters:
             path: Model/AbstractTimesheetCountedStatisticTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Model\\\\ActivityBudgetStatisticModelTest\\:\\:testAdditionals\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Model\\\\WorktypeBudgetStatisticModelTest\\:\\:testAdditionals\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Model/ActivityBudgetStatisticModelTest.php
+            path: Model/WorktypeBudgetStatisticModelTest.php
 
         -
             message: "#^Cannot access offset 'color' on mixed\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
             message: "#^Cannot access offset 'name' on mixed\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Model\\\\ActivityStatisticTest\\:\\:testAdditionalSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Model\\\\WorktypeStatisticTest\\:\\:testAdditionalSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Model\\\\ActivityStatisticTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Model\\\\WorktypeStatisticTest\\:\\:testDefaultValues\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Model\\\\ActivityStatisticTest\\:\\:testJsonSerialize\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Model\\\\WorktypeStatisticTest\\:\\:testJsonSerialize\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Model\\\\ActivityStatisticTest\\:\\:testSetter\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Model\\\\WorktypeStatisticTest\\:\\:testSetter\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Model/ActivityStatisticTest.php
+            path: Model/WorktypeStatisticTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Model\\\\BudgetStatisticModelTest\\:\\:assertCalculation\\(\\) has no return type specified\\.$#"
@@ -7998,9 +7998,9 @@ parameters:
             path: Repository/Loader/AbstractLoaderTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Repository\\\\Loader\\\\ActivityLoaderTest\\:\\:testLoadResults\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Repository\\\\Loader\\\\WorktypeLoaderTest\\:\\:testLoadResults\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Repository/Loader/ActivityLoaderTest.php
+            path: Repository/Loader/WorktypeLoaderTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Repository\\\\Loader\\\\CustomerLoaderTest\\:\\:testLoadResults\\(\\) has no return type specified\\.$#"
@@ -8033,7 +8033,7 @@ parameters:
             path: Repository/Paginator/QueryBuilderPaginatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Repository\\\\Query\\\\BaseFormTypeQueryTest\\:\\:assertActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Repository\\\\Query\\\\BaseFormTypeQueryTest\\:\\:assertWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: Repository/Query/BaseFormTypeQueryTest.php
 
@@ -8163,7 +8163,7 @@ parameters:
             path: Repository/TimesheetInvoiceItemRepositoryTest.php
 
         -
-            message: "#^Parameter \\#1 \\$invoiceItems of method App\\\\Repository\\\\TimesheetInvoiceItemRepository\\:\\:setExported\\(\\) expects array\\<App\\\\Entity\\\\ExportableItem\\>, array\\<int, App\\\\Entity\\\\Activity\\|App\\\\Entity\\\\Timesheet\\|stdClass\\|null\\> given\\.$#"
+            message: "#^Parameter \\#1 \\$invoiceItems of method App\\\\Repository\\\\TimesheetInvoiceItemRepository\\:\\:setExported\\(\\) expects array\\<App\\\\Entity\\\\ExportableItem\\>, array\\<int, App\\\\Entity\\\\Worktype\\|App\\\\Entity\\\\Timesheet\\|stdClass\\|null\\> given\\.$#"
             count: 1
             path: Repository/TimesheetInvoiceItemRepositoryTest.php
 
@@ -8498,17 +8498,17 @@ parameters:
             path: Timesheet/Calculator/RateCalculatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$activityInternal with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$worktypeInternal with no type specified\\.$#"
             count: 1
             path: Timesheet/Calculator/RateCalculatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$activityIsFixed with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$worktypeIsFixed with no type specified\\.$#"
             count: 1
             path: Timesheet/Calculator/RateCalculatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$activityRate with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\Calculator\\\\RateCalculatorTest\\:\\:testRates\\(\\) has parameter \\$worktypeRate with no type specified\\.$#"
             count: 1
             path: Timesheet/Calculator/RateCalculatorTest.php
 
@@ -8738,17 +8738,17 @@ parameters:
             path: Timesheet/RateServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$activityInternal with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$worktypeInternal with no type specified\\.$#"
             count: 1
             path: Timesheet/RateServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$activityIsFixed with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$worktypeIsFixed with no type specified\\.$#"
             count: 1
             path: Timesheet/RateServiceTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$activityRate with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Timesheet\\\\RateServiceTest\\:\\:testRates\\(\\) has parameter \\$worktypeRate with no type specified\\.$#"
             count: 1
             path: Timesheet/RateServiceTest.php
 
@@ -10133,7 +10133,7 @@ parameters:
             path: Validator/Constraints/QuickEntryModelValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\QuickEntryModelValidatorTest\\:\\:testTriggersOnMissingActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\QuickEntryModelValidatorTest\\:\\:testTriggersOnMissingWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: Validator/Constraints/QuickEntryModelValidatorTest.php
 
@@ -10143,7 +10143,7 @@ parameters:
             path: Validator/Constraints/QuickEntryModelValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\QuickEntryModelValidatorTest\\:\\:testTriggersOnMissingProjectAndActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\QuickEntryModelValidatorTest\\:\\:testTriggersOnMissingProjectAndWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: Validator/Constraints/QuickEntryModelValidatorTest.php
 
@@ -10313,12 +10313,12 @@ parameters:
             path: Validator/Constraints/TimesheetBudgetUsedValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetBudgetUsedValidatorTest\\:\\:testWithActivityTimeBudget\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetBudgetUsedValidatorTest\\:\\:testWithWorktypeTimeBudget\\(\\) has no return type specified\\.$#"
             count: 1
             path: Validator/Constraints/TimesheetBudgetUsedValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetBudgetUsedValidatorTest\\:\\:testWithActivityTimeBudget\\(\\) has parameter \\$rawData with no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetBudgetUsedValidatorTest\\:\\:testWithWorktypeTimeBudget\\(\\) has parameter \\$rawData with no value type specified in iterable type array\\.$#"
             count: 1
             path: Validator/Constraints/TimesheetBudgetUsedValidatorTest.php
 
@@ -10498,7 +10498,7 @@ parameters:
             path: Validator/Constraints/TimesheetLongRunningValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetMultiUpdateValidatorTest\\:\\:testActivityWithoutProject\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetMultiUpdateValidatorTest\\:\\:testWorktypeWithoutProject\\(\\) has no return type specified\\.$#"
             count: 1
             path: Validator/Constraints/TimesheetMultiUpdateValidatorTest.php
 
@@ -10523,7 +10523,7 @@ parameters:
             path: Validator/Constraints/TimesheetMultiUpdateValidatorTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetMultiUpdateValidatorTest\\:\\:testProjectWithoutActivity\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Validator\\\\Constraints\\\\TimesheetMultiUpdateValidatorTest\\:\\:testProjectWithoutWorktype\\(\\) has no return type specified\\.$#"
             count: 1
             path: Validator/Constraints/TimesheetMultiUpdateValidatorTest.php
 
@@ -10678,59 +10678,59 @@ parameters:
             path: Voter/AbstractVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:assertVote\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:assertVote\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:assertVote\\(\\) has parameter \\$attribute with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:assertVote\\(\\) has parameter \\$attribute with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:assertVote\\(\\) has parameter \\$result with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:assertVote\\(\\) has parameter \\$result with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:assertVote\\(\\) has parameter \\$subject with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:assertVote\\(\\) has parameter \\$subject with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:getTestData\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:getTestData\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testTeamMember\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testTeamMember\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testTeamlead\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testTeamlead\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testVote\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testVote\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testVote\\(\\) has parameter \\$attribute with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testVote\\(\\) has parameter \\$attribute with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testVote\\(\\) has parameter \\$result with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testVote\\(\\) has parameter \\$result with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Voter\\\\ActivityVoterTest\\:\\:testVote\\(\\) has parameter \\$subject with no type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Voter\\\\WorktypeVoterTest\\:\\:testVote\\(\\) has parameter \\$subject with no type specified\\.$#"
             count: 1
-            path: Voter/ActivityVoterTest.php
+            path: Voter/WorktypeVoterTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Voter\\\\CustomerVoterTest\\:\\:assertVote\\(\\) has no return type specified\\.$#"
@@ -11248,19 +11248,19 @@ parameters:
             path: Widget/Type/PaginatedWorkingTimeChartTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsActivityTest\\:\\:assertDefaultData\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsWorktypeTest\\:\\:assertDefaultData\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Widget/Type/TotalsActivityTest.php
+            path: Widget/Type/TotalsWorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsActivityTest\\:\\:getDefaultOptions\\(\\) return type has no value type specified in iterable type array\\.$#"
+            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsWorktypeTest\\:\\:getDefaultOptions\\(\\) return type has no value type specified in iterable type array\\.$#"
             count: 1
-            path: Widget/Type/TotalsActivityTest.php
+            path: Widget/Type/TotalsWorktypeTest.php
 
         -
-            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsActivityTest\\:\\:testData\\(\\) has no return type specified\\.$#"
+            message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsWorktypeTest\\:\\:testData\\(\\) has no return type specified\\.$#"
             count: 1
-            path: Widget/Type/TotalsActivityTest.php
+            path: Widget/Type/TotalsWorktypeTest.php
 
         -
             message: "#^Method App\\\\Tests\\\\Widget\\\\Type\\\\TotalsCustomerTest\\:\\:assertDefaultData\\(\\) has no return type specified\\.$#"

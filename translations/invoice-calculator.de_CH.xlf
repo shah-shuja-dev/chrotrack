@@ -22,12 +22,12 @@
         <source>user</source>
         <target>Benutzer</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktivität</target>
       </trans-unit>
-      <trans-unit id="oRa0mkz" resname="activity_user">
-        <source>activity_user</source>
+      <trans-unit id="oRa0mkz" resname="worktype_user">
+        <source>worktype_user</source>
         <target>Aktivität und Benutzer</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

@@ -9,7 +9,7 @@
 
 namespace App\Invoice;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Customer\CustomerStatisticService;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
@@ -21,13 +21,13 @@ final class InvoiceModelFactory
     public function __construct(
         private CustomerStatisticService $customerStatisticService,
         private ProjectStatisticService $projectStatisticService,
-        private ActivityStatisticService $activityStatisticService
+        private WorktypeStatisticService $worktypeStatisticService
     ) {
     }
 
     public function createModel(InvoiceFormatter $formatter, Customer $customer, InvoiceTemplate $template, InvoiceQuery $query): InvoiceModel
     {
-        $model = new InvoiceModel($formatter, $this->customerStatisticService, $this->projectStatisticService, $this->activityStatisticService);
+        $model = new InvoiceModel($formatter, $this->customerStatisticService, $this->projectStatisticService, $this->worktypeStatisticService);
 
         $model->setCustomer($customer);
         $model->setTemplate($template);

@@ -10,7 +10,7 @@
 namespace App\Utils;
 
 use App\Constants;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\EntityWithMetaFields;
 use App\Entity\Project;
@@ -29,9 +29,9 @@ final class Color
 
     public function getTimesheetColor(Timesheet $timesheet): string
     {
-        $activity = $timesheet->getActivity();
-        if (null !== $activity && $activity->hasColor()) {
-            return $activity->getColor();
+        $worktype = $timesheet->getWorktype();
+        if (null !== $worktype && $worktype->hasColor()) {
+            return $worktype->getColor();
         }
 
         $project = $timesheet->getProject();
@@ -59,7 +59,7 @@ final class Color
             return $color;
         }
 
-        if ($entity instanceof Activity) {
+        if ($entity instanceof Worktype) {
             if ($entity->hasColor()) {
                 return $entity->getColor();
             }

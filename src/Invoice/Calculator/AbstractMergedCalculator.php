@@ -80,16 +80,16 @@ abstract class AbstractMergedCalculator extends AbstractCalculator
             $invoiceItem->setDescription($description . $entry->getDescription());
         }
 
-        if (null === $invoiceItem->getActivity()) {
-            $invoiceItem->setActivity($entry->getActivity());
+        if (null === $invoiceItem->getWorktype()) {
+            $invoiceItem->setWorktype($entry->getWorktype());
         }
 
         if (null === $invoiceItem->getProject()) {
             $invoiceItem->setProject($entry->getProject());
         }
 
-        if (empty($invoiceItem->getDescription()) && null !== $entry->getActivity()) {
-            $invoiceItem->setDescription($entry->getActivity()->getName());
+        if (empty($invoiceItem->getDescription()) && null !== $entry->getWorktype()) {
+            $invoiceItem->setDescription($entry->getWorktype()->getName());
         }
 
         if ($entry instanceof Timesheet) {

@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target>Le projet est à accès limité car des autorisations d'équipe sont définies pour le client.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>L'activité est à accès limité car des autorisations d'équipe sont définies pour le projet et/ou le client.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

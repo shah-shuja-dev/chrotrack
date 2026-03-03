@@ -33,7 +33,7 @@ final class TimesheetBasicValidator extends ConstraintValidator
         }
 
         $this->validateBeginAndEnd($value, $this->context);
-        $this->validateActivityAndProject($value, $this->context);
+        $this->validateWorktypeAndProject($value, $this->context);
     }
 
     /**
@@ -68,15 +68,15 @@ final class TimesheetBasicValidator extends ConstraintValidator
      * @param TimesheetEntity $timesheet
      * @param ExecutionContextInterface $context
      */
-    protected function validateActivityAndProject(TimesheetEntity $timesheet, ExecutionContextInterface $context): void
+    protected function validateWorktypeAndProject(TimesheetEntity $timesheet, ExecutionContextInterface $context): void
     {
-        $activity = $timesheet->getActivity();
+        $worktype = $timesheet->getWorktype();
 
-        if ($this->systemConfiguration->isTimesheetRequiresActivity() && null === $activity) {
-            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::MISSING_ACTIVITY_ERROR))
-                ->atPath('activity')
+        if ($this->systemConfiguration->isTimesheetRequiresWorktype() && null === $worktype) {
+            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::MISSING_WORKTYPE_ERROR))
+                ->atPath('worktype')
                 ->setTranslationDomain('validators')
-                ->setCode(TimesheetBasic::MISSING_ACTIVITY_ERROR)
+                ->setCode(TimesheetBasic::MISSING_WORKTYPE_ERROR)
                 ->addViolation();
         }
 
@@ -88,25 +88,25 @@ final class TimesheetBasicValidator extends ConstraintValidator
                 ->addViolation();
         }
 
-        $hasActivity = null !== $activity;
+        $hasWorktype = null !== $worktype;
 
         if (null === $project) {
             return;
         }
 
-        if ($hasActivity && null !== $activity->getProject() && $activity->getProject() !== $project) {
-            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::ACTIVITY_PROJECT_MISMATCH_ERROR))
+        if ($hasWorktype && null !== $worktype->getProject() && $worktype->getProject() !== $project) {
+            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::WORKTYPE_PROJECT_MISMATCH_ERROR))
                 ->atPath('project')
                 ->setTranslationDomain('validators')
-                ->setCode(TimesheetBasic::ACTIVITY_PROJECT_MISMATCH_ERROR)
+                ->setCode(TimesheetBasic::WORKTYPE_PROJECT_MISMATCH_ERROR)
                 ->addViolation();
         }
 
-        if ($hasActivity && !$project->isGlobalActivities() && $activity->isGlobal()) {
-            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::PROJECT_DISALLOWS_GLOBAL_ACTIVITY))
-                ->atPath('activity')
+        if ($hasWorktype && !$project->isGlobalWorktypes() && $worktype->isGlobal()) {
+            $context->buildViolation(TimesheetBasic::getErrorName(TimesheetBasic::PROJECT_DISALLOWS_GLOBAL_WORKTYPE))
+                ->atPath('worktype')
                 ->setTranslationDomain('validators')
-                ->setCode(TimesheetBasic::PROJECT_DISALLOWS_GLOBAL_ACTIVITY)
+                ->setCode(TimesheetBasic::PROJECT_DISALLOWS_GLOBAL_WORKTYPE)
                 ->addViolation();
         }
 

@@ -37,7 +37,7 @@ final class InvoiceItemDefaultHydrator implements InvoiceItemHydrator
             $amount = $formatter->getFormattedAmount($item->getAmount());
         }
 
-        $activity = $item->getActivity();
+        $worktype = $item->getWorktype();
         $project = $item->getProject();
         $customer = $project->getCustomer();
         $currency = $customer->getCurrency();
@@ -45,8 +45,8 @@ final class InvoiceItemDefaultHydrator implements InvoiceItemHydrator
         $begin = $item->getBegin();
         $end = $item->getEnd();
 
-        if (empty($description) && null !== $activity) {
-            $description = $activity->getName();
+        if (empty($description) && null !== $worktype) {
+            $description = $worktype->getName();
         }
 
         // this should never happen!
@@ -100,15 +100,15 @@ final class InvoiceItemDefaultHydrator implements InvoiceItemHydrator
             }
         }
 
-        if (null !== $activity) {
+        if (null !== $worktype) {
             $values = array_merge($values, [
-                'entry.activity' => $activity->getName(),
-                'entry.activity_id' => $activity->getId(),
+                'entry.worktype' => $worktype->getName(),
+                'entry.worktype_id' => $worktype->getId(),
             ]);
 
-            foreach ($activity->getMetaFields() as $metaField) {
+            foreach ($worktype->getMetaFields() as $metaField) {
                 $values = array_merge($values, [
-                    'entry.activity.meta.' . $metaField->getName() => $metaField->getValue(),
+                    'entry.worktype.meta.' . $metaField->getName() => $metaField->getValue(),
                 ]);
             }
         }

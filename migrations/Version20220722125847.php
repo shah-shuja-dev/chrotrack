@@ -21,18 +21,18 @@ final class Version20220722125847 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '(De-)Activate global activities for Projects';
+        return '(De-)Activate global worktypes for Projects';
     }
 
     public function up(Schema $schema): void
     {
         $projects = $schema->getTable('chrotrack_projects');
-        $projects->addColumn('global_activities', 'boolean', ['notnull' => true, 'default' => true]);
+        $projects->addColumn('global_worktypes', 'boolean', ['notnull' => true, 'default' => true]);
     }
 
     public function down(Schema $schema): void
     {
         $projects = $schema->getTable('chrotrack_projects');
-        $projects->dropColumn('global_activities');
+        $projects->dropColumn('global_worktypes');
     }
 }

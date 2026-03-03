@@ -9,7 +9,7 @@
 
 namespace App\Widget\Type;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Timesheet\DateTimeFactory;
 use App\Widget\DataProvider\DailyWorkingTimeChartProvider;
@@ -82,27 +82,27 @@ final class DailyWorkingTimeChart extends AbstractWidget
             $end = new DateTime($options['end'], new \DateTimeZone($user->getTimezone()));
         }
 
-        $activities = [];
+        $worktypes = [];
         $statistics = $this->dailyWorkingTimeChartProvider->getData($user, $begin, $end);
 
         foreach ($statistics as $day) {
             foreach ($day->getDetails() as $entry) {
-                /** @var Activity $activity */
-                $activity = $entry['activity'];
+                /** @var Worktype $worktype */
+                $worktype = $entry['worktype'];
                 /** @var Project $project */
                 $project = $entry['project'];
 
-                $id = $project->getId() . '_' . $activity->getId();
+                $id = $project->getId() . '_' . $worktype->getId();
 
-                $activities[$id] = [
-                    'activity' => $activity,
+                $worktypes[$id] = [
+                    'worktype' => $worktype,
                     'project' => $project,
                 ];
             }
         }
 
         return [
-            'activities' => $activities,
+            'worktypes' => $worktypes,
             'data' => $statistics,
         ];
     }

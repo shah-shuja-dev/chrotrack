@@ -9,8 +9,8 @@
 
 namespace App\Form\Extension;
 
-use App\Form\API\ActivityApiEditForm;
-use App\Form\API\ActivityRateApiForm;
+use App\Form\API\WorktypeApiEditForm;
+use App\Form\API\WorktypeRateApiForm;
 use App\Form\API\CustomerApiEditForm;
 use App\Form\API\CustomerRateApiForm;
 use App\Form\API\ProjectApiEditForm;
@@ -32,8 +32,8 @@ final class ApiFormExtension extends AbstractTypeExtension
     public static function getExtendedTypes(): iterable
     {
         return [
-            ActivityApiEditForm::class,
-            ActivityRateApiForm::class,
+            WorktypeApiEditForm::class,
+            WorktypeRateApiForm::class,
             CustomerApiEditForm::class,
             CustomerRateApiForm::class,
             ProjectApiEditForm::class,

@@ -61,8 +61,8 @@ abstract class AbstractVoterTest extends TestCase
     protected function getRolePermissionManager(array $permissions = [], bool $overwrite = false): RolePermissionManager
     {
         if (!$overwrite) {
-            $activities = ['view_activity', 'edit_activity', 'budget_activity', 'time_activity', 'delete_activity', 'create_activity'];
-            $activitiesTeam = ['view_activity', 'create_activity', 'edit_teamlead_activity', 'budget_teamlead_activity', 'time_teamlead_activity'];
+            $worktypes = ['view_worktype', 'edit_worktype', 'budget_worktype', 'time_worktype', 'delete_worktype', 'create_worktype'];
+            $worktypesTeam = ['view_worktype', 'create_worktype', 'edit_teamlead_worktype', 'budget_teamlead_worktype', 'time_teamlead_worktype'];
             $projects = ['view_project', 'create_project', 'edit_project', 'budget_project', 'time_project', 'delete_project', 'permissions_project', 'comments_project', 'details_project'];
             $projectsTeam = ['view_teamlead_project', 'edit_teamlead_project', 'budget_teamlead_project', 'time_teamlead_project', 'permissions_teamlead_project', 'comments_teamlead_project', 'details_teamlead_project'];
             $customers = ['view_customer', 'create_customer', 'edit_customer', 'budget_customer', 'time_customer', 'delete_customer', 'permissions_customer', 'comments_customer', 'details_customer'];
@@ -78,16 +78,16 @@ abstract class AbstractVoterTest extends TestCase
             $rateOther = ['view_rate_other_timesheet', 'edit_rate_other_timesheet'];
             $teams = ['view_team', 'create_team', 'edit_team', 'delete_team'];
 
-            $roleUser = ['view_team_member', 'edit_team_activity', 'edit_team_project', 'edit_team_customer'];
+            $roleUser = ['view_team_member', 'edit_team_worktype', 'edit_team_project', 'edit_team_customer'];
             $roleTeamlead = ['view_team_member', 'view_rate_own_timesheet', 'view_rate_other_timesheet', 'hourly-rate_own_profile'];
             $roleAdmin = ['view_team_member', 'hourly-rate_own_profile', 'edit_exported_timesheet'];
             $roleSuperAdmin = ['view_team_member', 'hourly-rate_own_profile', 'hourly-rate_other_profile', 'roles_own_profile', 'system_information', 'system_configuration', 'plugins', 'edit_exported_timesheet'];
 
             $permissions = [
                 'ROLE_USER' => array_merge($timesheet, $profile, $roleUser),
-                'ROLE_TEAMLEAD' => array_merge($invoice, $timesheet, $timesheetOthers, $profile, $roleTeamlead, $activitiesTeam, $projectsTeam, $customersTeam),
-                'ROLE_ADMIN' => array_merge($activities, $projects, $customers, $invoice, $invoiceTemplate, $timesheet, $timesheetOthers, $profile, $rate, $rateOther, $roleAdmin, $teams),
-                'ROLE_SUPER_ADMIN' => array_merge($activities, $projects, $customers, $invoice, $invoiceTemplate, $timesheet, $timesheetOthers, $profile, $profileOther, $user, $rate, $rateOther, $roleSuperAdmin, $teams),
+                'ROLE_TEAMLEAD' => array_merge($invoice, $timesheet, $timesheetOthers, $profile, $roleTeamlead, $worktypesTeam, $projectsTeam, $customersTeam),
+                'ROLE_ADMIN' => array_merge($worktypes, $projects, $customers, $invoice, $invoiceTemplate, $timesheet, $timesheetOthers, $profile, $rate, $rateOther, $roleAdmin, $teams),
+                'ROLE_SUPER_ADMIN' => array_merge($worktypes, $projects, $customers, $invoice, $invoiceTemplate, $timesheet, $timesheetOthers, $profile, $profileOther, $user, $rate, $rateOther, $roleSuperAdmin, $teams),
             ];
         }
 

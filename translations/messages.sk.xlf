@@ -131,8 +131,8 @@
         <source>projects</source>
         <target>Projekty</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Činnosti</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -225,8 +225,8 @@
         <source>timeBudget</source>
         <target>Časový rozpočet</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Činnosti</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -633,8 +633,8 @@
         <source>stats.userTotal</source>
         <target>Počet používateľov</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Počet aktivít</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -812,14 +812,14 @@
         <target>Vytvorené %date% - %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Máte %count% aktívny záznam | Máte %count% aktívnych záznamov</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Reštartujte poslednú zaznamenanú aktivitu | Reštartujte jednu z vašich %count% posledných aktivít</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1261,8 +1261,8 @@
         <source>manual_bookings.duration_help</source>
         <target state="translated">Doba trvania môže byť buď pozitívna (zvýšenie času), alebo negatívna (zníženie času).</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Pokiaľ si nevyberiete projekt, táto aktivita sa stane globálna a dá sa ju kombinovať s akýmkoľvek projektom. Pokiaľ projekt vyberiete, je možné túto aktivitu použiť iba s týmto projektom. Toto nastavenie nie je možné zmeniť neskôr.</target>
       </trans-unit>
       <trans-unit id="KH2hgil" resname="account_number">
@@ -1285,8 +1285,8 @@
         <source>mark_as_open</source>
         <target state="translated">Označiť ako otvorené</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Pokiaľ je toto nastavenie vypnuté, časy je možné zaznamenávať iba u činností špecifických pre projekt.</target>
       </trans-unit>
       <trans-unit id="3WHV.yf" resname="activated">
@@ -1389,8 +1389,8 @@
         <source>status.planned</source>
         <target state="translated">Naplánovaná</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Povoliť globálne aktivity</target>
       </trans-unit>
       <trans-unit id="ViUuILv" resname="includeBudgetType_month">
@@ -1433,8 +1433,8 @@
         <source>please_choose</source>
         <target state="translated">Vyberte prosím</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Bez aktivity</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

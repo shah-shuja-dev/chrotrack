@@ -9,7 +9,7 @@
 
 namespace App\Tests\Voter;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\User;
@@ -54,7 +54,7 @@ class EntityMultiRoleVoterTest extends AbstractVoterTest
 
         $result = VoterInterface::ACCESS_GRANTED;
         $allPermissions = ['budget_money', 'budget_time', 'budget_any'];
-        $allSubjects = ['activity', new Activity()];
+        $allSubjects = ['worktype', new Worktype()];
 
         foreach ($allPermissions as $permission) {
             foreach ($allSubjects as $subject) {
@@ -64,7 +64,7 @@ class EntityMultiRoleVoterTest extends AbstractVoterTest
         }
 
         $result = VoterInterface::ACCESS_DENIED;
-        yield [$user4, 'activity', 'details', $result]; // there is no details permission for activity
+        yield [$user4, 'worktype', 'details', $result]; // there is no details permission for worktype
 
         $result = VoterInterface::ACCESS_ABSTAIN;
         yield [$user0, 'team', 'view', $result];

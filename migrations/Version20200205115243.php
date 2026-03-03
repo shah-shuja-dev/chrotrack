@@ -50,21 +50,21 @@ final class Version20200205115243 extends AbstractMigration
         $projectRates->addUniqueIndex(['user_id', 'project_id'], 'UNIQ_41535D55A76ED395166D1F9C');
         $projectRates->setPrimaryKey(['id']);
 
-        $activityRates = $schema->createTable('chrotrack_activities_rates');
-        $activityRates->addColumn('id', 'integer', ['autoincrement' => true, 'notnull' => true]);
-        $activityRates->addColumn('user_id', 'integer', ['length' => 11, 'notnull' => false]);
-        $activityRates->addColumn('activity_id', 'integer', ['length' => 11, 'notnull' => false]);
-        $activityRates->addColumn('rate', 'float', ['notnull' => true]);
-        $activityRates->addColumn('fixed', 'boolean', ['notnull' => true]);
-        $activityRates->addForeignKeyConstraint('chrotrack_users', ['user_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_4A7F11BEA76ED395');
-        $activityRates->addForeignKeyConstraint('chrotrack_activities', ['activity_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_4A7F11BE81C06096');
-        $activityRates->addUniqueIndex(['user_id', 'activity_id'], 'UNIQ_4A7F11BEA76ED39581C06096');
-        $activityRates->setPrimaryKey(['id']);
+        $worktypeRates = $schema->createTable('chrotrack_worktypes_rates');
+        $worktypeRates->addColumn('id', 'integer', ['autoincrement' => true, 'notnull' => true]);
+        $worktypeRates->addColumn('user_id', 'integer', ['length' => 11, 'notnull' => false]);
+        $worktypeRates->addColumn('worktype_id', 'integer', ['length' => 11, 'notnull' => false]);
+        $worktypeRates->addColumn('rate', 'float', ['notnull' => true]);
+        $worktypeRates->addColumn('fixed', 'boolean', ['notnull' => true]);
+        $worktypeRates->addForeignKeyConstraint('chrotrack_users', ['user_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_4A7F11BEA76ED395');
+        $worktypeRates->addForeignKeyConstraint('chrotrack_worktypes', ['worktype_id'], ['id'], ['onDelete' => 'CASCADE'], 'FK_4A7F11BE81C06096');
+        $worktypeRates->addUniqueIndex(['user_id', 'worktype_id'], 'UNIQ_4A7F11BEA76ED39581C06096');
+        $worktypeRates->setPrimaryKey(['id']);
     }
 
     public function down(Schema $schema): void
     {
-        $schema->dropTable('chrotrack_activities_rates');
+        $schema->dropTable('chrotrack_worktypes_rates');
         $schema->dropTable('chrotrack_projects_rates');
         $schema->dropTable('chrotrack_customers_rates');
     }

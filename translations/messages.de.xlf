@@ -213,8 +213,8 @@
         <source>projects</source>
         <target>Projekte</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Tätigkeiten</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -355,8 +355,8 @@
         <source>timeBudget</source>
         <target>Zeit-Budget</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Tätigkeit</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -1040,8 +1040,8 @@
         <source>stats.userTotal</source>
         <target>Anzahl Benutzer</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Anzahl Tätigkeiten</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -1314,13 +1314,13 @@
         <source>type</source>
         <target>Typ</target>
       </trans-unit>
-      <!-- Navbar - recent entries and activities -->
+      <!-- Navbar - recent entries and worktypes -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Ihre aktiven Zeitmessungen</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">Eine Ihrer letzten Tätigkeiten neu starten</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1372,16 +1372,16 @@
         <source>globalsOnly</source>
         <target>Nur globale</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target>Globale Tätigkeiten erlauben</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target>Falls die Einstellung aus ist, können Zeiten nur mit projektspezifischen Tätigkeiten erfasst werden.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target>Wenn Sie kein Projekt auswählen wird diese Tätigkeit global und kann mit jedem Projekt kombinierbar ist. Wenn Sie ein Projekt auswählen, kann die Tätigkeit nur mit diesem verwendet werden. Die Einstellung kann nachträglich nicht mehr geändert werden.</target>
       </trans-unit>
       <trans-unit id="8BPmHPa" resname="batch_meta_fields">
@@ -1517,8 +1517,8 @@
         <source>extended_settings</source>
         <target>Erweiterte Einstellungen</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target>Ohne Tätigkeit</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

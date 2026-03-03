@@ -9,7 +9,7 @@
 
 namespace App\Repository;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\ProjectComment;
 use App\Entity\ProjectMeta;
@@ -251,9 +251,9 @@ class ProjectRepository extends EntityRepository
                 ->setParameter('customer', $query->getCustomerIds());
         }
 
-        if ($query->getGlobalActivities() !== null) {
-            $qb->andWhere($qb->expr()->eq('p.globalActivities', ':globalActivities'))
-                ->setParameter('globalActivities', $query->getGlobalActivities(), Types::BOOLEAN);
+        if ($query->getGlobalWorktypes() !== null) {
+            $qb->andWhere($qb->expr()->eq('p.globalWorktypes', ':globalWorktypes'))
+                ->setParameter('globalWorktypes', $query->getGlobalWorktypes(), Types::BOOLEAN);
         }
 
         // this is far from being perfect, possible enhancements:
@@ -400,7 +400,7 @@ class ProjectRepository extends EntityRepository
 
                 $qb = $em->createQueryBuilder();
                 $qb
-                    ->update(Activity::class, 'a')
+                    ->update(Worktype::class, 'a')
                     ->set('a.project', ':replace')
                     ->where('a.project = :delete')
                     ->setParameter('delete', $delete)

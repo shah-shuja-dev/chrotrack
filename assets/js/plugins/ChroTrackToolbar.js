@@ -60,7 +60,7 @@ export default class ChroTrackToolbar extends ChroTrackPlugin {
                         break;
 
                     case 'project':
-                        if (document.querySelector(formSelector + ' select#activity') !== null) {
+                        if (document.querySelector(formSelector + ' select#worktype') !== null) {
                             reload = false;
                         }
                         break;

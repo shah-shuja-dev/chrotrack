@@ -152,10 +152,10 @@ services:
         factory:   ['@doctrine.orm.entity_manager', getRepository]
         arguments: ['App\Entity\Team']
 
-    App\Repository\ActivityRepository:
-        class:     App\Repository\ActivityRepository
+    App\Repository\WorktypeRepository:
+        class:     App\Repository\WorktypeRepository
         factory:   ['@doctrine.orm.entity_manager', getRepository]
-        arguments: ['App\Entity\Activity']
+        arguments: ['App\Entity\Worktype']
 
     App\Repository\ProjectRepository:
         class:     App\Repository\ProjectRepository
@@ -201,10 +201,10 @@ services:
         factory:   ['@doctrine.orm.entity_manager', getRepository]
         arguments: ['App\Entity\CustomerRate']
 
-    App\Repository\ActivityRateRepository:
-        class:     App\Repository\ActivityRateRepository
+    App\Repository\WorktypeRateRepository:
+        class:     App\Repository\WorktypeRateRepository
         factory:   ['@doctrine.orm.entity_manager', getRepository]
-        arguments: ['App\Entity\ActivityRate']
+        arguments: ['App\Entity\WorktypeRate']
 
     App\Repository\ProjectRateRepository:
         class:     App\Repository\ProjectRateRepository

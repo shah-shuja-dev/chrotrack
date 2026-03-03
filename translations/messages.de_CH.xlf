@@ -101,8 +101,8 @@
         <source>timesheet.start</source>
         <target>Neue Zeitmessung starten</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">Eine Ihrer letzten Tätigkeiten neu starten</target>
       </trans-unit>
       <trans-unit id="OxdYMR3" resname="active.entries">
@@ -301,8 +301,8 @@
         <source>stats.projectTotal</source>
         <target>Anzahl Projekte</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Anzahl Tätigkeiten</target>
       </trans-unit>
       <trans-unit id="t5eIWp8" resname="stats.userTotal">
@@ -733,8 +733,8 @@
         <source>project</source>
         <target>Projekt</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Tätigkeit</target>
       </trans-unit>
       <trans-unit id="qbD0dHa" resname="timeBudget">
@@ -817,8 +817,8 @@
         <source>users</source>
         <target>Benutzer</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Tätigkeiten</target>
       </trans-unit>
       <trans-unit id="JXfA9Ve" resname="projects">

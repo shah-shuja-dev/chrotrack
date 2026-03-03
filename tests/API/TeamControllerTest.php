@@ -584,7 +584,7 @@ class TeamControllerTest extends APIControllerBaseTest
         $this->assertBadRequest($client, '/api/teams/' . $result['id'] . '/projects/1', 'DELETE');
     }
 
-    public function testPostActivityAction(): void
+    public function testPostWorktypeAction(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
@@ -596,18 +596,18 @@ class TeamControllerTest extends APIControllerBaseTest
         $this->request($client, '/api/teams', 'POST', [], json_encode($data));
         $this->assertTrue($client->getResponse()->isSuccessful());
         $result = json_decode($client->getResponse()->getContent(), true);
-        self::assertCount(0, $result['activities']);
-        $this->request($client, '/api/teams/' . $result['id'] . '/activities/1', 'POST');
+        self::assertCount(0, $result['worktypes']);
+        $this->request($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'POST');
         $this->assertTrue($client->getResponse()->isSuccessful());
 
         $result = json_decode($client->getResponse()->getContent(), true);
         $this->assertIsArray($result);
         self::assertApiResponseTypeStructure('TeamEntity', $result);
-        self::assertCount(1, $result['activities']);
-        self::assertEquals(1, $result['activities'][0]['id']);
+        self::assertCount(1, $result['worktypes']);
+        self::assertEquals(1, $result['worktypes'][0]['id']);
     }
 
-    public function testPostActivityActionErrors(): void
+    public function testPostWorktypeActionErrors(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
@@ -622,22 +622,22 @@ class TeamControllerTest extends APIControllerBaseTest
         $result = json_decode($client->getResponse()->getContent(), true);
 
         //  team not found
-        $this->assertEntityNotFoundForPost($client, '/api/teams/999/activities/999');
+        $this->assertEntityNotFoundForPost($client, '/api/teams/999/worktypes/999');
 
-        //  activity not found
-        $this->assertEntityNotFoundForPost($client, '/api/teams/' . $result['id'] . '/activities/999');
+        //  worktype not found
+        $this->assertEntityNotFoundForPost($client, '/api/teams/' . $result['id'] . '/worktypes/999');
 
-        // add activity
-        $this->request($client, '/api/teams/' . $result['id'] . '/activities/1', 'POST');
+        // add worktype
+        $this->request($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'POST');
         $this->assertTrue($client->getResponse()->isSuccessful());
         $result = json_decode($client->getResponse()->getContent(), true);
-        self::assertCount(1, $result['activities']);
+        self::assertCount(1, $result['worktypes']);
 
-        // cannot add existing activity
-        $this->assertBadRequest($client, '/api/teams/' . $result['id'] . '/activities/1', 'POST');
+        // cannot add existing worktype
+        $this->assertBadRequest($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'POST');
     }
 
-    public function testDeleteActivityAction(): void
+    public function testDeleteWorktypeAction(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
@@ -652,24 +652,24 @@ class TeamControllerTest extends APIControllerBaseTest
         $this->request($client, '/api/teams', 'POST', [], json_encode($data));
         $this->assertTrue($client->getResponse()->isSuccessful());
         $result = json_decode($client->getResponse()->getContent(), true);
-        self::assertCount(0, $result['activities']);
+        self::assertCount(0, $result['worktypes']);
 
-        // add activity
-        $this->request($client, '/api/teams/' . $result['id'] . '/activities/1', 'POST');
+        // add worktype
+        $this->request($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'POST');
         $this->assertTrue($client->getResponse()->isSuccessful());
         $result = json_decode($client->getResponse()->getContent(), true);
-        self::assertCount(1, $result['activities']);
+        self::assertCount(1, $result['worktypes']);
 
-        $this->request($client, '/api/teams/' . $result['id'] . '/activities/1', 'DELETE');
+        $this->request($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'DELETE');
         $this->assertTrue($client->getResponse()->isSuccessful());
 
         $result = json_decode($client->getResponse()->getContent(), true);
         $this->assertIsArray($result);
         self::assertApiResponseTypeStructure('TeamEntity', $result);
-        self::assertCount(0, $result['activities']);
+        self::assertCount(0, $result['worktypes']);
     }
 
-    public function testDeleteActivityActionErrors(): void
+    public function testDeleteWorktypeActionErrors(): void
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
         $data = [
@@ -686,12 +686,12 @@ class TeamControllerTest extends APIControllerBaseTest
         $result = json_decode($client->getResponse()->getContent(), true);
 
         //  team not found
-        $this->assertNotFoundForDelete($client, '/api/teams/999/activities/9999');
+        $this->assertNotFoundForDelete($client, '/api/teams/999/worktypes/9999');
 
-        //  activity not found
-        $this->assertNotFoundForDelete($client, '/api/teams/' . $result['id'] . '/activities/9999');
+        //  worktype not found
+        $this->assertNotFoundForDelete($client, '/api/teams/' . $result['id'] . '/worktypes/9999');
 
-        // cannot remove activity
-        $this->assertBadRequest($client, '/api/teams/' . $result['id'] . '/activities/1', 'DELETE');
+        // cannot remove worktype
+        $this->assertBadRequest($client, '/api/teams/' . $result['id'] . '/worktypes/1', 'DELETE');
     }
 }

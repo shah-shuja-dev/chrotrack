@@ -123,8 +123,8 @@
         <source>projects</source>
         <target>Proyectos</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Actividades</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -213,8 +213,8 @@
         <source>timeBudget</source>
         <target>Bolsa de horas</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Actividad</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -590,8 +590,8 @@
         <source>stats.userTotal</source>
         <target>Usuarios</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Actividades</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -773,14 +773,14 @@
         <target>Creado el %date% con %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Los cálculos de su tiempo activo</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Retome una de sus últimas actividades</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1198,8 +1198,8 @@
         <source>about.title</source>
         <target state="translated">Acerca de ChroTrack</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Permitir actividades globales</target>
       </trans-unit>
       <trans-unit id="o0hsx2H" resname="mark_as_open">
@@ -1246,8 +1246,8 @@
         <source>team.configure_teamlead.help</source>
         <target state="translated">Los usuarios seleccionados o resaltados son líderes de equipo.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Si no selecciona un proyecto, esta actividad se convierte en global y se puede combinar con cualquier proyecto. Si selecciona un proyecto, la actividad solo se puede utilizar con ese proyecto. El ajuste no se puede cambiar después.</target>
       </trans-unit>
       <trans-unit id="GxuKjNb" resname="help.invoiceTemplate_customer">
@@ -1394,8 +1394,8 @@
         <source>invoice_form.title</source>
         <target state="translated">Crear una factura</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Si el ajuste está desactivado, sólo se pueden registrar tiempos con actividades específicas del proyecto.</target>
       </trans-unit>
       <trans-unit id="5NugIxO" resname="includeWithBudget">
@@ -1434,8 +1434,8 @@
         <source>extended_settings</source>
         <target state="translated">Configuración ampliada</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Sin actividad</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

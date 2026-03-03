@@ -67,8 +67,8 @@ final class Version20230126002049 extends AbstractMigration
         if (!$timesheet->hasIndex('IDX_TIMESHEET_TICKTAC')) {
             $timesheet->addIndex(['end_time', 'user', 'start_time'], 'IDX_TIMESHEET_TICKTAC');
         }
-        if (!$timesheet->hasIndex('IDX_TIMESHEET_RECENT_ACTIVITIES')) {
-            $timesheet->addIndex(['user', 'project_id', 'activity_id'], 'IDX_TIMESHEET_RECENT_ACTIVITIES');
+        if (!$timesheet->hasIndex('IDX_TIMESHEET_RECENT_WORKTYPES')) {
+            $timesheet->addIndex(['user', 'project_id', 'worktype_id'], 'IDX_TIMESHEET_RECENT_WORKTYPES');
         }
         if (!$timesheet->hasIndex('IDX_TIMESHEET_RESULT_STATS')) {
             $timesheet->addIndex(['user', 'id', 'duration'], 'IDX_TIMESHEET_RESULT_STATS');
@@ -113,8 +113,8 @@ final class Version20230126002049 extends AbstractMigration
         if ($timesheet->hasIndex('IDX_TIMESHEET_TICKTAC')) {
             $timesheet->dropIndex('IDX_TIMESHEET_TICKTAC');
         }
-        if ($timesheet->hasIndex('IDX_TIMESHEET_RECENT_ACTIVITIES')) {
-            $timesheet->dropIndex('IDX_TIMESHEET_RECENT_ACTIVITIES');
+        if ($timesheet->hasIndex('IDX_TIMESHEET_RECENT_WORKTYPES')) {
+            $timesheet->dropIndex('IDX_TIMESHEET_RECENT_WORKTYPES');
         }
         if ($timesheet->hasIndex('IDX_TIMESHEET_RESULT_STATS')) {
             $timesheet->dropIndex('IDX_TIMESHEET_RESULT_STATS');

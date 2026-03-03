@@ -9,7 +9,7 @@
 
 namespace App\Form\MultiUpdate;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\EntityWithMetaFields;
 use App\Entity\MetaTableTypeInterface;
@@ -35,7 +35,7 @@ final class TimesheetMultiUpdateDTO extends MultiUpdateTableDTO implements Entit
     private bool $recalculateRates = false;
     private ?Customer $customer = null;
     private ?Project $project = null;
-    private ?Activity $activity = null;
+    private ?Worktype $worktype = null;
     private ?User $user = null;
     private ?bool $exported = null;
     private ?bool $billable = null;
@@ -75,14 +75,14 @@ final class TimesheetMultiUpdateDTO extends MultiUpdateTableDTO implements Entit
         $this->project = $project;
     }
 
-    public function getActivity(): ?Activity
+    public function getWorktype(): ?Worktype
     {
-        return $this->activity;
+        return $this->worktype;
     }
 
-    public function setActivity(Activity $activity): void
+    public function setWorktype(Worktype $worktype): void
     {
-        $this->activity = $activity;
+        $this->worktype = $worktype;
     }
 
     /**

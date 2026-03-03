@@ -9,16 +9,16 @@
 
 namespace App\Tests\Controller;
 
-use App\Entity\Activity;
-use App\Entity\ActivityMeta;
-use App\Entity\ActivityRate;
+use App\Entity\Worktype;
+use App\Entity\WorktypeMeta;
+use App\Entity\WorktypeRate;
 use App\Entity\Project;
 use App\Entity\ProjectMeta;
 use App\Entity\ProjectRate;
 use App\Entity\Team;
 use App\Entity\Timesheet;
 use App\Entity\User;
-use App\Tests\DataFixtures\ActivityFixtures;
+use App\Tests\DataFixtures\WorktypeFixtures;
 use App\Tests\DataFixtures\ProjectFixtures;
 use App\Tests\DataFixtures\TeamFixtures;
 use App\Tests\DataFixtures\TimesheetFixtures;
@@ -156,7 +156,7 @@ class ProjectControllerTest extends ControllerBaseTest
         $this->importFixture($fixture);
 
         $project = $em->getRepository(Project::class)->find(1);
-        $fixture = new ActivityFixtures();
+        $fixture = new WorktypeFixtures();
         $fixture->setAmount(6); // to trigger a second page
         $fixture->setProjects([$project]);
         $this->importFixture($fixture);
@@ -171,7 +171,7 @@ class ProjectControllerTest extends ControllerBaseTest
 
         $node = $client->getCrawler()->filter('div.card#project_details_box');
         self::assertEquals(1, $node->count());
-        $node = $client->getCrawler()->filter('div.card#activity_list_box');
+        $node = $client->getCrawler()->filter('div.card#worktype_list_box');
         self::assertEquals(1, $node->count());
         $node = $client->getCrawler()->filter('div.card#time_budget_box');
         self::assertEquals(1, $node->count());
@@ -228,13 +228,13 @@ class ProjectControllerTest extends ControllerBaseTest
         $rate->setProject($project);
         $rate->setRate(123.45);
         $em->persist($rate);
-        $activity = new Activity();
-        $activity->setName('blub');
-        $activity->setProject($project);
-        $activity->setMetaField((new ActivityMeta())->setName('blub')->setValue('blab'));
-        $em->persist($activity);
-        $rate = new ActivityRate();
-        $rate->setActivity($activity);
+        $worktype = new Worktype();
+        $worktype->setName('blub');
+        $worktype->setProject($project);
+        $worktype->setMetaField((new WorktypeMeta())->setName('blub')->setValue('blab'));
+        $em->persist($worktype);
+        $rate = new WorktypeRate();
+        $rate->setWorktype($worktype);
         $rate->setRate(123.45);
         $em->persist($rate);
         $em->flush();
@@ -260,11 +260,11 @@ class ProjectControllerTest extends ControllerBaseTest
         $project->setMetaField((new ProjectMeta())->setName('foo')->setValue('bar'));
         $project->setEnd(new \DateTime());
         $em->persist($project);
-        $activity = new Activity();
-        $activity->setName('blub');
-        $activity->setProject($project);
-        $activity->setMetaField((new ActivityMeta())->setName('blub')->setValue('blab'));
-        $em->persist($activity);
+        $worktype = new Worktype();
+        $worktype->setName('blub');
+        $worktype->setProject($project);
+        $worktype->setMetaField((new WorktypeMeta())->setName('blub')->setValue('blab'));
+        $em->persist($worktype);
         $em->flush();
 
         $this->assertInvalidCsrfToken($client, '/admin/project/1/duplicate/rsetdzfukgli78t6r5uedtjfzkugl', $this->createUrl('/admin/project/1/details'));
@@ -358,29 +358,29 @@ class ProjectControllerTest extends ControllerBaseTest
         self::assertEquals(1, $node->count());
     }
 
-    public function testActivitiesAction()
+    public function testWorktypesAction()
     {
         $client = $this->getClientForAuthenticatedUser(User::ROLE_ADMIN);
-        $this->assertAccessIsGranted($client, '/admin/project/1/activities/1');
-        $node = $client->getCrawler()->filter('div.card#activity_list_box .card-actions ul.pagination li');
+        $this->assertAccessIsGranted($client, '/admin/project/1/worktypes/1');
+        $node = $client->getCrawler()->filter('div.card#worktype_list_box .card-actions ul.pagination li');
         self::assertEquals(0, $node->count());
-        $node = $client->getCrawler()->filter('div.card#activity_list_box .card-actions a.modal-ajax-form.open-edit');
+        $node = $client->getCrawler()->filter('div.card#worktype_list_box .card-actions a.modal-ajax-form.open-edit');
         self::assertEquals(1, $node->count());
 
         /** @var EntityManager $em */
         $em = $this->getEntityManager();
         $project = $em->getRepository(Project::class)->find(1);
-        $fixture = new ActivityFixtures();
-        $fixture->setAmount(9); // to trigger a second page (every third activity is hidden)
+        $fixture = new WorktypeFixtures();
+        $fixture->setAmount(9); // to trigger a second page (every third worktype is hidden)
         $fixture->setProjects([$project]);
         $this->importFixture($fixture);
 
-        $this->assertAccessIsGranted($client, '/admin/project/1/activities/1');
+        $this->assertAccessIsGranted($client, '/admin/project/1/worktypes/1');
 
-        $node = $client->getCrawler()->filter('div.card#activity_list_box .card-footer ul.pagination li');
+        $node = $client->getCrawler()->filter('div.card#worktype_list_box .card-footer ul.pagination li');
         self::assertEquals(4, $node->count());
 
-        $node = $client->getCrawler()->filter('div.card#activity_list_box .card-body table tbody tr');
+        $node = $client->getCrawler()->filter('div.card#worktype_list_box .card-body table tbody tr');
         self::assertEquals(5, $node->count());
     }
 
@@ -505,7 +505,7 @@ class ProjectControllerTest extends ControllerBaseTest
 
         /** @var Timesheet $entry */
         foreach ($timesheets as $entry) {
-            $this->assertEquals(1, $entry->getActivity()->getId());
+            $this->assertEquals(1, $entry->getWorktype()->getId());
         }
 
         $this->request($client, '/admin/project/1/delete');

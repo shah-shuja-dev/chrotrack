@@ -22,9 +22,9 @@
         <source>team.project_visibility_inherited</source>
         <target>The project has limited access, because team permissions are set for the customer.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
-        <target>The activity has limited access, because team permissions are set for the project and/or customer.</target>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
+        <target>The worktype has limited access, because team permissions are set for the project and/or customer.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">
         <source>team.create_default</source>

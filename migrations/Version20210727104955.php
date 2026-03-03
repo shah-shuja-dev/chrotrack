@@ -28,8 +28,8 @@ final class Version20210727104955 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $activitiesMeta = $schema->getTable('chrotrack_activities_meta');
-        $activitiesMeta->getColumn('value')->setLength(65535)->setType(Type::getType(Types::TEXT));
+        $worktypesMeta = $schema->getTable('chrotrack_worktypes_meta');
+        $worktypesMeta->getColumn('value')->setLength(65535)->setType(Type::getType(Types::TEXT));
 
         $customersMeta = $schema->getTable('chrotrack_customers_meta');
         $customersMeta->getColumn('value')->setLength(65535)->setType(Type::getType(Types::TEXT));
@@ -43,8 +43,8 @@ final class Version20210727104955 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $activitiesMeta = $schema->getTable('chrotrack_activities_meta');
-        $activitiesMeta->getColumn('value')->setLength(255)->setType(Type::getType(Types::STRING));
+        $worktypesMeta = $schema->getTable('chrotrack_worktypes_meta');
+        $worktypesMeta->getColumn('value')->setLength(255)->setType(Type::getType(Types::STRING));
 
         $customersMeta = $schema->getTable('chrotrack_customers_meta');
         $customersMeta->getColumn('value')->setLength(255)->setType(Type::getType(Types::STRING));

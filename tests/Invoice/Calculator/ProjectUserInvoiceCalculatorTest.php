@@ -9,7 +9,7 @@
 
 namespace App\Tests\Invoice\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
@@ -63,7 +63,7 @@ class ProjectUserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity((new Activity())->setName('sdsd'))
+            ->setWorktype((new Worktype())->setName('sdsd'))
             ->setProject($project1);
 
         $timesheet2 = new Timesheet();
@@ -73,7 +73,7 @@ class ProjectUserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(84.75)
             ->setUser($user1)
-            ->setActivity((new Activity())->setName('bar'))
+            ->setWorktype((new Worktype())->setName('bar'))
             ->setProject($project2);
 
         $timesheet3 = new Timesheet();
@@ -83,7 +83,7 @@ class ProjectUserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(1800)
             ->setRate(111.11)
             ->setUser($user1)
-            ->setActivity((new Activity())->setName('foo'))
+            ->setWorktype((new Worktype())->setName('foo'))
             ->setProject($project1);
 
         $timesheet4 = new Timesheet();
@@ -93,7 +93,7 @@ class ProjectUserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(1947.99)
             ->setUser($user1)
-            ->setActivity((new Activity())->setName('blub'))
+            ->setWorktype((new Worktype())->setName('blub'))
             ->setProject($project2);
 
         $timesheet5 = new Timesheet();
@@ -103,7 +103,7 @@ class ProjectUserInvoiceCalculatorTest extends AbstractCalculatorTest
             ->setDuration(400)
             ->setRate(84)
             ->setUser($user2)
-            ->setActivity(new Activity())
+            ->setWorktype(new Worktype())
             ->setProject($project3);
 
         $entries = [$timesheet, $timesheet2, $timesheet3, $timesheet4, $timesheet5];

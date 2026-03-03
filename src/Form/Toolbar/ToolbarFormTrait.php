@@ -9,10 +9,10 @@
 
 namespace App\Form\Toolbar;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
-use App\Form\Type\ActivityType;
+use App\Form\Type\WorktypeType;
 use App\Form\Type\BillableSearchType;
 use App\Form\Type\CustomerType;
 use App\Form\Type\DateRangeType;
@@ -24,10 +24,10 @@ use App\Form\Type\TeamType;
 use App\Form\Type\UserRoleType;
 use App\Form\Type\UserType;
 use App\Form\Type\VisibilityType;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\CustomerRepository;
 use App\Repository\ProjectRepository;
-use App\Repository\Query\ActivityFormTypeQuery;
+use App\Repository\Query\WorktypeFormTypeQuery;
 use App\Repository\Query\BaseQuery;
 use App\Repository\Query\CustomerFormTypeQuery;
 use App\Repository\Query\ProjectFormTypeQuery;
@@ -163,12 +163,12 @@ trait ToolbarFormTrait
         $builder->add('daterange', DateRangeType::class, $params);
     }
 
-    protected function addProjectMultiChoice(FormBuilderInterface $builder, array $options = [], bool $multiCustomer = false, bool $multiActivity = false): void
+    protected function addProjectMultiChoice(FormBuilderInterface $builder, array $options = [], bool $multiCustomer = false, bool $multiWorktype = false): void
     {
-        $this->addProjectSelect($builder, $options, true, $multiCustomer, $multiActivity);
+        $this->addProjectSelect($builder, $options, true, $multiCustomer, $multiWorktype);
     }
 
-    private function addProjectSelect(FormBuilderInterface $builder, array $options, bool $multiProject, bool $multiCustomer, bool $multiActivity): void
+    private function addProjectSelect(FormBuilderInterface $builder, array $options, bool $multiProject, bool $multiCustomer, bool $multiWorktype): void
     {
         $name = 'project';
         if ($multiProject) {
@@ -187,14 +187,14 @@ trait ToolbarFormTrait
 
         $builder->addEventListener(
             FormEvents::PRE_SUBMIT,
-            function (FormEvent $event) use ($builder, $options, $name, $multiCustomer, $multiProject, $multiActivity) {
+            function (FormEvent $event) use ($builder, $options, $name, $multiCustomer, $multiProject, $multiWorktype) {
                 /** @var array<string, mixed> $data */
                 $data = $event->getData();
                 $event->getForm()->add($name, ProjectType::class, array_merge([
                     'multiple' => $multiProject,
                     'required' => false,
-                    'activity_enabled' => $multiProject ? 'projects[]' : 'project',
-                    'activity_select' => $multiActivity ? 'activities' : 'activity',
+                    'worktype_enabled' => $multiProject ? 'projects[]' : 'project',
+                    'worktype_select' => $multiWorktype ? 'worktypes' : 'worktype',
                     'query_builder' => function (ProjectRepository $repo) use ($builder, $data, $options, $multiCustomer, $multiProject) {
                         $query = new ProjectFormTypeQuery();
                         $query->setUser($builder->getOption('user'));
@@ -234,54 +234,54 @@ trait ToolbarFormTrait
         );
     }
 
-    protected function addActivityMultiChoice(FormBuilderInterface $builder, array $options = [], bool $multiProject = false): void
+    protected function addWorktypeMultiChoice(FormBuilderInterface $builder, array $options = [], bool $multiProject = false): void
     {
-        $this->addActivitySelect($builder, $options, true, $multiProject);
+        $this->addWorktypeSelect($builder, $options, true, $multiProject);
     }
 
-    private function addActivitySelect(FormBuilderInterface $builder, array $options = [], bool $multiActivity = false, bool $multiProject = false, bool $autoFill = true): void
+    private function addWorktypeSelect(FormBuilderInterface $builder, array $options = [], bool $multiWorktype = false, bool $multiProject = false, bool $autoFill = true): void
     {
-        $name = $multiActivity ? 'activities' : 'activity';
+        $name = $multiWorktype ? 'worktypes' : 'worktype';
 
-        $activityOptions = [
+        $worktypeOptions = [
             'required' => false,
             'documentation' => [
                 'type' => 'array',
-                'items' => ['type' => 'integer', 'description' => 'Activity ID'],
-                'description' => 'Array of activity IDs',
+                'items' => ['type' => 'integer', 'description' => 'Worktype ID'],
+                'description' => 'Array of worktype IDs',
             ],
-            'multiple' => $multiActivity,
+            'multiple' => $multiWorktype,
         ];
 
         if (!$autoFill) {
-            $activityOptions['attr'] = [
+            $worktypeOptions['attr'] = [
                 'data-autoselect' => 'false'
             ];
         }
 
         // just a fake field for having this field at the right position in the frontend
-        $builder->add($name, ActivityType::class, array_merge($activityOptions, [
+        $builder->add($name, WorktypeType::class, array_merge($worktypeOptions, [
             'choices' => [],
         ]));
 
         $builder->addEventListener(
             FormEvents::PRE_SUBMIT,
-            function (FormEvent $event) use ($name, $multiProject, $activityOptions) {
+            function (FormEvent $event) use ($name, $multiProject, $worktypeOptions) {
                 /** @var array<string, mixed> $data */
                 $data = $event->getData();
-                $event->getForm()->add($name, ActivityType::class, array_merge($activityOptions, [
-                    'query_builder' => function (ActivityRepository $repo) use ($name, $data, $multiProject) {
-                        $query = new ActivityFormTypeQuery();
+                $event->getForm()->add($name, WorktypeType::class, array_merge($worktypeOptions, [
+                    'query_builder' => function (WorktypeRepository $repo) use ($name, $data, $multiProject) {
+                        $query = new WorktypeFormTypeQuery();
 
                         if (\array_key_exists($name, $data) && $data[$name] !== null && $data[$name] !== '') {
-                            // we need to pre-fetch the activities to see if they are global, see ActivityFormTypeQuery::isGlobalsOnly()
-                            $activities = \is_array($data[$name]) ? $data[$name] : [$data[$name]];
-                            foreach ($activities as $activity) {
-                                $activity = \is_string($activity) ? (int) $activity : $activity;
-                                if (!\is_int($activity) && !($activity instanceof Activity)) {
-                                    throw new \Exception('Need an activity object or an ID for activity select');
+                            // we need to pre-fetch the worktypes to see if they are global, see WorktypeFormTypeQuery::isGlobalsOnly()
+                            $worktypes = \is_array($data[$name]) ? $data[$name] : [$data[$name]];
+                            foreach ($worktypes as $worktype) {
+                                $worktype = \is_string($worktype) ? (int) $worktype : $worktype;
+                                if (!\is_int($worktype) && !($worktype instanceof Worktype)) {
+                                    throw new \Exception('Need an worktype object or an ID for worktype select');
                                 }
-                                $query->addActivity($activity);
+                                $query->addWorktype($worktype);
                             }
                         }
 
@@ -291,7 +291,7 @@ trait ToolbarFormTrait
                             foreach ($projects as $project) {
                                 $project = \is_string($project) ? (int) $project : $project;
                                 if (!\is_int($project) && !($project instanceof Project)) {
-                                    throw new \Exception('Need a project object or an ID for activity select');
+                                    throw new \Exception('Need a project object or an ID for worktype select');
                                 }
                                 $query->addProject($project);
                             }

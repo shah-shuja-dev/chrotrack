@@ -143,8 +143,8 @@
         <source>timeBudget</source>
         <target>Tíðarætlan</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Virksemi</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -487,8 +487,8 @@
         <source>active.entries</source>
         <target>Títt virkna tíðaryvirlit</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Endurbyrja títt síðst virkna virksemi</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -651,12 +651,12 @@
         <source>globalsOnly</source>
         <target>Einans heiltøk</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Virksemi</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Virksemi</target>
       </trans-unit>
       <trans-unit id="ypVQO7o" resname="menu.reporting">
@@ -995,8 +995,8 @@
         <source>invoiceText</source>
         <target state="translated">Tekstur á rokning</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Loyv heiltøk virksemi</target>
       </trans-unit>
     </body>

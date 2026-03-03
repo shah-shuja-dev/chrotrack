@@ -23,7 +23,7 @@ trait BudgetTrait
     #[Assert\Range(min: 0.00, max: 900000000000.00)]
     #[Assert\NotNull]
     #[Serializer\Expose]
-    #[Serializer\Groups(['Activity_Entity', 'Project_Entity', 'Customer_Entity'])]
+    #[Serializer\Groups(['Worktype_Entity', 'Project_Entity', 'Customer_Entity'])]
     #[Exporter\Expose(label: 'budget', type: 'float')]
     private float $budget = 0.00;
     /**
@@ -33,7 +33,7 @@ trait BudgetTrait
     #[Assert\Range(min: 0, max: 2145600000)]
     #[Assert\NotNull]
     #[Serializer\Expose]
-    #[Serializer\Groups(['Activity_Entity', 'Project_Entity', 'Customer_Entity'])]
+    #[Serializer\Groups(['Worktype_Entity', 'Project_Entity', 'Customer_Entity'])]
     #[Exporter\Expose(label: 'timeBudget', type: 'duration')]
     private int $timeBudget = 0;
     /**
@@ -43,7 +43,7 @@ trait BudgetTrait
      */
     #[ORM\Column(name: 'budget_type', type: 'string', length: 10, nullable: true)]
     #[Serializer\Expose]
-    #[Serializer\Groups(['Activity_Entity', 'Project_Entity', 'Customer_Entity'])]
+    #[Serializer\Groups(['Worktype_Entity', 'Project_Entity', 'Customer_Entity'])]
     #[Exporter\Expose(label: 'budgetType')]
     private ?string $budgetType = null;
 

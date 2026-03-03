@@ -9,7 +9,7 @@
 
 namespace App\Repository\Loader;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -90,25 +90,25 @@ final class TimesheetLoader implements LoaderInterface
         }
 
         $qb = $em->createQueryBuilder();
-        $qb->select('PARTIAL t.{id}', 'activity')
+        $qb->select('PARTIAL t.{id}', 'worktype')
             ->from(Timesheet::class, 't')
-            ->leftJoin('t.activity', 'activity')
+            ->leftJoin('t.worktype', 'worktype')
             ->andWhere($qb->expr()->in('t.id', $ids))
             ->getQuery()
             ->execute();
 
         if ($this->fullyHydrated) {
-            $activityIds = array_filter(array_map(function (Timesheet $timesheet) {
-                return $timesheet->getActivity()?->getId();
+            $worktypeIds = array_filter(array_map(function (Timesheet $timesheet) {
+                return $timesheet->getWorktype()?->getId();
             }, $timesheets), function ($id): bool {
                 return $id !== null;
             });
 
             $qb = $em->createQueryBuilder();
             $qb->select('PARTIAL a.{id}', 'meta')
-                ->from(Activity::class, 'a')
+                ->from(Worktype::class, 'a')
                 ->leftJoin('a.meta', 'meta')
-                ->andWhere($qb->expr()->in('a.id', $activityIds))
+                ->andWhere($qb->expr()->in('a.id', $worktypeIds))
                 ->getQuery()
                 ->execute();
         }

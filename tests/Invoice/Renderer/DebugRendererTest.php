@@ -58,7 +58,7 @@ class DebugRendererTest extends TestCase
         $response = $sut->render($document, $model);
         $data = json_decode($response->getContent(), true);
 
-        $this->assertModelStructure($data['model'], \count($model->getQuery()->getProjects()), \count($model->getQuery()->getActivities()));
+        $this->assertModelStructure($data['model'], \count($model->getQuery()->getProjects()), \count($model->getQuery()->getWorktypes()));
         $rows = $data['entries'];
         $this->assertEquals($expectedRows, \count($rows));
 
@@ -75,7 +75,7 @@ class DebugRendererTest extends TestCase
         self::assertEquals('21.03.12', $data['model']['invoice.last']);
     }
 
-    protected function assertModelStructure(array $model, int $projectCounter = 0, int $activityCounter = 0)
+    protected function assertModelStructure(array $model, int $projectCounter = 0, int $worktypeCounter = 0)
     {
         $keys = [
             'invoice.due_date',
@@ -143,14 +143,14 @@ class DebugRendererTest extends TestCase
             'customer.mobile',
             'customer.meta.foo-customer',
             'customer.invoice_text',
-            'activity.id',
-            'activity.name',
-            'activity.comment',
-            'activity.meta.foo-activity',
-            'activity.budget_open',
-            'activity.budget_open_plain',
-            'activity.time_budget_open',
-            'activity.time_budget_open_plain',
+            'worktype.id',
+            'worktype.name',
+            'worktype.comment',
+            'worktype.meta.foo-worktype',
+            'worktype.budget_open',
+            'worktype.budget_open_plain',
+            'worktype.time_budget_open',
+            'worktype.time_budget_open_plain',
             'user.alias',
             'user.display',
             'user.email',
@@ -162,23 +162,23 @@ class DebugRendererTest extends TestCase
             'testFromModelHydrator',
         ];
 
-        if ($activityCounter === 1) {
+        if ($worktypeCounter === 1) {
             $keys = array_merge($keys, [
-                'query.activity.comment',
-                'query.activity.name',
+                'query.worktype.comment',
+                'query.worktype.name',
             ]);
         }
 
-        if ($activityCounter > 1) {
+        if ($worktypeCounter > 1) {
             $keys = array_merge($keys, [
-                'activity.1.budget_open',
-                'activity.1.budget_open_plain',
-                'activity.1.time_budget_open',
-                'activity.1.time_budget_open_plain',
-                'activity.1.id',
-                'activity.1.name',
-                'activity.1.comment',
-                'activity.1.meta.foo-activity',
+                'worktype.1.budget_open',
+                'worktype.1.budget_open_plain',
+                'worktype.1.time_budget_open',
+                'worktype.1.time_budget_open_plain',
+                'worktype.1.id',
+                'worktype.1.name',
+                'worktype.1.comment',
+                'worktype.1.meta.foo-worktype',
             ]);
         }
 
@@ -279,9 +279,9 @@ class DebugRendererTest extends TestCase
             'entry.user_title',
             'entry.user_preference.foo',
             'entry.user_preference.mad',
-            'entry.activity',
-            'entry.activity_id',
-            'entry.activity.meta.foo-activity',
+            'entry.worktype',
+            'entry.worktype_id',
+            'entry.worktype.meta.foo-worktype',
             'entry.project',
             'entry.project_id',
             'entry.project.meta.foo-project',

@@ -31,7 +31,7 @@ final class MarkdownExtension implements RuntimeExtensionInterface
     }
 
     /**
-     * Transforms entity and user comments (customer, project, activity ...) into HTML.
+     * Transforms entity and user comments (customer, project, worktype ...) into HTML.
      *
      * @param string|null $content
      * @param bool $fullLength
@@ -57,7 +57,7 @@ final class MarkdownExtension implements RuntimeExtensionInterface
     }
 
     /**
-     * Transforms the entities comment (customer, project, activity ...) into a one-liner.
+     * Transforms the entities comment (customer, project, worktype ...) into a one-liner.
      *
      * @param string|null $content
      * @param bool $fullLength

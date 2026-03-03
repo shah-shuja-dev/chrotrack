@@ -32,7 +32,7 @@ final class TimesheetMultiUpdateValidator extends ConstraintValidator
             return;
         }
 
-        $this->validateActivityAndProject($value, $this->context);
+        $this->validateWorktypeAndProject($value, $this->context);
 
         if (null !== $value->getFixedRate() && null !== $value->getHourlyRate()) {
             $this->context->buildViolation('Cannot set hourly rate and fixed rate at the same time.')
@@ -53,13 +53,13 @@ final class TimesheetMultiUpdateValidator extends ConstraintValidator
      * @param TimesheetMultiUpdateDTO $dto
      * @param ExecutionContextInterface $context
      */
-    protected function validateActivityAndProject(TimesheetMultiUpdateDTO $dto, ExecutionContextInterface $context): void
+    protected function validateWorktypeAndProject(TimesheetMultiUpdateDTO $dto, ExecutionContextInterface $context): void
     {
-        $activity = $dto->getActivity();
+        $worktype = $dto->getWorktype();
         $project = $dto->getProject();
 
-        // non global activity without project
-        if (null !== $activity && null !== $activity->getProject() && null === $project) {
+        // non global worktype without project
+        if (null !== $worktype && null !== $worktype->getProject() && null === $project) {
             $context->buildViolation('Missing project.')
                 ->atPath('project')
                 ->setTranslationDomain('validators')
@@ -70,32 +70,32 @@ final class TimesheetMultiUpdateValidator extends ConstraintValidator
         }
 
         // only project was chosen
-        if (null === $activity && null !== $project) {
-            $context->buildViolation('You need to choose an activity, if the project should be changed.')
-                ->atPath('activity')
+        if (null === $worktype && null !== $project) {
+            $context->buildViolation('You need to choose an worktype, if the project should be changed.')
+                ->atPath('worktype')
                 ->setTranslationDomain('validators')
-                ->setCode(TimesheetMultiUpdateConstraint::MISSING_ACTIVITY_ERROR)
+                ->setCode(TimesheetMultiUpdateConstraint::MISSING_WORKTYPE_ERROR)
                 ->addViolation();
 
             return;
         }
 
-        if (null !== $activity) {
-            if (null !== $activity->getProject() && $activity->getProject() !== $project) {
-                $context->buildViolation('Project mismatch, project specific activity and timesheet project are different.')
+        if (null !== $worktype) {
+            if (null !== $worktype->getProject() && $worktype->getProject() !== $project) {
+                $context->buildViolation('Project mismatch, project specific worktype and timesheet project are different.')
                     ->atPath('project')
                     ->setTranslationDomain('validators')
-                    ->setCode(TimesheetMultiUpdateConstraint::ACTIVITY_PROJECT_MISMATCH_ERROR)
+                    ->setCode(TimesheetMultiUpdateConstraint::WORKTYPE_PROJECT_MISMATCH_ERROR)
                     ->addViolation();
 
                 return;
             }
 
-            if (!$activity->isVisible()) {
-                $context->buildViolation('Cannot assign a disabled activity.')
-                    ->atPath('activity')
+            if (!$worktype->isVisible()) {
+                $context->buildViolation('Cannot assign a disabled worktype.')
+                    ->atPath('worktype')
                     ->setTranslationDomain('validators')
-                    ->setCode(TimesheetMultiUpdateConstraint::DISABLED_ACTIVITY_ERROR)
+                    ->setCode(TimesheetMultiUpdateConstraint::DISABLED_WORKTYPE_ERROR)
                     ->addViolation();
             }
         }

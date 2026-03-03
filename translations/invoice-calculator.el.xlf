@@ -18,8 +18,8 @@
         <source>user</source>
         <target state="translated">Χρήστης: μια καταχώριση ανά χρήστη</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Δραστηριότητα: μια καταχώριση ανά δραστηριότητα</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

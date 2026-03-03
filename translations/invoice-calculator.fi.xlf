@@ -18,8 +18,8 @@
         <source>user</source>
         <target state="translated">Käyttäjä: yksi merkintä käyttäjää kohden</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Työtehtävä: yksi merkintä työtehtävää kohden</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">

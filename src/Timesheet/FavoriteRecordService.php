@@ -36,7 +36,7 @@ final class FavoriteRecordService
         $favIds = $this->getBookmark($user)->getContent();
         $recentIds = [];
         if (\count($favIds) < 5) {
-            $recentIds = $this->repository->getRecentActivityIds($user, null, $limit);
+            $recentIds = $this->repository->getRecentWorktypeIds($user, null, $limit);
         }
         /** @var array<int> $ids */
         $ids = array_unique(array_merge($favIds, $recentIds));

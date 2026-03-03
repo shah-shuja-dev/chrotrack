@@ -131,8 +131,8 @@
         <source>projects</source>
         <target>Projekty</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Aktywności</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -225,8 +225,8 @@
         <source>timeBudget</source>
         <target>Budżet czasu</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktywność</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -634,8 +634,8 @@
         <source>stats.userTotal</source>
         <target>Użytkownicy</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Działania</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -817,14 +817,14 @@
         <target>Utworzono %date% za pomocą %chrotrack%</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Twoje aktywne pomiary czasu</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Uruchom ponownie jedną z ostatnich aktywności</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1198,8 +1198,8 @@
         <source>about.title</source>
         <target>O ChroTrack</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Zezwalaj na globalne działania</target>
       </trans-unit>
       <trans-unit id="1MfS6X5" resname="remove_filter">
@@ -1382,8 +1382,8 @@
         <source>extended_settings</source>
         <target state="translated">Ustawienia rozszerzone</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Bez aktywności</target>
       </trans-unit>
       <trans-unit id="QT8.BCN" resname="api_password.missing_title">
@@ -1446,8 +1446,8 @@
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">Faktury dla tego klienta są generowane domyślnie za pomocą tego szablonu. W razie potrzeby można go zmienić podczas generowania faktury.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">W przypadku wyłączenia tego ustawienia, czas może być rejestrowany jedynie przy działaniach specyficznych dla projektu.</target>
       </trans-unit>
       <trans-unit id="fxFzCHd" resname="api_password.missing_description">
@@ -1458,8 +1458,8 @@
         <source>help.invoiceLabel</source>
         <target state="translated">Ten tekst zastępuje nazwę przedmiotu, umożliwiając bardziej szczegółowe oznaczenie dla przedmiotów faktury.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">W przypadku braku wyboru projektu, aktywność ta staje się globalna i może zostać połączona z każdym projektem. Jeśli projekt zostanie wybrany, aktywność może być używana jedynie z tym projektem. Tego ustawienia nie można później zmienić.</target>
       </trans-unit>
       <trans-unit id="Zngu6M9" resname="status.planned">

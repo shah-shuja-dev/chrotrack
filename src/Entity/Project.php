@@ -160,13 +160,13 @@ class Project implements EntityWithMetaFields, EntityWithBudget
     #[ORM\Column(name: 'invoice_text', type: 'text', nullable: true)]
     private ?string $invoiceText = null;
     /**
-     * Whether this project allows booking of global activities
+     * Whether this project allows booking of global worktypes
      */
-    #[ORM\Column(name: 'global_activities', type: 'boolean', nullable: false, options: ['default' => true])]
+    #[ORM\Column(name: 'global_worktypes', type: 'boolean', nullable: false, options: ['default' => true])]
     #[Assert\NotNull]
     #[Serializer\Expose]
     #[Serializer\Groups(['Default'])]
-    private bool $globalActivities = true;
+    private bool $globalWorktypes = true;
 
     public function __construct()
     {
@@ -334,14 +334,14 @@ class Project implements EntityWithMetaFields, EntityWithBudget
         return $this;
     }
 
-    public function isGlobalActivities(): bool
+    public function isGlobalWorktypes(): bool
     {
-        return $this->globalActivities;
+        return $this->globalWorktypes;
     }
 
-    public function setGlobalActivities(bool $globalActivities): void
+    public function setGlobalWorktypes(bool $globalWorktypes): void
     {
-        $this->globalActivities = $globalActivities;
+        $this->globalWorktypes = $globalWorktypes;
     }
 
     /**

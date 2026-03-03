@@ -64,8 +64,8 @@ final class CustomerSubscriber extends AbstractActionsSubscriber
             $event->addActionToSubmenu('filter', 'project', ['title' => 'project.filter', 'translation_domain' => 'actions', 'url' => $this->path('admin_project', ['customers[]' => $customer->getId()])]);
         }
 
-        if ($this->isGranted('view_activity')) {
-            $event->addActionToSubmenu('filter', 'activity', ['title' => 'activity.filter', 'translation_domain' => 'actions', 'url' => $this->path('admin_activity', ['customers[]' => $customer->getId()])]);
+        if ($this->isGranted('view_worktype')) {
+            $event->addActionToSubmenu('filter', 'worktype', ['title' => 'worktype.filter', 'translation_domain' => 'actions', 'url' => $this->path('admin_worktype', ['customers[]' => $customer->getId()])]);
         }
 
         if ($this->isGranted('view_other_timesheet')) {

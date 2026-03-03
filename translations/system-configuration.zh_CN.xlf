@@ -226,8 +226,8 @@
         <source>timesheet.rules.allow_overbooking_budget</source>
         <target>允许超额预订存储的预算</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>从前几周接收的参赛作品数量</target>
       </trans-unit>
       <trans-unit id="SnkW0Pk" resname="theme.avatar_url">
@@ -262,8 +262,8 @@
         <source>timesheet.rules.break_warning_duration</source>
         <target>在显示 "休息警告 "之前，记录的最大持续时间（分钟）（0=停用）</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">接管过去 X 周的条目（空或始终为 0）</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">
@@ -286,8 +286,8 @@
         <source>copy_teams_on_create</source>
         <target state="translated">创建新条目时从登录用户接管团队</target>
       </trans-unit>
-      <trans-unit id="12sQGSo" resname="activity.allow_inline_create">
-        <source>activity.allow_inline_create</source>
+      <trans-unit id="12sQGSo" resname="worktype.allow_inline_create">
+        <source>worktype.allow_inline_create</source>
         <target state="translated">允许以时间跟踪形式创建活动</target>
       </trans-unit>
       <trans-unit id="LmOfuE5" resname="customer.number_format">

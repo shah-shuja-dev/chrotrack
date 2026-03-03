@@ -9,7 +9,7 @@
 
 namespace App\Tests\Mocks\Export;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Export\Renderer\HtmlRendererFactory;
 use App\Project\ProjectStatisticService;
 use App\Tests\Mocks\AbstractMockFactory;
@@ -24,7 +24,7 @@ class HtmlRendererFactoryMock extends AbstractMockFactory
             $this->createMock(Environment::class),
             $this->createMock(EventDispatcherInterface::class),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
     }
 }

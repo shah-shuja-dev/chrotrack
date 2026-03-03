@@ -9,7 +9,7 @@
 
 namespace App\DataFixtures;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\Tag;
 use App\Entity\Timesheet;
@@ -66,7 +66,7 @@ final class TimesheetFixtures extends Fixture implements FixtureGroupInterface
             // random amount of timesheet entries for every user
             $timesheetForUser = rand(self::MIN_TIMESHEETS_PER_USER, self::MAX_TIMESHEETS_PER_USER);
 
-            $activities = $this->getAllActivities($manager);
+            $worktypes = $this->getAllWorktypes($manager);
             $projects = $this->getAllProjects($manager);
 
             for ($i = 1; $i <= $timesheetForUser; $i++) {
@@ -83,7 +83,7 @@ final class TimesheetFixtures extends Fixture implements FixtureGroupInterface
 
                 $entry = $this->createTimesheetEntry(
                     $user,
-                    $activities[array_rand($activities)],
+                    $worktypes[array_rand($worktypes)],
                     $projects[array_rand($projects)],
                     $description,
                     true
@@ -97,7 +97,7 @@ final class TimesheetFixtures extends Fixture implements FixtureGroupInterface
             if ($all % 3 === 0) {
                 $entry = $this->createTimesheetEntry(
                     $user,
-                    $activities[array_rand($activities)],
+                    $worktypes[array_rand($worktypes)],
                     $projects[array_rand($projects)],
                     null,
                     false
@@ -196,22 +196,22 @@ final class TimesheetFixtures extends Fixture implements FixtureGroupInterface
 
     /**
      * @param ObjectManager $manager
-     * @return array<int|string, Activity>
+     * @return array<int|string, Worktype>
      */
-    private function getAllActivities(ObjectManager $manager): array
+    private function getAllWorktypes(ObjectManager $manager): array
     {
-        return $this->findRandom($manager, Activity::class, 50);
+        return $this->findRandom($manager, Worktype::class, 50);
     }
 
-    private function createTimesheetEntry(User $user, Activity $activity, Project $project, ?string $description, bool $setEndDate): Timesheet
+    private function createTimesheetEntry(User $user, Worktype $worktype, Project $project, ?string $description, bool $setEndDate): Timesheet
     {
         $start = $this->getRandomFirstDay();
         $start = $start->modify('- ' . (rand(1, 86400)) . ' seconds');
         $start->setTimezone(new \DateTimeZone($user->getTimezone()));
 
         $entry = new Timesheet();
-        $entry->setActivity($activity);
-        $entry->setProject($activity->getProject() ?? $project);
+        $entry->setWorktype($worktype);
+        $entry->setProject($worktype->getProject() ?? $project);
         $entry->setDescription($description);
         $entry->setUser($user);
         $entry->setBegin($start);

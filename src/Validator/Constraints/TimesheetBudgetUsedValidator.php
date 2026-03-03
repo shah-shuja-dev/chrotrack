@@ -9,7 +9,7 @@
 
 namespace App\Validator\Constraints;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Configuration\LocaleService;
 use App\Configuration\SystemConfiguration;
 use App\Customer\CustomerStatisticService;
@@ -32,7 +32,7 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
         private SystemConfiguration $configuration,
         private CustomerStatisticService $customerStatisticService,
         private ProjectStatisticService $projectStatisticService,
-        private ActivityStatisticService $activityStatisticService,
+        private WorktypeStatisticService $worktypeStatisticService,
         private TimesheetRepository $timesheetRepository,
         private RateServiceInterface $rateService,
         private AuthorizationCheckerInterface $security,
@@ -95,8 +95,8 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
         $timeRate = $this->rateService->calculate($timesheet);
         $rate = $timeRate->getRate();
 
-        $activityDuration = $duration ?? 0;
-        $activityRate = $rate;
+        $worktypeDuration = $duration ?? 0;
+        $worktypeRate = $rate;
         $projectDuration = $duration ?? 0;
         $projectRate = $rate;
         $customerDuration = $duration ?? 0;
@@ -106,7 +106,7 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
         if ($id !== null) {
             $rawData = $this->timesheetRepository->getRawData($id);
 
-            $activityId = (int) $rawData['activity'];
+            $worktypeId = (int) $rawData['worktype'];
             $projectId = (int) $rawData['project'];
             $customerId = (int) $rawData['customer'];
 
@@ -117,7 +117,7 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
                 $timesheet->isBillable() === $rawData['billable'] &&
                 $timesheet->getBegin()->format('Y.m.d') === $rawData['begin']->format('Y.m.d') &&
                 $timesheet->getProject()->getId() === $projectId &&
-                ($timesheet->getActivity() === null || $timesheet->getActivity()->getId() === $activityId)
+                ($timesheet->getWorktype() === null || $timesheet->getWorktype()->getId() === $worktypeId)
             ) {
                 return;
             }
@@ -127,9 +127,9 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
             // only subtract the previously logged data in case the record was billable
             // if it wasn't billable, then its values are not included in the statistic models used later on
             if ($rawData['billable']) {
-                if (null !== $timesheet->getActivity() && $activityId === $timesheet->getActivity()->getId()) {
-                    $activityDuration -= $rawData['duration'];
-                    $activityRate -= $rawData['rate'];
+                if (null !== $timesheet->getWorktype() && $worktypeId === $timesheet->getWorktype()->getId()) {
+                    $worktypeDuration -= $rawData['duration'];
+                    $worktypeRate -= $rawData['rate'];
                 }
 
                 if (null !== $timesheet->getProject()) {
@@ -151,13 +151,13 @@ final class TimesheetBudgetUsedValidator extends ConstraintValidator
         $now = new DateTime('now', $timesheet->getBegin()->getTimezone());
         $recordDate = $timesheet->getBegin();
 
-        if (null !== ($activity = $timesheet->getActivity()) && $activity->hasBudgets()) {
-            $dateTime = $activity->isMonthlyBudget() ? $recordDate : $now;
-            if ($activity->isMonthlyBudget() && $monthWasChanged) {
-                $activityDuration = $duration;
+        if (null !== ($worktype = $timesheet->getWorktype()) && $worktype->hasBudgets()) {
+            $dateTime = $worktype->isMonthlyBudget() ? $recordDate : $now;
+            if ($worktype->isMonthlyBudget() && $monthWasChanged) {
+                $worktypeDuration = $duration;
             }
-            $stat = $this->activityStatisticService->getBudgetStatisticModel($activity, $dateTime);
-            $this->checkBudgets($constraint, $stat, $timesheet, $activityDuration, $activityRate, 'activity');
+            $stat = $this->worktypeStatisticService->getBudgetStatisticModel($worktype, $dateTime);
+            $this->checkBudgets($constraint, $stat, $timesheet, $worktypeDuration, $worktypeRate, 'worktype');
         }
 
         if (null !== ($project = $timesheet->getProject())) {

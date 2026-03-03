@@ -15,13 +15,13 @@ nelmio_api_doc:
             - { alias: ProjectRate,                 type: App\Entity\ProjectRate,                   groups: [Default, Entity, Project_Rate] }
             - { alias: ProjectRateForm,             type: App\Form\API\ProjectRateApiForm,          groups: [Default, Entity, Project_Rate] }
             - { alias: ProjectCollection,           type: App\Entity\Project,                       groups: [Default, Collection, Project] }
-            - { alias: ActivityEditForm,            type: App\Form\API\ActivityApiEditForm,         groups: [Default, Entity, Activity] }
-            - { alias: ActivityEntity,              type: App\Entity\Activity,                      groups: [Default, Entity, Activity, Activity_Entity, Not_Expanded] }
-            - { alias: Activity,                    type: App\Entity\Activity,                      groups: [Default, Not_Expanded] }
-            - { alias: ActivityExpanded,            type: App\Entity\Activity,                      groups: [Default, Expanded] }
-            - { alias: ActivityRate,                type: App\Entity\ActivityRate,                  groups: [Default, Entity, Activity_Rate] }
-            - { alias: ActivityRateForm,            type: App\Form\API\ActivityRateApiForm,         groups: [Default, Entity, Activity_Rate] }
-            - { alias: ActivityCollection,          type: App\Entity\Activity,                      groups: [Default, Collection, Activity] }
+            - { alias: WorktypeEditForm,            type: App\Form\API\WorktypeApiEditForm,         groups: [Default, Entity, Worktype] }
+            - { alias: WorktypeEntity,              type: App\Entity\Worktype,                      groups: [Default, Entity, Worktype, Worktype_Entity, Not_Expanded] }
+            - { alias: Worktype,                    type: App\Entity\Worktype,                      groups: [Default, Not_Expanded] }
+            - { alias: WorktypeExpanded,            type: App\Entity\Worktype,                      groups: [Default, Expanded] }
+            - { alias: WorktypeRate,                type: App\Entity\WorktypeRate,                  groups: [Default, Entity, Worktype_Rate] }
+            - { alias: WorktypeRateForm,            type: App\Form\API\WorktypeRateApiForm,         groups: [Default, Entity, Worktype_Rate] }
+            - { alias: WorktypeCollection,          type: App\Entity\Worktype,                      groups: [Default, Collection, Worktype] }
             - { alias: TagEditForm,                 type: App\Form\API\TagApiEditForm,              groups: [Default, Entity, Tag] }
             - { alias: TagEntity,                   type: App\Entity\Tag,                           groups: [Default, Entity, Tag] }
             - { alias: TimesheetEditForm,           type: App\Form\API\TimesheetApiEditForm,        groups: [Default, Entity, Timesheet, Not_Expanded] }

@@ -21,13 +21,13 @@ final class Version20210719123928 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Adds the budget_type columns to customer, project and activity';
+        return 'Adds the budget_type columns to customer, project and worktype';
     }
 
     public function up(Schema $schema): void
     {
-        $activities = $schema->getTable('chrotrack_activities');
-        $activities->addColumn('budget_type', 'string', ['length' => 10, 'notnull' => false, 'default' => null]);
+        $worktypes = $schema->getTable('chrotrack_worktypes');
+        $worktypes->addColumn('budget_type', 'string', ['length' => 10, 'notnull' => false, 'default' => null]);
 
         $customers = $schema->getTable('chrotrack_customers');
         $customers->addColumn('budget_type', 'string', ['length' => 10, 'notnull' => false, 'default' => null]);
@@ -38,8 +38,8 @@ final class Version20210719123928 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $activities = $schema->getTable('chrotrack_activities');
-        $activities->dropColumn('budget_type');
+        $worktypes = $schema->getTable('chrotrack_worktypes');
+        $worktypes->dropColumn('budget_type');
 
         $customers = $schema->getTable('chrotrack_customers');
         $customers->dropColumn('budget_type');

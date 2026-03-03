@@ -9,7 +9,7 @@
 
 namespace App\Tests\Export;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Export\ExportRepositoryInterface;
 use App\Export\Renderer\HtmlRenderer;
 use App\Export\ServiceExport;
@@ -56,7 +56,7 @@ class ServiceExportTest extends TestCase
             $this->createMock(Environment::class),
             new EventDispatcher(),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
         $sut->addRenderer($renderer);
 
@@ -68,7 +68,7 @@ class ServiceExportTest extends TestCase
     {
         $sut = $this->createSut();
 
-        $exporter = new HtmlExporter($this->createMock(Environment::class), new EventDispatcher(), $this->createMock(ProjectStatisticService::class), $this->createMock(ActivityStatisticService::class));
+        $exporter = new HtmlExporter($this->createMock(Environment::class), new EventDispatcher(), $this->createMock(ProjectStatisticService::class), $this->createMock(WorktypeStatisticService::class));
         $sut->addTimesheetExporter($exporter);
 
         self::assertEquals(1, \count($sut->getTimesheetExporter()));

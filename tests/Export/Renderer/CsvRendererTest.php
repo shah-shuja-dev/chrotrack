@@ -57,7 +57,7 @@ class CsvRendererTest extends AbstractRendererTest
 
         $this->assertStringContainsString('"' . $expectedRate . '"', $content);
         $this->assertEquals($expectedRows, substr_count($content, PHP_EOL));
-        $this->assertEquals($expectedDescriptions, substr_count($content, 'activity description'));
+        $this->assertEquals($expectedDescriptions, substr_count($content, 'worktype description'));
         $this->assertEquals($expectedUser1, substr_count($content, ',"kevin",'));
         $this->assertEquals($expectedUser3, substr_count($content, ',"hello-world",'));
         $this->assertEquals($expectedUser2, substr_count($content, ',"foo-bar",'));
@@ -86,7 +86,7 @@ class CsvRendererTest extends AbstractRendererTest
             7 => 'kevin',
             8 => 'Customer Name',
             9 => 'project name',
-            10 => 'activity description',
+            10 => 'worktype description',
             11 => '',
             12 => '',
             13 => '',
@@ -98,7 +98,7 @@ class CsvRendererTest extends AbstractRendererTest
             19 => 'customer-bar',
             20 => '',
             21 => 'project-foo2',
-            22 => 'activity-bar',
+            22 => 'worktype-bar',
             23 => 'timesheet',
             24 => 'work',
             25 => 'A-0123456789',
@@ -117,7 +117,7 @@ class CsvRendererTest extends AbstractRendererTest
             7 => 'nivek',
             8 => 'Customer Name',
             9 => 'project name',
-            10 => 'activity description',
+            10 => 'worktype description',
             11 => '',
             12 => '',
             13 => '',
@@ -129,7 +129,7 @@ class CsvRendererTest extends AbstractRendererTest
             19 => 'customer-bar',
             20 => '',
             21 => 'project-foo2',
-            22 => 'activity-bar',
+            22 => 'worktype-bar',
             23 => 'timesheet',
             24 => 'work',
             25 => 'A-0123456789',

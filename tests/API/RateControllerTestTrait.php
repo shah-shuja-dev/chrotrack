@@ -9,7 +9,7 @@
 
 namespace App\Tests\API;
 
-use App\Entity\ActivityRate;
+use App\Entity\WorktypeRate;
 use App\Entity\CustomerRate;
 use App\Entity\ProjectRate;
 use App\Entity\RateInterface;
@@ -202,7 +202,7 @@ trait RateControllerTestTrait
         $client = $this->getClientForAuthenticatedUser(User::ROLE_USER);
         $rates = $this->importTestRates(1);
 
-        /** @var ActivityRate|ProjectRate|CustomerRate $rate */
+        /** @var WorktypeRate|ProjectRate|CustomerRate $rate */
         $rate = $rates[0];
 
         $this->request($client, $this->getRateUrl(1, $rate->getId()), 'DELETE');

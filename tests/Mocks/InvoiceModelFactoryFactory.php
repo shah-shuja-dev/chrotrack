@@ -9,7 +9,7 @@
 
 namespace App\Tests\Mocks;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Customer\CustomerStatisticService;
 use App\Invoice\InvoiceModelFactory;
 use App\Project\ProjectStatisticService;
@@ -22,9 +22,9 @@ class InvoiceModelFactoryFactory extends AbstractMockFactory
         $customerStatistic = $this->getMockBuilder(CustomerStatisticService::class)->disableOriginalConstructor()->getMock();
         /** @var ProjectStatisticService $projectStatistic */
         $projectStatistic = $this->getMockBuilder(ProjectStatisticService::class)->disableOriginalConstructor()->getMock();
-        /** @var ActivityStatisticService $activityStatistic */
-        $activityStatistic = $this->getMockBuilder(ActivityStatisticService::class)->disableOriginalConstructor()->getMock();
+        /** @var WorktypeStatisticService $worktypeStatistic */
+        $worktypeStatistic = $this->getMockBuilder(WorktypeStatisticService::class)->disableOriginalConstructor()->getMock();
 
-        return new InvoiceModelFactory($customerStatistic, $projectStatistic, $activityStatistic);
+        return new InvoiceModelFactory($customerStatistic, $projectStatistic, $worktypeStatistic);
     }
 }

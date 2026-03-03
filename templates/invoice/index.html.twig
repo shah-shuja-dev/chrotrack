@@ -59,8 +59,8 @@
             {{ form_row(form.daterange, {'row_attr': {'class': 'mb-3 invoice_search_form_row_daterange'}}) }}
             {{ form_row(form.customers, {'row_attr': {'class': 'mb-3 invoice_search_form_row_customers'}}) }}
             {{ form_row(form.projects, {'row_attr': {'class': 'mb-3 invoice_search_form_row_projects'}}) }}
-            {% if form.activities is defined %}
-                {{ form_row(form.activities, {'row_attr': {'class': 'mb-3 invoice_search_form_row_activities'}}) }}
+            {% if form.worktypes is defined %}
+                {{ form_row(form.worktypes, {'row_attr': {'class': 'mb-3 invoice_search_form_row_worktypes'}}) }}
             {% endif %}
             {% if form.tags is defined %}
                 {{ form_row(form.tags, {'row_attr': {'class': 'mb-3 invoice_search_form_row_tags'}}) }}
@@ -173,13 +173,13 @@
                                                     {% else %}
                                                         {{ widgets.label_project(entry.project) }}
                                                     {% endif %}
-                                                    {% if entry.activity is not null %}
+                                                    {% if entry.worktype is not null %}
                                                         <br>
                                                         <small>
-                                                            {% if is_granted('view', entry.activity) %}
-                                                                <a class="text-reset" href="{{ path('activity_details', {id: entry.activity.id}) }}">{{ widgets.label_activity(entry.activity) }}</a>
+                                                            {% if is_granted('view', entry.worktype) %}
+                                                                <a class="text-reset" href="{{ path('worktype_details', {id: entry.worktype.id}) }}">{{ widgets.label_worktype(entry.worktype) }}</a>
                                                             {% else %}
-                                                                {{ widgets.label_activity(entry.activity) }}
+                                                                {{ widgets.label_worktype(entry.worktype) }}
                                                             {% endif %}
                                                         </small>
                                                     {% endif %}

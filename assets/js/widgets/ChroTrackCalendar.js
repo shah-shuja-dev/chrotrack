@@ -528,12 +528,12 @@ export default class ChroTrackCalendar {
      * Only used on manipulated timesheets!
      *
      * @param {object} apiItem
-     * @return {{activity, color: *, start, description, project, end, id, title: *, textColor: *, customer, tags: ([number,number,[],string,string]|*)}}
+     * @return {{worktype, color: *, start, description, project, end, id, title: *, textColor: *, customer, tags: ([number,number,[],string,string]|*)}}
      * @private
      */
     convertSourceForCalendar(apiItem) {
         const defaultColor = this.chrotrack.getConfiguration().get('defaultColor');
-        let color = apiItem.activity.color;
+        let color = apiItem.worktype.color;
         if (color === null || color === defaultColor) {
             color = apiItem.project.color;
             if (color === null || color === defaultColor) {
@@ -551,7 +551,7 @@ export default class ChroTrackCalendar {
         title = title.replace('{project}', apiItem.project.name);
         title = title.replace('{customer}', apiItem.project.customer.name);
         title = title.replace('{description}', apiItem.description ?? '');
-        title = title.replace('{activity}', apiItem.activity.name ?? '');
+        title = title.replace('{worktype}', apiItem.worktype.name ?? '');
 
         if (apiItem.end === null) {
             // duration = 0 and end = null => is a running entry
@@ -561,7 +561,7 @@ export default class ChroTrackCalendar {
         }
 
         if (title === '' || title === null) {
-            title = apiItem.activity.name;
+            title = apiItem.worktype.name;
         }
 
         return {
@@ -572,7 +572,7 @@ export default class ChroTrackCalendar {
             exported: apiItem.exported,
             start: apiItem.begin,
             end: apiItem.end,
-            activity: apiItem.activity.name,
+            worktype: apiItem.worktype.name,
             project: apiItem.project.name,
             customer: apiItem.project.customer.name,
             tags: apiItem.tags,
@@ -603,7 +603,7 @@ export default class ChroTrackCalendar {
                 <ul>
                     <li>` + this.options['translations']['customer'] + `: ` + escaper.escapeForHtml(eventObj.customer) + `</li>
                     <li>` + this.options['translations']['project'] + `: ` + escaper.escapeForHtml(eventObj.project) + `</li>
-                    <li>` + this.options['translations']['activity'] + `: ` + escaper.escapeForHtml(eventObj.activity) + `</li>
+                    <li>` + this.options['translations']['worktype'] + `: ` + escaper.escapeForHtml(eventObj.worktype) + `</li>
                 </ul>` +
                 (eventObj.description !== null || eventObj.tags.length > 0 ? '<hr>' : '') +
                 (eventObj.description ? '<div>' + escaper.escapeForHtml(eventObj.description) + '</div>' : '') + tags + `

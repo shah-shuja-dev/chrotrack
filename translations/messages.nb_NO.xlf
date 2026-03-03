@@ -167,8 +167,8 @@
         <source>timeBudget</source>
         <target>Tidsbudsjett</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktivitet</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -404,8 +404,8 @@
         <source>stats.userTotal</source>
         <target>Brukere</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Aktiviteter</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -512,8 +512,8 @@
         <source>projects</source>
         <target>Prosjekter</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Aktiviteter</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -928,8 +928,8 @@
         <source>export.date_copyright</source>
         <target>Laget %date% med %chrotrack%</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Start én av dine siste aktiviteter igjen</target>
       </trans-unit>
       <trans-unit id="Qn2ouiL" resname="exported">
@@ -1168,8 +1168,8 @@
         <source>invoiceText</source>
         <target state="translated">Fakturatekst</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Tillat globale hendelser</target>
       </trans-unit>
       <trans-unit id="853W5Iu" resname="security.unlock.button">
@@ -1180,8 +1180,8 @@
         <source>Apps</source>
         <target state="translated">Programmer</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="needs-translation">Hvis du ikke velger et prosjekt blir denne aktiviteten global, og kan kombineres med ethvert prosjekt. Hvis du velger et prosjekt vil aktiviteten kun kunne brukes i det. Innstillingen kan ikke endres senere.</target>
       </trans-unit>
       <trans-unit id="LDS9o5X" resname="stats.userAmountWeek">
@@ -1228,8 +1228,8 @@
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">Fakturaer for denne klienten genereres som forvalg med denne malen. Den kan endres under fakturagenerering hvis det ønskes.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="needs-translation">Tillater kun registrering av tider med prosjektspesifikke aktiviteter hvis avskrudd.</target>
       </trans-unit>
       <trans-unit id="fQ3Prt4" resname="security.unlock.title">
@@ -1392,8 +1392,8 @@
         <source>extended_settings</source>
         <target state="translated">Utvidede innstillinger</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Uten aktivitet</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">

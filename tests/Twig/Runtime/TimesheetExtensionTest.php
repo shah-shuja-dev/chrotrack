@@ -48,7 +48,7 @@ class TimesheetExtensionTest extends TestCase
 
         $repository = $this->createMock(TimesheetRepository::class);
         $repository->method('findTimesheetsById')->willReturn($entries);
-        $repository->method('getRecentActivityIds')->willReturn([1, 2]);
+        $repository->method('getRecentWorktypeIds')->willReturn([1, 2]);
 
         $bookmarks = $this->createMock(BookmarkRepository::class);
         $service = new FavoriteRecordService($repository, $bookmarks);

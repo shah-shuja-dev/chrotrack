@@ -258,8 +258,8 @@
         <source>theme.avatar_url</source>
         <target>Permitir o uso de URLs para as imagens do avatar</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>A quantidade das entradas tomadas a partir das semanas anteriores</target>
       </trans-unit>
       <trans-unit id="winWMI1" resname="calendar.title_pattern">
@@ -270,8 +270,8 @@
         <source>timesheet.rules.allow_zero_duration</source>
         <target>Permitir entradas de tempo com uma duração vazia</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target>Assuma as entradas das últimas X semanas (vazias ou 0 para sempre)</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">
@@ -294,8 +294,8 @@
         <source>customer.number_format</source>
         <target state="translated">Formato do número do cliente</target>
       </trans-unit>
-      <trans-unit id="12sQGSo" resname="activity.allow_inline_create">
-        <source>activity.allow_inline_create</source>
+      <trans-unit id="12sQGSo" resname="worktype.allow_inline_create">
+        <source>worktype.allow_inline_create</source>
         <target state="translated">Permite a criação das atividades no formato de controle de tempo</target>
       </trans-unit>
       <trans-unit id="1cAQPNS" resname="customer.allow_duplicate_number">

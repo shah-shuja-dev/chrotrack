@@ -18,8 +18,8 @@
         <source>user</source>
         <target>ユーザーでグループ化 - ユーザーごとに 1 行出力します</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>アクティビティでグループ化 - アクティビティごとに 1 行出力します</target>
       </trans-unit>
     </body>

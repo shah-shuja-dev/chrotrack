@@ -9,7 +9,7 @@
 
 namespace App\Form\MultiUpdate;
 
-use App\Form\Type\ActivityType;
+use App\Form\Type\WorktypeType;
 use App\Form\Type\CustomerType;
 use App\Form\Type\FixedRateType;
 use App\Form\Type\HourlyRateType;
@@ -38,7 +38,7 @@ final class TimesheetMultiUpdate extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $activity = null;
+        $worktype = null;
         $project = null;
         $customer = null;
         $currency = null;
@@ -49,12 +49,12 @@ final class TimesheetMultiUpdate extends AbstractType
             /** @var TimesheetMultiUpdateDTO $entry */
             $entry = $options['data'];
 
-            $activity = $entry->getActivity();
+            $worktype = $entry->getWorktype();
             $project = $entry->getProject();
             $customer = $project?->getCustomer();
 
-            if (null === $project && null !== $activity) {
-                $project = $activity->getProject();
+            if (null === $project && null !== $worktype) {
+                $project = $worktype->getProject();
             }
 
             if (null !== $customer) {
@@ -83,7 +83,7 @@ final class TimesheetMultiUpdate extends AbstractType
         $builder->add('project', ProjectType::class, array_merge($projectOptions, [
             'required' => false,
             'placeholder' => '',
-            'activity_enabled' => true,
+            'worktype_enabled' => true,
             'customers' => $customer,
             'projects' => $project,
             'query_builder_for_user' => true,
@@ -101,7 +101,7 @@ final class TimesheetMultiUpdate extends AbstractType
                 $event->getForm()->add('project', ProjectType::class, [
                     'required' => false,
                     'placeholder' => '',
-                    'activity_enabled' => true,
+                    'worktype_enabled' => true,
                     'group_by' => null,
                     'customers' => $customer,
                     'projects' => $project,
@@ -110,28 +110,28 @@ final class TimesheetMultiUpdate extends AbstractType
             }
         );
 
-        $activityOptions = [
+        $worktypeOptions = [
             'required' => false,
             'placeholder' => '',
-            'activities' => $activity,
+            'worktypes' => $worktype,
             'query_builder_for_user' => true,
         ];
 
-        $builder->add('activity', ActivityType::class, array_merge($activityOptions, [
+        $builder->add('worktype', WorktypeType::class, array_merge($worktypeOptions, [
             'projects' => $project,
         ]));
 
-        // replaces the activity select after submission, to make sure only activities for the selected project are displayed
+        // replaces the worktype select after submission, to make sure only worktypes for the selected project are displayed
         // TODO replace me with FormTrait
         $builder->addEventListener(
             FormEvents::PRE_SUBMIT,
-            function (FormEvent $event) use ($activityOptions) {
+            function (FormEvent $event) use ($worktypeOptions) {
                 $data = $event->getData();
                 if (!isset($data['project']) || empty($data['project'])) {
                     return;
                 }
 
-                $event->getForm()->add('activity', ActivityType::class, array_merge($activityOptions, [
+                $event->getForm()->add('worktype', WorktypeType::class, array_merge($worktypeOptions, [
                     'projects' => $data['project'],
                 ]));
             }

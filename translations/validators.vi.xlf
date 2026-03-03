@@ -74,8 +74,8 @@
         <source>Maximum duration of {{ value }} hours exceeded.</source>
         <target state="translated">Cho phép tối đa {{ value }} giờ.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Một hoạt động cần phải được chọn.</target>
       </trans-unit>
       <trans-unit id="mjlH0la" resname="This timesheet is already exported.">

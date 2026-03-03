@@ -45,7 +45,7 @@ class TimesheetEditForm extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $activity = null;
+        $worktype = null;
         $project = null;
         $customer = null;
         $currency = false;
@@ -57,7 +57,7 @@ class TimesheetEditForm extends AbstractType
             /** @var Timesheet $entry */
             $entry = $options['data'];
 
-            $activity = $entry->getActivity();
+            $worktype = $entry->getWorktype();
             $project = $entry->getProject();
             $customer = $project?->getCustomer();
 
@@ -65,8 +65,8 @@ class TimesheetEditForm extends AbstractType
                 $isNew = false;
             }
 
-            if (null === $project && null !== $activity) {
-                $project = $activity->getProject();
+            if (null === $project && null !== $worktype) {
+                $project = $worktype->getProject();
             }
 
             if (null !== $customer) {
@@ -104,11 +104,11 @@ class TimesheetEditForm extends AbstractType
             $this->addCustomer($builder, $customer);
         }
 
-        $allowCreate = (bool) $this->systemConfiguration->find('activity.allow_inline_create');
+        $allowCreate = (bool) $this->systemConfiguration->find('worktype.allow_inline_create');
 
         $this->addProject($builder, $isNew, $project, $customer);
-        $this->addActivity($builder, $activity, $project, [
-            'allow_create' => $allowCreate && $options['create_activity'],
+        $this->addWorktype($builder, $worktype, $project, [
+            'allow_create' => $allowCreate && $options['create_worktype'],
         ]);
 
         $descriptionOptions = ['required' => false];
@@ -408,7 +408,7 @@ class TimesheetEditForm extends AbstractType
             'include_exported' => false,
             'include_billable' => true,
             'include_rate' => true,
-            'create_activity' => false,
+            'create_worktype' => false,
             'docu_chapter' => 'timesheet.html',
             'method' => 'POST',
             'date_format' => null,

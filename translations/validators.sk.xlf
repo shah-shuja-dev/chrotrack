@@ -78,8 +78,8 @@
         <source>Maximum duration of {{ value }} hours exceeded.</source>
         <target state="translated">Povolené maximálne {{ value }} hodín.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target state="translated">Musí byť vybraná aktivita.</target>
       </trans-unit>
       <trans-unit id="dcPei9G" resname="Sorry, the budget is used up.">

@@ -9,8 +9,8 @@
 
 namespace App\Tests\Entity;
 
-use App\Entity\Activity;
-use App\Entity\ActivityMeta;
+use App\Entity\Worktype;
+use App\Entity\WorktypeMeta;
 use App\Entity\Customer;
 use App\Entity\CustomerMeta;
 use App\Entity\Invoice;
@@ -161,10 +161,10 @@ class InvoiceTest extends TestCase
         $project->setCustomer($customer);
         $project->setMetaField((new ProjectMeta())->setName('foo-project')->setValue('bar-project')->setIsVisible(true));
 
-        $activity = new Activity();
-        $activity->setName('activity description');
-        $activity->setProject($project);
-        $activity->setMetaField((new ActivityMeta())->setName('foo-activity')->setValue('bar-activity')->setIsVisible(true));
+        $worktype = new Worktype();
+        $worktype->setName('worktype description');
+        $worktype->setProject($project);
+        $worktype->setMetaField((new WorktypeMeta())->setName('foo-worktype')->setValue('bar-worktype')->setIsVisible(true));
 
         $userMethods = ['getId', 'getPreferenceValue', 'getUsername'];
         $user1 = $this->getMockBuilder(User::class)->onlyMethods($userMethods)->disableOriginalConstructor()->getMock();
@@ -177,7 +177,7 @@ class InvoiceTest extends TestCase
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user1)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
             ->setBegin(new \DateTime())
             ->setEnd(new \DateTime())
@@ -186,7 +186,7 @@ class InvoiceTest extends TestCase
         $entries = [$timesheet];
 
         $query = new InvoiceQuery();
-        $query->addActivity($activity);
+        $query->addWorktype($worktype);
         $query->setBegin(new \DateTime());
         $query->setEnd(new \DateTime());
 

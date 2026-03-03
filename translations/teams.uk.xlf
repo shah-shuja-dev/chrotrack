@@ -22,8 +22,8 @@
         <source>team.project_visibility_inherited</source>
         <target state="translated">Проєкт має обмежений доступ, оскільки клієнту встановлені командні права доступу.</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">Діяльність має обмежений доступ, оскільки проєкту та/або клієнту встановлені командні права доступу.</target>
       </trans-unit>
       <trans-unit id="cZEIdcu" resname="team.create_default">

@@ -70,8 +70,8 @@
         <source>This timesheet is already exported.</source>
         <target>Bu zaman çizelgesi zaten dışa aktarıldı.</target>
       </trans-unit>
-      <trans-unit id="to1Q85W" resname="An activity needs to be selected.">
-        <source>An activity needs to be selected.</source>
+      <trans-unit id="to1Q85W" resname="An worktype needs to be selected.">
+        <source>An worktype needs to be selected.</source>
         <target>Bir etkinliğin seçilmesi gerekiyor.</target>
       </trans-unit>
       <trans-unit id="rHd9_aA" resname="A project needs to be selected.">

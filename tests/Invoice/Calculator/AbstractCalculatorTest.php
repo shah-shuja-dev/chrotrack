@@ -9,7 +9,7 @@
 
 namespace App\Tests\Invoice\Calculator;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
@@ -59,7 +59,7 @@ abstract class AbstractCalculatorTest extends TestCase
         return (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
     }
 
-    protected function assertDescription(CalculatorInterface $sut, $addProject = false, $addActivity = false): void
+    protected function assertDescription(CalculatorInterface $sut, $addProject = false, $addWorktype = false): void
     {
         $customer = new Customer('foo');
         $template = new InvoiceTemplate();
@@ -73,16 +73,16 @@ abstract class AbstractCalculatorTest extends TestCase
         $project->method('getCustomer')->willReturn($customer);
         $project->method('getName')->willReturn('project description');
 
-        $activity = $this->getMockBuilder(Activity::class)->onlyMethods(['getId', 'getProject', 'getName'])->disableOriginalConstructor()->getMock();
-        $activity->method('getId')->willReturn(1);
-        $activity->method('getProject')->willReturn($project);
-        $activity->method('getName')->willReturn('activity description');
+        $worktype = $this->getMockBuilder(Worktype::class)->onlyMethods(['getId', 'getProject', 'getName'])->disableOriginalConstructor()->getMock();
+        $worktype->method('getId')->willReturn(1);
+        $worktype->method('getProject')->willReturn($project);
+        $worktype->method('getName')->willReturn('worktype description');
 
         $query = new InvoiceQuery();
         if ($addProject === true) {
             $query->setProjects([$project]);
-        } elseif ($addActivity === true) {
-            $query->setActivities([$activity]);
+        } elseif ($addWorktype === true) {
+            $query->setWorktypes([$worktype]);
         }
 
         $timesheet = new Timesheet();
@@ -92,7 +92,7 @@ abstract class AbstractCalculatorTest extends TestCase
             ->setDuration(3600)
             ->setRate(293.27)
             ->setUser($user)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project);
 
         $model = (new InvoiceModelFactoryFactory($this))->create()->createModel(new DebugFormatter(), $customer, $template, $query);
@@ -105,8 +105,8 @@ abstract class AbstractCalculatorTest extends TestCase
         $result = $sut->getEntries()[0];
         if ($addProject === true) {
             $this->assertEquals('project description', $result->getDescription());
-        } elseif ($addActivity === true) {
-            $this->assertEquals('activity description', $result->getDescription());
+        } elseif ($addWorktype === true) {
+            $this->assertEquals('worktype description', $result->getDescription());
         } else {
             $this->assertEquals('timesheet description', $result->getDescription());
         }

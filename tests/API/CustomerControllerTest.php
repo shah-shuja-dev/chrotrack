@@ -10,7 +10,7 @@
 namespace App\Tests\API;
 
 use App\DataFixtures\UserFixtures;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\CustomerMeta;
 use App\Entity\CustomerRate;
@@ -147,13 +147,13 @@ class CustomerControllerTest extends APIControllerBaseTest
 
         // add a new project ...
         $project = new Project();
-        $project->setName('Activity Test');
+        $project->setName('Worktype Test');
         $project->setCustomer($customer);
         $em->persist($project);
 
-        // ... with activity
-        $activity = (new Activity())->setName('first one')->setComment('1')->setProject($project);
-        $em->persist($activity);
+        // ... with worktype
+        $worktype = (new Worktype())->setName('first one')->setComment('1')->setProject($project);
+        $em->persist($worktype);
 
         // and finally a team
         $team = new Team('Testing customer 1 team');
@@ -285,7 +285,7 @@ class CustomerControllerTest extends APIControllerBaseTest
         $this->assertApiResponseAccessDenied($response, 'User cannot update customer');
     }
 
-    public function testPatchActionWithUnknownActivity()
+    public function testPatchActionWithUnknownWorktype()
     {
         $this->assertEntityNotFoundForPatch(User::ROLE_USER, '/api/customers/255', []);
     }

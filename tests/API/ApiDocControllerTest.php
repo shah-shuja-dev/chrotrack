@@ -38,7 +38,7 @@ class ApiDocControllerTest extends ControllerBaseTest
             }
         }
 
-        $expectedKeys = ['Actions', 'Activity', 'Default', 'Customer', 'Project', 'Tag', 'Team', 'Timesheet', 'User'];
+        $expectedKeys = ['Actions', 'Worktype', 'Default', 'Customer', 'Project', 'Tag', 'Team', 'Timesheet', 'User'];
         $actual = array_keys($tags);
 
         sort($actual);
@@ -55,14 +55,14 @@ class ApiDocControllerTest extends ControllerBaseTest
 
         $paths = [
             '/api/actions/timesheet/{id}/{view}/{locale}',
-            '/api/actions/activity/{id}/{view}/{locale}',
+            '/api/actions/worktype/{id}/{view}/{locale}',
             '/api/actions/project/{id}/{view}/{locale}',
             '/api/actions/customer/{id}/{view}/{locale}',
-            '/api/activities',
-            '/api/activities/{id}',
-            '/api/activities/{id}/meta',
-            '/api/activities/{id}/rates',
-            '/api/activities/{id}/rates/{rateId}',
+            '/api/worktypes',
+            '/api/worktypes/{id}',
+            '/api/worktypes/{id}/meta',
+            '/api/worktypes/{id}/rates',
+            '/api/worktypes/{id}/rates/{rateId}',
             '/api/config/timesheet',
             '/api/customers',
             '/api/customers/{id}',
@@ -84,7 +84,7 @@ class ApiDocControllerTest extends ControllerBaseTest
             '/api/teams/{id}/members/{userId}',
             '/api/teams/{id}/customers/{customerId}',
             '/api/teams/{id}/projects/{projectId}',
-            '/api/teams/{id}/activities/{activityId}',
+            '/api/teams/{id}/worktypes/{worktypeId}',
             '/api/timesheets',
             '/api/timesheets/{id}',
             '/api/timesheets/recent',

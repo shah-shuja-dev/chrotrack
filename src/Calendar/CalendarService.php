@@ -14,7 +14,7 @@ use App\Entity\User;
 use App\Event\CalendarConfigurationEvent;
 use App\Event\CalendarDragAndDropSourceEvent;
 use App\Event\CalendarGoogleSourceEvent;
-use App\Event\RecentActivityEvent;
+use App\Event\RecentWorktypeEvent;
 use App\Repository\TimesheetRepository;
 use App\Utils\Color;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -39,19 +39,19 @@ final class CalendarService
             return [];
         }
 
-        $data = $this->repository->getRecentActivities($user, null, $maxAmount);
+        $data = $this->repository->getRecentWorktypes($user, null, $maxAmount);
 
-        $recentActivity = new RecentActivityEvent($user, $data);
-        $this->dispatcher->dispatch($recentActivity);
+        $recentWorktype = new RecentWorktypeEvent($user, $data);
+        $this->dispatcher->dispatch($recentWorktype);
 
         $entries = [];
         $colorHelper = new Color();
         $copy = $this->configuration->isCalendarDragAndDropCopyData();
-        foreach ($recentActivity->getRecentActivities() as $timesheet) {
+        foreach ($recentWorktype->getRecentWorktypes() as $timesheet) {
             $entries[] = new TimesheetEntry($timesheet, $colorHelper->getTimesheetColor($timesheet), $copy);
         }
 
-        $event->addSource(new RecentActivitiesSource($entries));
+        $event->addSource(new RecentWorktypesSource($entries));
 
         $this->dispatcher->dispatch($event);
 

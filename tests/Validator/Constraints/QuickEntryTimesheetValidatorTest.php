@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Timesheet;
 use App\Validator\Constraints\QuickEntryTimesheet;
 use App\Validator\Constraints\QuickEntryTimesheetValidator;
@@ -47,7 +47,7 @@ class QuickEntryTimesheetValidatorTest extends ConstraintValidatorTestCase
     {
         $this->expectException(UnexpectedTypeException::class);
 
-        $this->validator->validate(new Activity(), $this->createConstraint());
+        $this->validator->validate(new Worktype(), $this->createConstraint());
     }
 
     public function testNotTriggersOnEmptyDurationAndNewTimesheet()

@@ -182,8 +182,8 @@
         <source>projects</source>
         <target state="translated">Проекти</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target state="translated">Діяльності</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -246,8 +246,8 @@
         <source>timeBudget</source>
         <target state="translated">Бюджет часу</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target state="translated">Діяльність</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -538,8 +538,8 @@
         <source>stats.userTotal</source>
         <target state="translated">Користувачі</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">Діяльності</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -662,8 +662,8 @@
         <source>active.entries</source>
         <target state="translated">Вимірювання Вашого активного часу</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target state="translated">Перезапустіть одну з Ваших останніх дій</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -710,8 +710,8 @@
         <source>globalsOnly</source>
         <target state="translated">Тільки глобальні</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Дозволити глобальну діяльність</target>
       </trans-unit>
       <trans-unit id="8BPmHPa" resname="batch_meta_fields">
@@ -1314,8 +1314,8 @@
         <source>all</source>
         <target state="translated">Усі</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Якщо вимкнене, час може записуватися лише з суто проєктними діями.</target>
       </trans-unit>
       <trans-unit id="5NugIxO" resname="includeWithBudget">
@@ -1358,8 +1358,8 @@
         <source>extended_settings</source>
         <target state="translated">Додаткові налаштування</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Без діяльності</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">
@@ -1378,8 +1378,8 @@
         <source>about.title</source>
         <target state="translated">Про ChroTrack</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Якщо проєкт Вами не обраний, ця діяльність буде глобальною і може використовуватися різними проєктами. Якщо обираєте проєкт, діяльність може використовуватися лише з цим проєктом. Це налаштування можна змінити пізніше.</target>
       </trans-unit>
       <trans-unit id="i_XOmN4" resname="help_locales">

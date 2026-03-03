@@ -9,12 +9,12 @@
 
 namespace App\Repository\Query;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Tag;
 use App\Entity\User;
 use App\Form\Model\DateRange;
 
-class TimesheetQuery extends ActivityQuery implements BillableInterface
+class TimesheetQuery extends WorktypeQuery implements BillableInterface
 {
     use BillableTrait;
     use DateRangeTrait;
@@ -25,11 +25,11 @@ class TimesheetQuery extends ActivityQuery implements BillableInterface
     public const STATE_EXPORTED = 4;
     public const STATE_NOT_EXPORTED = 5;
 
-    public const TIMESHEET_ORDER_ALLOWED = ['begin', 'end', 'duration', 'rate', 'hourlyRate', 'customer', 'project', 'activity', 'description'];
+    public const TIMESHEET_ORDER_ALLOWED = ['begin', 'end', 'duration', 'rate', 'hourlyRate', 'customer', 'project', 'worktype', 'description'];
 
     private ?User $timesheetUser = null;
-    /** @var array<Activity> */
-    private array $activities = [];
+    /** @var array<Worktype> */
+    private array $worktypes = [];
     private int $state = self::STATE_ALL;
     private int $exported = self::STATE_ALL;
     private ?int $maxResults = null;
@@ -55,7 +55,7 @@ class TimesheetQuery extends ActivityQuery implements BillableInterface
             'billable' => null,
             'tags' => [],
             'users' => [],
-            'activities' => [],
+            'worktypes' => [],
         ]);
     }
 
@@ -120,43 +120,43 @@ class TimesheetQuery extends ActivityQuery implements BillableInterface
     /**
      * @return array<int>
      */
-    public function getActivityIds(): array
+    public function getWorktypeIds(): array
     {
-        return array_values(array_filter(array_unique(array_map(function (Activity $activity) {
-            return $activity->getId();
-        }, $this->activities)), function ($id) {
+        return array_values(array_filter(array_unique(array_map(function (Worktype $worktype) {
+            return $worktype->getId();
+        }, $this->worktypes)), function ($id) {
             return $id !== null;
         }));
     }
 
     /**
-     * @return array<Activity>
+     * @return array<Worktype>
      */
-    public function getActivities(): array
+    public function getWorktypes(): array
     {
-        return $this->activities;
+        return $this->worktypes;
     }
 
-    public function addActivity(Activity $activity): TimesheetQuery
+    public function addWorktype(Worktype $worktype): TimesheetQuery
     {
-        $this->activities[] = $activity;
+        $this->worktypes[] = $worktype;
 
         return $this;
     }
 
     /**
-     * @param array<Activity> $activities
+     * @param array<Worktype> $worktypes
      */
-    public function setActivities(array $activities): TimesheetQuery
+    public function setWorktypes(array $worktypes): TimesheetQuery
     {
-        $this->activities = $activities;
+        $this->worktypes = $worktypes;
 
         return $this;
     }
 
-    public function hasActivities(): bool
+    public function hasWorktypes(): bool
     {
-        return !empty($this->activities);
+        return !empty($this->worktypes);
     }
 
     public function getState(): int

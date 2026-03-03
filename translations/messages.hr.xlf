@@ -191,8 +191,8 @@
         <source>projects</source>
         <target>Projekti</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Aktivnosti</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -289,8 +289,8 @@
         <source>timeBudget</source>
         <target>Vremenski budžet</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Aktivnost</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -790,8 +790,8 @@
         <source>stats.userTotal</source>
         <target>Korisnici</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target>Aktivnosti</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -1017,14 +1017,14 @@
         <target>Vrsta</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="OxdYMR3" resname="active.entries">
         <source>active.entries</source>
         <target>Mjerenja tvog aktivnog vremena</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Ponovo pokreni jednu od zadnjih aktivnosti</target>
       </trans-unit>
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
@@ -1194,8 +1194,8 @@
         <source>invoiceText</source>
         <target state="translated">Informacije računa</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Dozvoli globalne aktivnosti</target>
       </trans-unit>
       <trans-unit id="3Clo55j" resname="about.title">
@@ -1366,8 +1366,8 @@
         <source>select.add_new</source>
         <target state="translated">Stvori novu s imenom „%input%”</target>
       </trans-unit>
-      <trans-unit id="ZZaqTEr" resname="no_activity">
-        <source>no_activity</source>
+      <trans-unit id="ZZaqTEr" resname="no_worktype">
+        <source>no_worktype</source>
         <target state="translated">Bez aktivnosti</target>
       </trans-unit>
       <trans-unit id="Uu8YvYV" resname="deactivated">
@@ -1382,16 +1382,16 @@
         <source>help.invoiceTemplate</source>
         <target state="translated">Račun se generira s ovim predloškom.</target>
       </trans-unit>
-      <trans-unit id="FxwWVFI" resname="help.globalActivity">
-        <source>help.globalActivity</source>
+      <trans-unit id="FxwWVFI" resname="help.globalWorktype">
+        <source>help.globalWorktype</source>
         <target state="translated">Ako ne odabereš projekt, ova aktivnost postaje globalna i može se kombinirati s bilo kojim projektom. Ako odabereš projekt, aktivnost se može koristiti samo s tim projektom. Postavka se kasnije ne može promijeniti.</target>
       </trans-unit>
       <trans-unit id="GxuKjNb" resname="help.invoiceTemplate_customer">
         <source>help.invoiceTemplate_customer</source>
         <target state="translated">Računi za ovog klijenta se standardno generiraju s ovim predloškom. Po potrebi se može promijeniti tijekom generiranja računa.</target>
       </trans-unit>
-      <trans-unit id="Fkrev.q" resname="help.globalActivities">
-        <source>help.globalActivities</source>
+      <trans-unit id="Fkrev.q" resname="help.globalWorktypes">
+        <source>help.globalWorktypes</source>
         <target state="translated">Ako je postavka isključena, vremena se mogu zabilježiti samo za aktivnosti koje su specifične za projekt.</target>
       </trans-unit>
       <trans-unit id="1MfS6X5" resname="remove_filter">

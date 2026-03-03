@@ -9,16 +9,16 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Configuration\LocaleService;
 use App\Customer\CustomerStatisticService;
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
 use App\Entity\User;
-use App\Model\ActivityBudgetStatisticModel;
-use App\Model\ActivityStatistic;
+use App\Model\WorktypeBudgetStatisticModel;
+use App\Model\WorktypeStatistic;
 use App\Model\CustomerBudgetStatisticModel;
 use App\Model\CustomerStatistic;
 use App\Model\ProjectBudgetStatisticModel;
@@ -47,7 +47,7 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
     /**
      * @param array<mixed>|null $rawData
      */
-    protected function createValidator(bool $isAllowed = false, ?ActivityBudgetStatisticModel $activityStatisticModel = null, ?ProjectBudgetStatisticModel $projectStatisticModel = null, ?CustomerBudgetStatisticModel $customerStatisticModel = null, ?array $rawData = null, ?Rate $rate = null): TimesheetBudgetUsedValidator
+    protected function createValidator(bool $isAllowed = false, ?WorktypeBudgetStatisticModel $worktypeStatisticModel = null, ?ProjectBudgetStatisticModel $projectStatisticModel = null, ?CustomerBudgetStatisticModel $customerStatisticModel = null, ?array $rawData = null, ?Rate $rate = null): TimesheetBudgetUsedValidator
     {
         $configuration = SystemConfigurationFactory::createStub(['timesheet' => ['rules' => ['allow_overbooking_budget' => $isAllowed]]]);
 
@@ -71,15 +71,15 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
         $projectRepository = $this->createMock(ProjectStatisticService::class);
         $projectRepository->method('getBudgetStatisticModel')->willReturn($projectStatisticModel);
 
-        if ($activityStatisticModel === null) {
-            $activityStatisticModel = new ActivityBudgetStatisticModel(new Activity());
-            $activityStatistic = new ActivityStatistic();
-            $activityStatisticModel->setStatisticTotal($activityStatistic);
-            $activityStatisticModel->setStatistic($activityStatistic);
+        if ($worktypeStatisticModel === null) {
+            $worktypeStatisticModel = new WorktypeBudgetStatisticModel(new Worktype());
+            $worktypeStatistic = new WorktypeStatistic();
+            $worktypeStatisticModel->setStatisticTotal($worktypeStatistic);
+            $worktypeStatisticModel->setStatistic($worktypeStatistic);
         }
 
-        $activityRepository = $this->createMock(ActivityStatisticService::class);
-        $activityRepository->method('getBudgetStatisticModel')->willReturn($activityStatisticModel);
+        $worktypeRepository = $this->createMock(WorktypeStatisticService::class);
+        $worktypeRepository->method('getBudgetStatisticModel')->willReturn($worktypeStatisticModel);
 
         $timesheetRepository = $this->createMock(TimesheetRepository::class);
         if (null !== $rawData) {
@@ -97,7 +97,7 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
 
         $localeService = new LocaleService([]);
 
-        return new TimesheetBudgetUsedValidator($configuration, $customerRepository, $projectRepository, $activityRepository, $timesheetRepository, $rateService, $auth, $localeService);
+        return new TimesheetBudgetUsedValidator($configuration, $customerRepository, $projectRepository, $worktypeRepository, $timesheetRepository, $rateService, $auth, $localeService);
     }
 
     public function testConstraintIsInvalid()
@@ -174,8 +174,8 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
         $this->validator = $this->createValidator(true);
         $this->validator->initialize($this->context);
 
-        $activity = new Activity();
-        $activity->setTimeBudget(3600);
+        $worktype = new Worktype();
+        $worktype->setTimeBudget(3600);
 
         $begin = new DateTime();
         $end = clone $begin;
@@ -189,7 +189,7 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
         $timesheet->setEnd($end);
         $timesheet->setUser(new User());
         $timesheet->setProject($project);
-        $timesheet->setActivity($activity);
+        $timesheet->setWorktype($worktype);
 
         $this->validator->validate($timesheet, new TimesheetBudgetUsed());
         $this->assertNoViolation();
@@ -198,26 +198,26 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
     public function getViolationTestData()
     {
         return [
-            // activity: violations ----------------------------------------------------------------------
+            // worktype: violations ----------------------------------------------------------------------
             //        previously logged                         available budgets                                           expected violation                              duration            entry currently in database
-            'a_a' => [1230, null, null, null, null, null,       null, 3600, null, null, null, null, null, null, null,       '0:20', '0:39', '1:00', 'activity',          '+3600 seconds'],
-            'a_b' => [null, 1001.0, null, null, null, null,     null, null, 1000.0, null, null, null, null, null, null,     '€1,001.00', '€0.00', '€1,000.00', 'activity',  '+3600 seconds'],
+            'a_a' => [1230, null, null, null, null, null,       null, 3600, null, null, null, null, null, null, null,       '0:20', '0:39', '1:00', 'worktype',          '+3600 seconds'],
+            'a_b' => [null, 1001.0, null, null, null, null,     null, null, 1000.0, null, null, null, null, null, null,     '€1,001.00', '€0.00', '€1,000.00', 'worktype',  '+3600 seconds'],
 
-            // activity: no violations
+            // worktype: no violations
             'a_c' => [1230, null, null, null, null, null,       null, null, null, null, null, null, null, null, null,       null, null, null, null,                         '+3600 seconds'],
             'a_d' => [null, 1001.0, null, null, null, null,     null, null, null, null, null, null, null, null, null,       null, null, null, null,                         '+3600 seconds'],
             'a_e' => [1230, 1001.0, null, null, null, null,     null, null, null, null, null, null, null, null, null,       null, null, null, null,                         '+3600 seconds'],
 
             //        previously logged                         available budgets                                           expected violation                              duration            entry currently in database
-            'a_f1' => [1320, null, null, null, null, null,      null, 3600, null, null, null, null, null, null, null,       '0:22', '0:38', '1:00', 'activity',          '+3600 seconds',    ['rate' => 1.0, 'duration' => 1000]],
-            'a_h1' => [7200, null, null, null, null, null,      null, 7200, null, null, null, null, null, null, null,       '2:00', '0:00', '2:00', 'activity',          '+3601 seconds',    ['rate' => 1.0, 'duration' => 3600]],
+            'a_f1' => [1320, null, null, null, null, null,      null, 3600, null, null, null, null, null, null, null,       '0:22', '0:38', '1:00', 'worktype',          '+3600 seconds',    ['rate' => 1.0, 'duration' => 1000]],
+            'a_h1' => [7200, null, null, null, null, null,      null, 7200, null, null, null, null, null, null, null,       '2:00', '0:00', '2:00', 'worktype',          '+3601 seconds',    ['rate' => 1.0, 'duration' => 3600]],
             'a_h2' => [3601, null, null, null, null, null,      null, 3600, null, null, null, null, null, null, null,       null, null, null, null,                         '+3600 seconds',    ['rate' => 1.0, 'duration' => 3601]],
-            'a_g0' => [null, 1002.0, null, null, null, null,    null, null, 1000.0, null, null, null, null, null, null,     '€1,002.00', '€0.00', '€1,000.00', 'activity',     '+3600 seconds',    ['rate' => 1.0, 'duration' => 1010]],
+            'a_g0' => [null, 1002.0, null, null, null, null,    null, null, 1000.0, null, null, null, null, null, null,     '€1,002.00', '€0.00', '€1,000.00', 'worktype',     '+3600 seconds',    ['rate' => 1.0, 'duration' => 1010]],
             'a_g1' => [null, 1002.0, null, null, null, null,    null, null, 1000.0, null, null, null, null, null, null,     null, null, null, null,                         '+3600 seconds',    ['rate' => 2.0, 'duration' => 0]],
             // nothing changed => no violation
             'a_x1' => [3600, 1000.0, null, null, null, null,    null, 3600, 1000.0, null, null, null, null, null, null,     null, null, null, null,                         '+3600 seconds',    ['rate' => 1000.0, 'duration' => 3600], new Rate(1000.0, 0.00)],
             // date changed => violation
-            'a_x2' => [3600, 1000.0, null, null, null, null,    'month', 3600, 1000.0, null, null, null, null, null, null,  '€1,000.00', '€0.00', '€1,000.00', 'activity',     '+3600 seconds',    ['rate' => 999.0, 'duration' => 3599, 'begin' => new DateTime('2021-03-17 16:15:00'), 'end' => new DateTime('2021-03-17 17:15:01'), 'billable' => true], new Rate(1000.0, 0.00)],
+            'a_x2' => [3600, 1000.0, null, null, null, null,    'month', 3600, 1000.0, null, null, null, null, null, null,  '€1,000.00', '€0.00', '€1,000.00', 'worktype',     '+3600 seconds',    ['rate' => 999.0, 'duration' => 3599, 'begin' => new DateTime('2021-03-17 16:15:00'), 'end' => new DateTime('2021-03-17 17:15:01'), 'billable' => true], new Rate(1000.0, 0.00)],
             // date changed but not violation was raised
             'a_x3' => [3600, 1000.0, null, null, null, null,    'month', 3600, 1000.0, null, null, null, null, null, null,  null, null, null, null,                         '+3600 seconds',    ['rate' => 999.0, 'duration' => 3599, 'begin' => new DateTime('2021-03-17 16:15:00'), 'end' => new DateTime('2021-03-17 17:15:01'), 'billable' => false], new Rate(1000.0, 0.00)],
             'a_x4' => [3600, 1000.0, null, null, null, null,    'month', 3600, 1000.0, null, null, null, null, null, null,  null, null, null, null,                         '+3600 seconds',    ['rate' => 1000.0, 'duration' => 3600, 'begin' => new DateTime('2021-03-17 16:15:00'), 'end' => new DateTime('2021-03-17 17:15:01'), 'billable' => true], new Rate(1000.0, 0.00)],
@@ -271,16 +271,16 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
     /**
      * @dataProvider getViolationTestData
      */
-    public function testWithActivityTimeBudget(
-        ?int $activityDuration,
-        ?float $activityRate,
+    public function testWithWorktypeTimeBudget(
+        ?int $worktypeDuration,
+        ?float $worktypeRate,
         ?int $projectDuration,
         ?float $projectRate,
         ?int $customerDuration,
         ?float $customerRate,
-        ?string $activityBudgetType,
-        ?int $activityTimeBudget,
-        ?float $activityBudget,
+        ?string $worktypeBudgetType,
+        ?int $worktypeTimeBudget,
+        ?float $worktypeBudget,
         ?string $projectBudgetType,
         ?int $projectTimeBudget,
         ?float $projectBudget,
@@ -295,14 +295,14 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
         array $rawData = [],
         ?Rate $rate = null
     ) {
-        $activityStatistic = new ActivityStatistic();
-        if ($activityDuration !== null) {
-            $activityStatistic->setDuration($activityDuration);
-            $activityStatistic->setDurationBillable($activityDuration);
+        $worktypeStatistic = new WorktypeStatistic();
+        if ($worktypeDuration !== null) {
+            $worktypeStatistic->setDuration($worktypeDuration);
+            $worktypeStatistic->setDurationBillable($worktypeDuration);
         }
-        if ($activityRate !== null) {
-            $activityStatistic->setRate($activityRate);
-            $activityStatistic->setRateBillable($activityRate);
+        if ($worktypeRate !== null) {
+            $worktypeStatistic->setRate($worktypeRate);
+            $worktypeStatistic->setRateBillable($worktypeRate);
         }
 
         $projectStatistic = new ProjectStatistic();
@@ -331,11 +331,11 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
 
         $customer = null;
         $project = null;
-        $activity = null;
+        $worktype = null;
 
         if (!empty($rawData)) {
-            if (!\array_key_exists('activity', $rawData)) {
-                $rawData['activity'] = 1;
+            if (!\array_key_exists('worktype', $rawData)) {
+                $rawData['worktype'] = 1;
             }
             if (!\array_key_exists('billable', $rawData)) {
                 $rawData['billable'] = true;
@@ -358,22 +358,22 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
             if (!\array_key_exists('end', $rawData)) {
                 $rawData['end'] = clone $end;
             }
-            $activity = $this->createMock(Activity::class);
-            $activity->method('getId')->willReturn($rawData['activity']);
-            $activity->method('isMonthlyBudget')->willReturn(false);
-            if ($activityBudgetType !== null) {
-                $activity->method('getBudgetType')->willReturn($activityBudgetType);
-                $activity->method('isMonthlyBudget')->willReturn($activityBudgetType === 'month');
+            $worktype = $this->createMock(Worktype::class);
+            $worktype->method('getId')->willReturn($rawData['worktype']);
+            $worktype->method('isMonthlyBudget')->willReturn(false);
+            if ($worktypeBudgetType !== null) {
+                $worktype->method('getBudgetType')->willReturn($worktypeBudgetType);
+                $worktype->method('isMonthlyBudget')->willReturn($worktypeBudgetType === 'month');
             }
-            if ($activityTimeBudget !== null) {
-                $activity->method('getTimeBudget')->willReturn($activityTimeBudget);
-                $activity->method('hasTimeBudget')->willReturn(true);
-                $activity->method('hasBudgets')->willReturn(true);
+            if ($worktypeTimeBudget !== null) {
+                $worktype->method('getTimeBudget')->willReturn($worktypeTimeBudget);
+                $worktype->method('hasTimeBudget')->willReturn(true);
+                $worktype->method('hasBudgets')->willReturn(true);
             }
-            if ($activityBudget !== null) {
-                $activity->method('getBudget')->willReturn($activityBudget);
-                $activity->method('hasBudget')->willReturn(true);
-                $activity->method('hasBudgets')->willReturn(true);
+            if ($worktypeBudget !== null) {
+                $worktype->method('getBudget')->willReturn($worktypeBudget);
+                $worktype->method('hasBudget')->willReturn(true);
+                $worktype->method('hasBudgets')->willReturn(true);
             }
 
             $customer = $this->createMock(Customer::class);
@@ -422,15 +422,15 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
             $timesheet->method('getDuration')->willReturn($end->getTimestamp() - $begin->getTimestamp());
             $timesheet->method('getUser')->willReturn(new User());
             $timesheet->method('getProject')->willReturn($project);
-            $timesheet->method('getActivity')->willReturn($activity);
+            $timesheet->method('getWorktype')->willReturn($worktype);
             $timesheet->method('isBillable')->willReturn($rawData['billable']);
         } else {
-            $activity = new Activity();
-            if ($activityTimeBudget !== null) {
-                $activity->setTimeBudget($activityTimeBudget);
+            $worktype = new Worktype();
+            if ($worktypeTimeBudget !== null) {
+                $worktype->setTimeBudget($worktypeTimeBudget);
             }
-            if ($activityBudget !== null) {
-                $activity->setBudget($activityBudget);
+            if ($worktypeBudget !== null) {
+                $worktype->setBudget($worktypeBudget);
             }
 
             $customer = new Customer('foo');
@@ -455,12 +455,12 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
             $timesheet->setEnd($end);
             $timesheet->setUser(new User());
             $timesheet->setProject($project);
-            $timesheet->setActivity($activity);
+            $timesheet->setWorktype($worktype);
         }
 
-        $activityBudgetStatisticModel = new ActivityBudgetStatisticModel($activity);
-        $activityBudgetStatisticModel->setStatistic($activityStatistic);
-        $activityBudgetStatisticModel->setStatisticTotal($activityStatistic);
+        $worktypeBudgetStatisticModel = new WorktypeBudgetStatisticModel($worktype);
+        $worktypeBudgetStatisticModel->setStatistic($worktypeStatistic);
+        $worktypeBudgetStatisticModel->setStatisticTotal($worktypeStatistic);
 
         $projectBudgetStatisticModel = new ProjectBudgetStatisticModel($project);
         $projectBudgetStatisticModel->setStatistic($projectStatistic);
@@ -470,7 +470,7 @@ class TimesheetBudgetUsedValidatorTest extends ConstraintValidatorTestCase
         $customerBudgetStatisticModel->setStatistic($customerStatistic);
         $customerBudgetStatisticModel->setStatisticTotal($customerStatistic);
 
-        $this->validator = $this->createValidator(false, $activityBudgetStatisticModel, $projectBudgetStatisticModel, $customerBudgetStatisticModel, $rawData, $rate);
+        $this->validator = $this->createValidator(false, $worktypeBudgetStatisticModel, $projectBudgetStatisticModel, $customerBudgetStatisticModel, $rawData, $rate);
         $this->validator->initialize($this->context);
 
         $this->validator->validate($timesheet, new TimesheetBudgetUsed());

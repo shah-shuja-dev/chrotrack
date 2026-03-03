@@ -222,8 +222,8 @@
         <source>timesheet.rules.lockdown_period_timezone</source>
         <target>Időzóna (ha üres, az adott felhasználó időzónája van használva)</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>Az előző hetekből átvett bejegyzések száma</target>
       </trans-unit>
       <trans-unit id="udkGKEU" resname="authentication">

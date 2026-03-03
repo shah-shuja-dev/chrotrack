@@ -9,7 +9,7 @@
 
 namespace App\Tests\Widget\Type;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Project;
 use App\Entity\User;
 use App\Repository\TimesheetRepository;
@@ -64,8 +64,8 @@ class PaginatedWorkingTimeChartTest extends TestCase
 
     public function testGetData()
     {
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(42);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(42);
 
         $project = $this->createMock(Project::class);
         $project->method('getId')->willReturn(4711);
@@ -92,8 +92,8 @@ class PaginatedWorkingTimeChartTest extends TestCase
 
     public function testGetDataWithFinancialYear()
     {
-        $activity = $this->createMock(Activity::class);
-        $activity->method('getId')->willReturn(42);
+        $worktype = $this->createMock(Worktype::class);
+        $worktype->method('getId')->willReturn(42);
 
         $project = $this->createMock(Project::class);
         $project->method('getId')->willReturn(4711);

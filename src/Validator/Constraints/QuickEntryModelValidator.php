@@ -34,10 +34,10 @@ final class QuickEntryModelValidator extends ConstraintValidator
         }
 
         if ($model->hasExistingTimesheet() || $model->hasNewTimesheet()) {
-            if ($model->getActivity() === null) {
-                $this->context->buildViolation($constraint->messageActivityRequired)
-                    ->atPath('activity')
-                    ->setCode(QuickEntryModelConstraint::ACTIVITY_REQUIRED)
+            if ($model->getWorktype() === null) {
+                $this->context->buildViolation($constraint->messageWorktypeRequired)
+                    ->atPath('worktype')
+                    ->setCode(QuickEntryModelConstraint::WORKTYPE_REQUIRED)
                     ->addViolation();
             }
 

@@ -9,7 +9,7 @@
 
 namespace App\Tests\Export\Timesheet;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Export\Timesheet\HtmlRenderer;
 use App\Project\ProjectStatisticService;
 use Symfony\Component\EventDispatcher\EventDispatcher;
@@ -28,7 +28,7 @@ class HtmlRendererTest extends AbstractRendererTest
             $this->createMock(Environment::class),
             new EventDispatcher(),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
 
         $this->assertEquals('print', $sut->getId());
@@ -48,7 +48,7 @@ class HtmlRendererTest extends AbstractRendererTest
             $twig,
             new EventDispatcher(),
             $this->createMock(ProjectStatisticService::class),
-            $this->createMock(ActivityStatisticService::class)
+            $this->createMock(WorktypeStatisticService::class)
         );
 
         $response = $this->render($sut);

@@ -258,12 +258,12 @@
         <source>theme.avatar_url</source>
         <target>Permiteți utilizarea de URL-uri pentru imaginile avatarurilor</target>
       </trans-unit>
-      <trans-unit id="xa6f6fq" resname="quick_entry.recent_activities">
-        <source>quick_entry.recent_activities</source>
+      <trans-unit id="xa6f6fq" resname="quick_entry.recent_worktypes">
+        <source>quick_entry.recent_worktypes</source>
         <target>Numărul de înregistrări preluate din săptămânile anterioare</target>
       </trans-unit>
-      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_activity_weeks">
-        <source>quick_entry.recent_activity_weeks</source>
+      <trans-unit id="Vp1e9qb" resname="quick_entry.recent_worktype_weeks">
+        <source>quick_entry.recent_worktype_weeks</source>
         <target state="translated">Preia intrările din ultimele X săptămâni (gol sau 0 pentru toate timpurile)</target>
       </trans-unit>
       <trans-unit id="KbAqHBa" resname="quick_entry.minimum_rows">
@@ -298,8 +298,8 @@
         <source>allowed_replacer</source>
         <target state="translated">Înlocuitor permis: %replacer%</target>
       </trans-unit>
-      <trans-unit id="12sQGSo" resname="activity.allow_inline_create">
-        <source>activity.allow_inline_create</source>
+      <trans-unit id="12sQGSo" resname="worktype.allow_inline_create">
+        <source>worktype.allow_inline_create</source>
         <target state="translated">Permiteți crearea de activități în forma de urmărire a timpului</target>
       </trans-unit>
     </body>

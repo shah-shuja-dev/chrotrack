@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target>Tạo một nhóm mới để giới hạn quyền truy cập</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target state="translated">Hoạt động có quyền truy cập bị giới hạn, vì quyền của nhóm được đặt cho dự án và/hoặc khách hàng.</target>
       </trans-unit>
     </body>

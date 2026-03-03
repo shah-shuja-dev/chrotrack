@@ -37,7 +37,7 @@ class InvoiceItemTest extends TestCase
         self::assertEquals('bar2', $sut->getAdditionalField('foo'));
         self::assertEquals(0, $sut->getAmount());
         self::assertNull($sut->getBegin());
-        self::assertNull($sut->getActivity());
+        self::assertNull($sut->getWorktype());
         self::assertNull($sut->getUser());
         self::assertNull($sut->getDescription());
         self::assertEquals(0, $sut->getDuration());

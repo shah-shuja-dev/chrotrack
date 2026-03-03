@@ -94,9 +94,9 @@ class ProjectEditForm extends AbstractType
                 'customers' => $customer,
                 'query_builder_for_user' => true,
             ], $customerOptions))
-            ->add('globalActivities', YesNoType::class, [
-                'label' => 'globalActivities',
-                'help' => 'help.globalActivities'
+            ->add('globalWorktypes', YesNoType::class, [
+                'label' => 'globalWorktypes',
+                'help' => 'help.globalWorktypes'
             ])
         ;
 

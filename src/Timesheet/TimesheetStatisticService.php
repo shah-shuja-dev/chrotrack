@@ -113,7 +113,7 @@ final class TimesheetStatisticService
             ->addSelect('t.billable as billable')
             ->addSelect('IDENTITY(t.user) as user')
             ->addSelect('IDENTITY(t.project) as project')
-            ->addSelect('IDENTITY(t.activity) as activity')
+            ->addSelect('IDENTITY(t.worktype) as worktype')
             ->addSelect('DATE(t.date) as date')
             ->where($qb->expr()->isNotNull('t.end'))
             ->andWhere($qb->expr()->between('t.begin', ':begin', ':end'))
@@ -123,7 +123,7 @@ final class TimesheetStatisticService
             ->setParameter('user', $users)
             ->groupBy('date')
             ->addGroupBy('project')
-            ->addGroupBy('activity')
+            ->addGroupBy('worktype')
             ->addGroupBy('user')
             ->addGroupBy('billable')
         ;
@@ -133,16 +133,16 @@ final class TimesheetStatisticService
         foreach ($results as $row) {
             $uid = (string) $row['user'];
             $pid = (string) $row['project'];
-            $aid = (string) $row['activity'];
+            $aid = (string) $row['worktype'];
             if (!isset($stats[$uid][$pid])) {
-                $stats[$uid][$pid] = ['project' => $pid, 'activities' => []];
+                $stats[$uid][$pid] = ['project' => $pid, 'worktypes' => []];
             }
-            if (!isset($stats[$uid][$pid]['activities'][$aid])) {
-                $stats[$uid][$pid]['activities'][$aid] = ['activity' => $aid, 'data' => new DailyStatistic($begin, $end, $usersById[$uid])];
+            if (!isset($stats[$uid][$pid]['worktypes'][$aid])) {
+                $stats[$uid][$pid]['worktypes'][$aid] = ['worktype' => $aid, 'data' => new DailyStatistic($begin, $end, $usersById[$uid])];
             }
 
             /** @var DailyStatistic $days */
-            $days = $stats[$uid][$pid]['activities'][$aid]['data'];
+            $days = $stats[$uid][$pid]['worktypes'][$aid]['data'];
             $day = $days->getDayByReportDate($row['date']);
 
             if ($day === null) {
@@ -190,7 +190,7 @@ final class TimesheetStatisticService
             ->addSelect('t.billable as billable')
             ->addSelect('IDENTITY(t.user) as user')
             ->addSelect('IDENTITY(t.project) as project')
-            ->addSelect('IDENTITY(t.activity) as activity')
+            ->addSelect('IDENTITY(t.worktype) as worktype')
             ->addSelect('YEAR(t.date) as year')
             ->addSelect('MONTH(t.date) as month')
             ->where($qb->expr()->isNotNull('t.end'))
@@ -202,7 +202,7 @@ final class TimesheetStatisticService
             ->groupBy('year')
             ->addGroupBy('month')
             ->addGroupBy('project')
-            ->addGroupBy('activity')
+            ->addGroupBy('worktype')
             ->addGroupBy('user')
             ->addGroupBy('billable')
         ;
@@ -212,16 +212,16 @@ final class TimesheetStatisticService
         foreach ($results as $row) {
             $uid = (string) $row['user'];
             $pid = (string) $row['project'];
-            $aid = (string) $row['activity'];
+            $aid = (string) $row['worktype'];
             if (!isset($stats[$uid][$pid])) {
-                $stats[$uid][$pid] = ['project' => $pid, 'activities' => []];
+                $stats[$uid][$pid] = ['project' => $pid, 'worktypes' => []];
             }
-            if (!isset($stats[$uid][$pid]['activities'][$aid])) {
-                $stats[$uid][$pid]['activities'][$aid] = ['activity' => $aid, 'data' => new MonthlyStatistic($begin, $end, $usersById[$uid])];
+            if (!isset($stats[$uid][$pid]['worktypes'][$aid])) {
+                $stats[$uid][$pid]['worktypes'][$aid] = ['worktype' => $aid, 'data' => new MonthlyStatistic($begin, $end, $usersById[$uid])];
             }
 
             /** @var MonthlyStatistic $months */
-            $months = $stats[$uid][$pid]['activities'][$aid]['data'];
+            $months = $stats[$uid][$pid]['worktypes'][$aid]['data'];
             $month = $months->getMonth((string) $row['year'], (string) $row['month']);
 
             if ($month === null) {

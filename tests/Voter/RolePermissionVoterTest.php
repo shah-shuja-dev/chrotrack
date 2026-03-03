@@ -9,7 +9,7 @@
 
 namespace App\Tests\Voter;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\User;
 use App\Voter\RolePermissionVoter;
 use Symfony\Component\Security\Core\Authentication\Token\UsernamePasswordToken;
@@ -102,7 +102,7 @@ class RolePermissionVoterTest extends AbstractVoterTest
             }
         }
         foreach ([$userNoRole, $userStandard] as $user) {
-            foreach (['view_activity' => null] as $permission => $entity) {
+            foreach (['view_worktype' => null] as $permission => $entity) {
                 yield [$user, $entity, $permission, $result];
             }
         }
@@ -120,11 +120,11 @@ class RolePermissionVoterTest extends AbstractVoterTest
         // ================== ABSTAIN ==================
         $result = VoterInterface::ACCESS_ABSTAIN;
         foreach ([$userAdmin, $userSuperAdmin] as $user) {
-            yield [$user, new Activity(), 'view', $result];
-            yield [$user, new Activity(), 'edit', $result];
-            yield [$user, new Activity(), 'delete', $result];
-            yield [$user, new Activity(), 'ROLE_USER', $result];
-            yield [$user, new Activity(), 'ROLE_ADMIN', $result];
+            yield [$user, new Worktype(), 'view', $result];
+            yield [$user, new Worktype(), 'edit', $result];
+            yield [$user, new Worktype(), 'delete', $result];
+            yield [$user, new Worktype(), 'ROLE_USER', $result];
+            yield [$user, new Worktype(), 'ROLE_ADMIN', $result];
             yield [$user, new \stdClass(), 'view', $result];
             yield [$user, null, 'edit', $result];
             yield [$user, $user, 'delete', $result];

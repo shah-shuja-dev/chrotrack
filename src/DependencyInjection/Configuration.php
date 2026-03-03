@@ -53,7 +53,7 @@ final class Configuration implements ConfigurationInterface
                 ->append($this->getLdapNode())
                 ->append($this->getSamlNode())
                 ->append($this->getQuickEntryNode())
-                ->append($this->getActivityNode())
+                ->append($this->getWorktypeNode())
                 ->append($this->getProjectNode())
                 ->append($this->getFeaturesNode())
             ->end()
@@ -90,10 +90,10 @@ final class Configuration implements ConfigurationInterface
         $node
             ->addDefaultsIfNotSet()
             ->children()
-                ->integerNode('recent_activities')
+                ->integerNode('recent_worktypes')
                     ->defaultValue(5)
                 ->end()
-                ->integerNode('recent_activity_weeks')
+                ->integerNode('recent_worktype_weeks')
                     ->defaultNull()
                 ->end()
                 ->integerNode('minimum_rows')
@@ -123,9 +123,9 @@ final class Configuration implements ConfigurationInterface
         return $node;
     }
 
-    private function getActivityNode(): ArrayNodeDefinition
+    private function getWorktypeNode(): ArrayNodeDefinition
     {
-        $builder = new TreeBuilder('activity');
+        $builder = new TreeBuilder('worktype');
         /** @var ArrayNodeDefinition $node */
         $node = $builder->getRootNode();
 
@@ -307,7 +307,7 @@ final class Configuration implements ConfigurationInterface
                         ->integerNode('long_running_duration')
                             ->defaultValue(0)
                         ->end()
-                        ->booleanNode('require_activity')
+                        ->booleanNode('require_worktype')
                             ->defaultTrue()
                         ->end()
                     ->end()
@@ -436,8 +436,8 @@ final class Configuration implements ConfigurationInterface
                 ->end()
                 ->booleanNode('dragdrop_data')->defaultFalse()->end()
                 ->enumNode('title_pattern')
-                    ->values(['{activity}', '{project}', '{customer}', '{description}'])
-                    ->defaultValue('{activity}')
+                    ->values(['{worktype}', '{project}', '{customer}', '{description}'])
+                    ->defaultValue('{worktype}')
                 ->end()
             ->end()
         ;

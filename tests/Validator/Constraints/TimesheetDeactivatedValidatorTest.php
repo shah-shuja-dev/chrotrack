@@ -9,7 +9,7 @@
 
 namespace App\Tests\Validator\Constraints;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Timesheet;
@@ -50,25 +50,25 @@ class TimesheetDeactivatedValidatorTest extends ConstraintValidatorTestCase
         $begin = new \DateTime('-10 hour');
         $customer = new Customer('foo');
         $customer->setVisible(false);
-        $activity = new Activity();
-        $activity->setVisible(false);
+        $worktype = new Worktype();
+        $worktype->setVisible(false);
         $project = new Project();
         $project->setVisible(false);
         $project->setCustomer($customer);
-        $activity->setProject($project);
+        $worktype->setProject($project);
 
         $timesheet = new Timesheet();
         $timesheet
             ->setBegin($begin)
-            ->setActivity($activity)
+            ->setWorktype($worktype)
             ->setProject($project)
         ;
 
         $this->validator->validate($timesheet, new TimesheetDeactivated(['message' => 'myMessage']));
 
-        $this->buildViolation(TimesheetDeactivated::getErrorName(TimesheetDeactivated::DISABLED_ACTIVITY_ERROR))
-            ->atPath('property.path.activity')
-            ->setCode(TimesheetDeactivated::DISABLED_ACTIVITY_ERROR)
+        $this->buildViolation(TimesheetDeactivated::getErrorName(TimesheetDeactivated::DISABLED_WORKTYPE_ERROR))
+            ->atPath('property.path.worktype')
+            ->setCode(TimesheetDeactivated::DISABLED_WORKTYPE_ERROR)
             ->buildNextViolation(TimesheetDeactivated::getErrorName(TimesheetDeactivated::DISABLED_PROJECT_ERROR))
             ->atPath('property.path.project')
             ->setCode(TimesheetDeactivated::DISABLED_PROJECT_ERROR)

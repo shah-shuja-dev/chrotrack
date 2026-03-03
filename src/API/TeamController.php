@@ -9,13 +9,13 @@
 
 namespace App\API;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\Team;
 use App\Entity\User;
 use App\Form\API\TeamApiEditForm;
-use App\Repository\ActivityRepository;
+use App\Repository\WorktypeRepository;
 use App\Repository\CustomerRepository;
 use App\Repository\ProjectRepository;
 use App\Repository\TeamRepository;
@@ -324,23 +324,23 @@ final class TeamController extends BaseApiController
     }
 
     /**
-     * Grant the team access to an activity
+     * Grant the team access to an worktype
      */
     #[IsGranted('edit_team')]
-    #[OA\Post(responses: [new OA\Response(response: 200, description: 'Adds a new activity to a team.', content: new OA\JsonContent(ref: '#/components/schemas/Team'))])]
+    #[OA\Post(responses: [new OA\Response(response: 200, description: 'Adds a new worktype to a team.', content: new OA\JsonContent(ref: '#/components/schemas/Team'))])]
     #[OA\Parameter(name: 'id', in: 'path', description: 'The team that is granted access', required: true)]
-    #[OA\Parameter(name: 'activityId', in: 'path', description: 'The activity to grant acecess to (Activity ID)', required: true)]
-    #[Rest\Post(path: '/{id}/activities/{activityId}', name: 'post_team_activity', requirements: ['id' => '\d+', 'activityId' => '\d+'])]
+    #[OA\Parameter(name: 'worktypeId', in: 'path', description: 'The worktype to grant acecess to (Worktype ID)', required: true)]
+    #[Rest\Post(path: '/{id}/worktypes/{worktypeId}', name: 'post_team_worktype', requirements: ['id' => '\d+', 'worktypeId' => '\d+'])]
     #[ApiSecurity(name: 'apiUser')]
     #[ApiSecurity(name: 'apiToken')]
-    public function postActivityAction(Team $team, #[MapEntity(mapping: ['activityId' => 'id'])] Activity $activity, ActivityRepository $activityRepository): Response
+    public function postWorktypeAction(Team $team, #[MapEntity(mapping: ['worktypeId' => 'id'])] Worktype $worktype, WorktypeRepository $worktypeRepository): Response
     {
-        if ($team->hasActivity($activity)) {
-            throw new BadRequestHttpException('Team has already access to activity');
+        if ($team->hasWorktype($worktype)) {
+            throw new BadRequestHttpException('Team has already access to worktype');
         }
 
-        $team->addActivity($activity);
-        $activityRepository->saveActivity($activity);
+        $team->addWorktype($worktype);
+        $worktypeRepository->saveWorktype($worktype);
 
         $view = new View($team, Response::HTTP_OK);
         $view->getContext()->setGroups(self::GROUPS_ENTITY);
@@ -349,23 +349,23 @@ final class TeamController extends BaseApiController
     }
 
     /**
-     * Revokes access for an activity from a team
+     * Revokes access for an worktype from a team
      */
     #[IsGranted('edit_team')]
-    #[OA\Delete(responses: [new OA\Response(response: 200, description: 'Removes a activity from the team.', content: new OA\JsonContent(ref: '#/components/schemas/Team'))])]
+    #[OA\Delete(responses: [new OA\Response(response: 200, description: 'Removes a worktype from the team.', content: new OA\JsonContent(ref: '#/components/schemas/Team'))])]
     #[OA\Parameter(name: 'id', in: 'path', description: 'The team whose permission will be revoked', required: true)]
-    #[OA\Parameter(name: 'activityId', in: 'path', description: 'The activity to remove (Activity ID)', required: true)]
+    #[OA\Parameter(name: 'worktypeId', in: 'path', description: 'The worktype to remove (Worktype ID)', required: true)]
     #[ApiSecurity(name: 'apiUser')]
     #[ApiSecurity(name: 'apiToken')]
-    #[Rest\Delete(path: '/{id}/activities/{activityId}', name: 'delete_team_activity', requirements: ['id' => '\d+', 'activityId' => '\d+'])]
-    public function deleteActivityAction(Team $team, #[MapEntity(mapping: ['activityId' => 'id'])] Activity $activity, ActivityRepository $activityRepository): Response
+    #[Rest\Delete(path: '/{id}/worktypes/{worktypeId}', name: 'delete_team_worktype', requirements: ['id' => '\d+', 'worktypeId' => '\d+'])]
+    public function deleteWorktypeAction(Team $team, #[MapEntity(mapping: ['worktypeId' => 'id'])] Worktype $worktype, WorktypeRepository $worktypeRepository): Response
     {
-        if (!$team->hasActivity($activity)) {
-            throw new BadRequestHttpException('Activity is not assigned to the team');
+        if (!$team->hasWorktype($worktype)) {
+            throw new BadRequestHttpException('Worktype is not assigned to the team');
         }
 
-        $team->removeActivity($activity);
-        $activityRepository->saveActivity($activity);
+        $team->removeWorktype($worktype);
+        $worktypeRepository->saveWorktype($worktype);
 
         $view = new View($team, Response::HTTP_OK);
         $view->getContext()->setGroups(self::GROUPS_ENTITY);

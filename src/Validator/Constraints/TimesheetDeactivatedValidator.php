@@ -30,14 +30,14 @@ final class TimesheetDeactivatedValidator extends ConstraintValidator
             throw new UnexpectedTypeException($value, TimesheetEntity::class);
         }
 
-        $this->validateActivityAndProject($value, $this->context);
+        $this->validateWorktypeAndProject($value, $this->context);
     }
 
     /**
      * @param TimesheetEntity $timesheet
      * @param ExecutionContextInterface $context
      */
-    protected function validateActivityAndProject(TimesheetEntity $timesheet, ExecutionContextInterface $context): void
+    protected function validateWorktypeAndProject(TimesheetEntity $timesheet, ExecutionContextInterface $context): void
     {
         $timesheetEnd = $timesheet->getEnd();
         $newOrStarted = null === $timesheetEnd || $timesheet->getId() === null;
@@ -46,12 +46,12 @@ final class TimesheetDeactivatedValidator extends ConstraintValidator
             return;
         }
 
-        $activity = $timesheet->getActivity();
-        if (null !== $activity && !$activity->isVisible()) {
-            $context->buildViolation(TimesheetDeactivated::getErrorName(TimesheetDeactivated::DISABLED_ACTIVITY_ERROR))
-                ->atPath('activity')
+        $worktype = $timesheet->getWorktype();
+        if (null !== $worktype && !$worktype->isVisible()) {
+            $context->buildViolation(TimesheetDeactivated::getErrorName(TimesheetDeactivated::DISABLED_WORKTYPE_ERROR))
+                ->atPath('worktype')
                 ->setTranslationDomain('validators')
-                ->setCode(TimesheetDeactivated::DISABLED_ACTIVITY_ERROR)
+                ->setCode(TimesheetDeactivated::DISABLED_WORKTYPE_ERROR)
                 ->addViolation();
         }
 

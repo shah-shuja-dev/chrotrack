@@ -9,10 +9,10 @@
 
 namespace App\Export\Base;
 
-use App\Activity\ActivityStatisticService;
+use App\Worktype\WorktypeStatisticService;
 use App\Entity\ExportableItem;
 use App\Entity\MetaTableTypeInterface;
-use App\Event\ActivityMetaDisplayEvent;
+use App\Event\WorktypeMetaDisplayEvent;
 use App\Event\CustomerMetaDisplayEvent;
 use App\Event\MetaDisplayEventInterface;
 use App\Event\ProjectMetaDisplayEvent;
@@ -42,7 +42,7 @@ class HtmlRenderer
         protected Environment $twig,
         protected EventDispatcherInterface $dispatcher,
         private ProjectStatisticService $projectStatisticService,
-        private ActivityStatisticService $activityStatisticService
+        private WorktypeStatisticService $worktypeStatisticService
     ) {
     }
 
@@ -85,7 +85,7 @@ class HtmlRenderer
         $timesheetMetaFields = $this->findMetaColumns(new TimesheetMetaDisplayEvent($query, TimesheetMetaDisplayEvent::EXPORT));
         $customerMetaFields = $this->findMetaColumns(new CustomerMetaDisplayEvent($customerQuery, CustomerMetaDisplayEvent::EXPORT));
         $projectMetaFields = $this->findMetaColumns(new ProjectMetaDisplayEvent($query, ProjectMetaDisplayEvent::EXPORT));
-        $activityMetaFields = $this->findMetaColumns(new ActivityMetaDisplayEvent($query, ActivityMetaDisplayEvent::EXPORT));
+        $worktypeMetaFields = $this->findMetaColumns(new WorktypeMetaDisplayEvent($query, WorktypeMetaDisplayEvent::EXPORT));
 
         $event = new UserPreferenceDisplayEvent(UserPreferenceDisplayEvent::EXPORT);
         $this->dispatcher->dispatch($event);
@@ -98,11 +98,11 @@ class HtmlRenderer
             'query' => $query,
             'summaries' => $summary,
             'budgets' => $this->calculateProjectBudget($timesheets, $query, $this->projectStatisticService),
-            'activity_budgets' => $this->calculateActivityBudget($timesheets, $query, $this->activityStatisticService),
+            'worktype_budgets' => $this->calculateWorktypeBudget($timesheets, $query, $this->worktypeStatisticService),
             'timesheetMetaFields' => $timesheetMetaFields,
             'customerMetaFields' => $customerMetaFields,
             'projectMetaFields' => $projectMetaFields,
-            'activityMetaFields' => $activityMetaFields,
+            'worktypeMetaFields' => $worktypeMetaFields,
             'userPreferences' => $userPreferences,
         ], $this->getOptions($query)));
 

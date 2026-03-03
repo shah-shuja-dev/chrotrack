@@ -9,7 +9,7 @@
 
 namespace App\Voter;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\Project;
 use App\Entity\User;
@@ -18,12 +18,12 @@ use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
 
 /**
- * @extends Voter<string, Activity|Project|Customer|string>
+ * @extends Voter<string, Worktype|Project|Customer|string>
  */
 final class EntityMultiRoleVoter extends Voter
 {
     /**
-     * support rules based on the given activity/project/customer
+     * support rules based on the given worktype/project/customer
      */
     private const ALLOWED_ATTRIBUTES = [
         'budget_money',
@@ -35,7 +35,7 @@ final class EntityMultiRoleVoter extends Voter
     private const ALLOWED_SUBJECTS = [
         'customer',
         'project',
-        'activity',
+        'worktype',
     ];
 
     public function __construct(private RolePermissionManager $permissionManager)
@@ -52,7 +52,7 @@ final class EntityMultiRoleVoter extends Voter
             return true;
         }
 
-        if ($subject instanceof Activity || $subject instanceof Project || $subject instanceof Customer) {
+        if ($subject instanceof Worktype || $subject instanceof Project || $subject instanceof Customer) {
             return true;
         }
 
@@ -71,8 +71,8 @@ final class EntityMultiRoleVoter extends Voter
 
         if (\is_string($subject) && \in_array($subject, self::ALLOWED_SUBJECTS)) {
             $suffix = $subject;
-        } elseif ($subject instanceof Activity) {
-            $suffix = 'activity';
+        } elseif ($subject instanceof Worktype) {
+            $suffix = 'worktype';
         } elseif ($subject instanceof Project) {
             $suffix = 'project';
         } elseif ($subject instanceof Customer) {

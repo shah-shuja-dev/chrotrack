@@ -9,7 +9,7 @@
 
 namespace App\Tests\Entity;
 
-use App\Entity\Activity;
+use App\Entity\Worktype;
 use App\Entity\Customer;
 use App\Entity\CustomerMeta;
 use App\Entity\EntityWithMetaFields;
@@ -33,9 +33,9 @@ class CustomerMetaTest extends AbstractMetaEntityTest
     public function testSetEntityThrowsException()
     {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Expected instanceof Customer, received "App\Entity\Activity"');
+        $this->expectExceptionMessage('Expected instanceof Customer, received "App\Entity\Worktype"');
 
         $sut = new CustomerMeta();
-        $sut->setEntity(new Activity());
+        $sut->setEntity(new Worktype());
     }
 }

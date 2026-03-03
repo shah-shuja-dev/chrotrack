@@ -24,7 +24,7 @@ final class TimesheetBillableType extends AbstractType
     {
         $resolver->setDefaults([
             'documentation' => [
-                'description' => 'Whether this item should be refundable (yes) or not (no) or if it should be calculated by inherited settings from customer, project and activity (auto).',
+                'description' => 'Whether this item should be refundable (yes) or not (no) or if it should be calculated by inherited settings from customer, project and worktype (auto).',
             ],
             'label' => 'billable',
             'choices' => [

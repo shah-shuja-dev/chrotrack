@@ -91,8 +91,8 @@
         <source>projects</source>
         <target>Проекты</target>
       </trans-unit>
-      <trans-unit id="YkyVVAY" resname="activities">
-        <source>activities</source>
+      <trans-unit id="YkyVVAY" resname="worktypes">
+        <source>worktypes</source>
         <target>Активность</target>
       </trans-unit>
       <trans-unit id="fftM9nd" resname="users">
@@ -157,8 +157,8 @@
         <source>budget</source>
         <target>Бюджет</target>
       </trans-unit>
-      <trans-unit id="BlGGO.X" resname="activity">
-        <source>activity</source>
+      <trans-unit id="BlGGO.X" resname="worktype">
+        <source>worktype</source>
         <target>Активность</target>
       </trans-unit>
       <trans-unit id="JEIQ5IQ" resname="project">
@@ -451,8 +451,8 @@
         <source>stats.userTotal</source>
         <target>Количество пользователей</target>
       </trans-unit>
-      <trans-unit id="Bor.76M" resname="stats.activityTotal">
-        <source>stats.activityTotal</source>
+      <trans-unit id="Bor.76M" resname="stats.worktypeTotal">
+        <source>stats.worktypeTotal</source>
         <target state="translated">Активности</target>
       </trans-unit>
       <trans-unit id="67uSaR3" resname="stats.projectTotal">
@@ -547,7 +547,7 @@
         <target>Номер заказа</target>
       </trans-unit>
       <!--
-             Navbar - recent entries and activities
+             Navbar - recent entries and worktypes
             -->
       <trans-unit id="dTHY7Mw" resname="timesheet.start">
         <source>timesheet.start</source>
@@ -848,8 +848,8 @@
         <source>exported</source>
         <target>Экспортировано</target>
       </trans-unit>
-      <trans-unit id="WVU_S.A" resname="recent.activities">
-        <source>recent.activities</source>
+      <trans-unit id="WVU_S.A" resname="recent.worktypes">
+        <source>recent.worktypes</source>
         <target>Перезапустить один из последних видов деятельности</target>
       </trans-unit>
       <trans-unit id="OxdYMR3" resname="active.entries">
@@ -1188,8 +1188,8 @@
         <source>about.title</source>
         <target>О ChroTrack</target>
       </trans-unit>
-      <trans-unit id="HNFpvnH" resname="globalActivities">
-        <source>globalActivities</source>
+      <trans-unit id="HNFpvnH" resname="globalWorktypes">
+        <source>globalWorktypes</source>
         <target state="translated">Разрешать глобальные деятельности</target>
       </trans-unit>
       <trans-unit id="nqEYrfk" resname="security.unlock.intro">

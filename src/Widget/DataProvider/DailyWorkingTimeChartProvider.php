@@ -54,7 +54,7 @@ class DailyWorkingTimeChartProvider
             ->orderBy('t.begin', 'DESC')
             ->setParameter('begin', $begin)
             ->setParameter('end', $end)
-            ->leftJoin('t.activity', 'a')
+            ->leftJoin('t.worktype', 'a')
             ->leftJoin('t.project', 'p')
             ->leftJoin('p.customer', 'c')
         ;
@@ -124,13 +124,13 @@ class DailyWorkingTimeChartProvider
                     $detailsId =
                         $result->getProject()->getCustomer()->getId()
                         . '_' . $result->getProject()->getId()
-                        . '_' . $result->getActivity()->getId()
+                        . '_' . $result->getWorktype()->getId()
                     ;
 
                     if (!isset($results[$dateKey]['details'][$detailsId])) {
                         $results[$dateKey]['details'][$detailsId] = [
                             'project' => $result->getProject(),
-                            'activity' => $result->getActivity(),
+                            'worktype' => $result->getWorktype(),
                             'duration' => 0,
                             'rate' => 0,
                             'billable' => 0, // duration

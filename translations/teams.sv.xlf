@@ -26,8 +26,8 @@
         <source>team.create_default</source>
         <target state="translated">Skapa ett nytt arbetslag för att begränsa tillgång</target>
       </trans-unit>
-      <trans-unit id="FC4DW27" resname="team.activity_visibility_inherited">
-        <source>team.activity_visibility_inherited</source>
+      <trans-unit id="FC4DW27" resname="team.worktype_visibility_inherited">
+        <source>team.worktype_visibility_inherited</source>
         <target>Detta projekt har begränsad åtkomst eftersom lagrättigheter är satta för projektet och/eller kunden.</target>
       </trans-unit>
       <trans-unit id="6g81kYY" approved="no" resname="team.member">
