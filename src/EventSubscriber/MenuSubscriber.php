@@ -57,31 +57,13 @@ final class MenuSubscriber implements EventSubscriberInterface
 
         if ($auth->isGranted('view_own_timesheet')) {
             $timesheets = new MenuItemModel('timesheet', 'my_times', 'timesheet', [], 'timesheet');
-            $timesheets->setChildRoutes(['timesheet_export', 'timesheet_edit', 'timesheet_create', 'timesheet_multi_update']);
+            $timesheets->setChildRoutes(['timesheet_edit', 'timesheet_create', 'timesheet_multi_update']);
             $times->addChild($timesheets);
-
-            if ($auth->isGranted('quick-entry')) {
-                $times->addChild(
-                    new MenuItemModel('quick_entry', 'quick_entry.title', 'quick_entry', [], 'weekly-times')
-                );
-            }
-
-            $times->addChild(
-                new MenuItemModel('calendar', 'calendar', 'calendar', [], 'calendar')
-            );
-        }
-
-        $this->addDivider($times);
-
-        if ($auth->isGranted('create_export')) {
-            $times->addChild(
-                new MenuItemModel('export', 'export', 'export', [], 'export')
-            );
         }
 
         if ($auth->isGranted('view_other_timesheet')) {
             $timesheets = new MenuItemModel('timesheet_admin', 'all_times', 'admin_timesheet', [], 'timesheet-team');
-            $timesheets->setChildRoutes(['admin_timesheet_export', 'admin_timesheet_edit', 'admin_timesheet_create', 'admin_timesheet_multi_update']);
+            $timesheets->setChildRoutes(['admin_timesheet_edit', 'admin_timesheet_create', 'admin_timesheet_multi_update']);
             $times->addChild($timesheets);
         }
 
@@ -90,20 +72,6 @@ final class MenuSubscriber implements EventSubscriberInterface
             $menu->addChild($times);
         }
 
-        $contract = new MenuItemModel('contract', 'work_contract', null, [], 'contract');
-        if ($user->hasContractSettings() || $auth->isGranted('contract_other_profile')) {
-            $contract->addChild(new MenuItemModel('contract_status', 'work_times', 'user_contract', [], 'work_times'));
-        }
-
-        if ($contract->hasChildren()) {
-            $menu->addChild($contract);
-        }
-
-        if ($auth->isGranted('view_reporting')) {
-            $reporting = new MenuItemModel('reporting', 'menu.reporting', 'reporting', [], 'reporting');
-            $reporting->setChildRoutes(['report_user_week', 'report_user_month', 'report_weekly_users', 'report_monthly_users', 'report_project_view']);
-            $menu->addChild($reporting);
-        }
 
         // ------------------- invoice menu -------------------
         $invoice = new MenuItemModel('invoices', 'invoices', null, [], 'invoice');

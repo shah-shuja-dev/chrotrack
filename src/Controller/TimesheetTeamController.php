@@ -14,7 +14,6 @@ use App\Entity\Team;
 use App\Entity\Timesheet;
 use App\Entity\User;
 use App\Event\TimesheetMetaDisplayEvent;
-use App\Export\ServiceExport;
 use App\Form\Model\MultiUserTimesheet;
 use App\Form\TimesheetAdminEditForm;
 use App\Form\TimesheetMultiUserEditForm;
@@ -42,12 +41,6 @@ final class TimesheetTeamController extends TimesheetAbstractController
         return $this->index($query, $request, 'admin_timesheet', 'admin_timesheet_paginated', TimesheetMetaDisplayEvent::TEAM_TIMESHEET);
     }
 
-    #[Route(path: '/export/', name: 'admin_timesheet_export', methods: ['GET', 'POST'])]
-    #[IsGranted('export_other_timesheet')]
-    public function exportAction(Request $request, ServiceExport $serviceExport): Response
-    {
-        return $this->export($request, $serviceExport);
-    }
 
     #[Route(path: '/{id}/edit', name: 'admin_timesheet_edit', methods: ['GET', 'POST'])]
     #[IsGranted('edit', 'entry')]
@@ -218,10 +211,6 @@ final class TimesheetTeamController extends TimesheetAbstractController
         return 'admin_timesheet_edit';
     }
 
-    protected function getExportRoute(): string
-    {
-        return 'admin_timesheet_export';
-    }
 
     protected function getMultiUpdateRoute(): string
     {

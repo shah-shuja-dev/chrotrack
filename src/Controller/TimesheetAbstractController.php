@@ -16,14 +16,12 @@ use App\Event\TimesheetDuplicatePostEvent;
 use App\Event\TimesheetDuplicatePreEvent;
 use App\Event\TimesheetMetaDefinitionEvent;
 use App\Event\TimesheetMetaDisplayEvent;
-use App\Export\ServiceExport;
 use App\Form\MultiUpdate\MultiUpdateTable;
 use App\Form\MultiUpdate\MultiUpdateTableDTO;
 use App\Form\MultiUpdate\TimesheetMultiUpdate;
 use App\Form\MultiUpdate\TimesheetMultiUpdateDTO;
 use App\Form\TimesheetEditForm;
 use App\Form\TimesheetPreCreateForm;
-use App\Form\Toolbar\TimesheetExportToolbarForm;
 use App\Form\Toolbar\TimesheetToolbarForm;
 use App\Repository\Query\BaseQuery;
 use App\Repository\Query\TimesheetQuery;
@@ -227,57 +225,6 @@ abstract class TimesheetAbstractController extends AbstractController
             'timesheet' => $copyTimesheet,
             'form' => $form->createView(),
             'template' => $this->getTrackingMode()->getEditTemplate(),
-        ]);
-    }
-
-    protected function export(Request $request, ServiceExport $serviceExport): Response
-    {
-        $query = $this->createDefaultQuery();
-        $query->setOrder(BaseQuery::ORDER_ASC);
-
-        $form = $this->getExportForm($query);
-
-        if ($request->isMethod(Request::METHOD_POST)) {
-            $request->query->set('performSearch', true);
-        }
-
-        if ($this->handleSearch($form, $request)) {
-            return $this->redirectToRoute($this->getExportRoute());
-        }
-
-        $this->prepareQuery($query);
-
-        // make sure that we use the "expected time range"
-        if (null !== $query->getBegin()) {
-            $query->getBegin()->setTime(0, 0, 0);
-        }
-        if (null !== $query->getEnd()) {
-            $query->getEnd()->setTime(23, 59, 59);
-        }
-
-        $entries = $this->repository->getTimesheetResult($query);
-        $stats = $entries->getStatistic();
-
-        // perform the real export
-        if ($request->isMethod(Request::METHOD_POST)) {
-            $type = $request->request->get('exporter');
-            if (null !== $type) {
-                $exporter = $serviceExport->getTimesheetExporterById($type);
-
-                if (null === $exporter) {
-                    $form->addError(new FormError('Invalid timesheet exporter given'));
-                } else {
-                    return $exporter->render($entries->getResults(true), $query);
-                }
-            }
-        }
-
-        return $this->render('timesheet/layout-export.html.twig', [
-            'page_setup' => new PageSetup('export'),
-            'form' => $form->createView(),
-            'route_back' => $this->getTimesheetRoute(),
-            'exporter' => $serviceExport->getTimesheetExporter(),
-            'stats' => $stats,
         ]);
     }
 
@@ -536,16 +483,6 @@ abstract class TimesheetAbstractController extends AbstractController
         ]);
     }
 
-    private function getExportForm(TimesheetQuery $query): FormInterface
-    {
-        return $this->createSearchForm(TimesheetExportToolbarForm::class, $query, [
-            'action' => $this->generateUrl($this->getExportRoute()),
-            'timezone' => $this->getDateTimeFactory()->getTimezone()->getName(),
-            'method' => Request::METHOD_POST,
-            'include_user' => $this->includeUserInForms('toolbar'),
-        ]);
-    }
-
     protected function getPermissionEditExport(): string
     {
         return 'edit_export_own_timesheet';
@@ -596,10 +533,6 @@ abstract class TimesheetAbstractController extends AbstractController
         return 'timesheet_multi_delete';
     }
 
-    protected function getExportRoute(): string
-    {
-        return 'timesheet_export';
-    }
 
     protected function canSeeStartEndTime(): bool
     {

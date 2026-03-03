@@ -11,7 +11,6 @@ namespace App\Controller;
 
 use App\Entity\Timesheet;
 use App\Event\TimesheetMetaDisplayEvent;
-use App\Export\ServiceExport;
 use App\Form\TimesheetEditForm;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -32,13 +31,6 @@ final class TimesheetController extends TimesheetAbstractController
         $query->setPage($page);
 
         return $this->index($query, $request, 'timesheet', 'timesheet_paginated', TimesheetMetaDisplayEvent::TIMESHEET);
-    }
-
-    #[Route(path: '/export/', name: 'timesheet_export', methods: ['GET', 'POST'])]
-    #[IsGranted('export_own_timesheet')]
-    public function exportAction(Request $request, ServiceExport $serviceExport): Response
-    {
-        return $this->export($request, $serviceExport);
     }
 
     #[Route(path: '/{id}/edit', name: 'timesheet_edit', methods: ['GET', 'POST'])]
