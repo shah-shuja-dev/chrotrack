@@ -342,3 +342,43 @@ hr, .dropdown-divider, .hr { border-color: var(--ct-hairline); }
   .navbar-vertical.navbar-expand-lg { width: 100%; }
   .navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 0; }
 }
+
+/* ------------------------------------------------- force the dark skin ---- */
+/* Tabler ships a Bright/Dark switch and defaults to Bright. ChroTrack is a
+   dark-only product, so neutralise the light-skin tokens rather than ship a
+   half-broken Bright option. The skin selector is removed separately. */
+
+html, html[data-bs-theme="light"], body.theme-light {
+  --tblr-body-bg: var(--ct-base);
+  --tblr-body-color: var(--ct-ink);
+  --tblr-secondary: var(--ct-ink-dim);
+  --tblr-muted: var(--ct-ink-dim);
+  --tblr-light: rgba(255,255,255,.06);
+  --tblr-dark: var(--ct-ink);
+  --tblr-card-bg: transparent;
+  --tblr-bg-surface: transparent;
+  --tblr-bg-surface-secondary: transparent;
+  --tblr-bg-surface-tertiary: transparent;
+  color-scheme: dark;
+}
+
+.page-title, .page-header .page-title,
+.navbar .nav-link, .navbar-nav .nav-link,
+.navbar .dropdown-toggle, .navbar-nav .dropdown-toggle {
+  color: var(--ct-ink) !important;
+}
+
+.card-footer, .table-responsive + .card-footer,
+.datatable-footer, .card .card-body > .d-flex.align-items-center {
+  background: transparent !important;
+  color: var(--ct-ink-dim) !important;
+  border-top: 1px solid var(--ct-hairline);
+}
+
+.bg-white, .bg-light, .card.bg-white {
+  background: transparent !important;
+  color: var(--ct-ink) !important;
+}
+
+a { color: var(--tblr-link-color); }
+a:hover { color: var(--tblr-link-hover-color); }
