@@ -149,6 +149,11 @@ final class MenuSubscriber implements EventSubscriberInterface
         }
 
         if ($menu->hasChildren()) {
+            // Administration is where the day-to-day setup lives, so it starts open
+            // rather than making people hunt for a collapsed group.
+            if (method_exists($menu, 'setExpanded')) {
+                $menu->setExpanded(true);
+            }
             $this->addDivider($menu);
         }
 
