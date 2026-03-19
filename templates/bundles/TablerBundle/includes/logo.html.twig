@@ -1,14 +1,10 @@
-<a href="{{ path('tabler_welcome'|tabler_route) }}">
-    {% set logo = config('theme.branding.logo') %}
-    {% set company = config('theme.branding.company') %}
-    {% if company is not empty %}
-        <span>{{ company }}</span>
-    {% elseif logo is not empty %}
-        <img src="{{ logo }}" class="navbar-brand-image" style="max-height:32px" alt="{{ company }}">
-    {% elseif tabler_bundle.getLogoUrl() is not empty %}
-        <img class="navbar-brand-image" alt="{{ company }}" width="110" height="32"
-                src="{% if '://' in tabler_bundle.getLogoUrl() %}{{ tabler_bundle.getLogoUrl() }}{% else %}{{ asset(tabler_bundle.getLogoUrl()) }}{% endif %}">
-    {% else %}
-        <span>{{ get_title()|raw }}</span>
-    {% endif %}
+<a href="{{ path('tabler_welcome'|tabler_route) }}" class="navbar-brand" aria-label="ChroTrack">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+        <g fill="currentColor">
+            <rect x="4" y="6.5" width="19" height="5" rx="2.5"/>
+            <rect x="9" y="13.5" width="19" height="5" rx="2.5"/>
+            <rect x="4" y="20.5" width="12" height="5" rx="2.5"/>
+        </g>
+    </svg>
+    <span>ChroTrack</span>
 </a>

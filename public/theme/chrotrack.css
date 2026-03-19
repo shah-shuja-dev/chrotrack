@@ -382,3 +382,17 @@ html, html[data-bs-theme="light"], body.theme-light {
 
 a { color: var(--tblr-link-color); }
 a:hover { color: var(--tblr-link-hover-color); }
+
+/* Tabler's body-secondary/tertiary tokens still resolve to light-skin values
+   even with color-scheme forced, so set them explicitly. */
+html, html[data-bs-theme="light"], body {
+  --tblr-secondary-color: var(--ct-ink-dim);
+  --tblr-secondary-bg: rgba(255,255,255,.05);
+  --tblr-tertiary-color: var(--ct-ink-faint);
+  --tblr-tertiary-bg: rgba(255,255,255,.03);
+  --tblr-emphasis-color: var(--ct-ink);
+  --tblr-border-color-translucent: var(--ct-hairline);
+}
+.text-body-secondary, .text-body-tertiary, .text-secondary { color: var(--ct-ink-dim) !important; }
+.text-body, .text-dark, .text-emphasis { color: var(--ct-ink) !important; }
+.card-footer { background: transparent !important; color: var(--ct-ink-dim); }
