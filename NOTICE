@@ -1,9 +1,15 @@
 ChroTrack
-Copyright (c) 2025-2026 shah-shuja-dev
+Copyright (c) 2025-2026 Shuja S. <shujashiaa@gmail.com>
 
-This product is a derivative work of Kimai (https://github.com/kimai/kimai),
+All ChroTrack-specific work — the rebrand, the reduced feature set, the Billing
+and Worktypes modules, the dashboard, the theme and the deployment tooling — is
+copyright Shuja S.
+
+ChroTrack is a derivative work of Kimai (https://github.com/kimai/kimai),
 copyright (c) Kevin Papst and the Kimai contributors, licensed under the
-GNU Affero General Public License v3.0.
+GNU Affero General Public License v3.0. That attribution is retained because
+the AGPL requires it; it does not grant the upstream project any claim over
+the work listed above.
 
 ChroTrack is distributed under the same licence. See LICENSE for the full text.
 

@@ -1,37 +1,138 @@
 {% extends 'base.html.twig' %}
-{% import "macros/widgets.html.twig" as widgets %}
 
 {% block page_class %}dashboard{% endblock %}
 
-{% block stylesheets %}
-    {{ parent() }}
-    {{ encore_entry_link_tags('chart') }}
-{% endblock %}
-
-{% block head %}
-    {{ parent() }}
-    {{ encore_entry_script_tags('chart') }}
-{% endblock %}
-
-{% block footer %}
-    {% if 'dashboard' in app.request.attributes.get('_route') %}
-        {{ parent() }}
-    {% endif %}
-{% endblock %}
-
 {% block main %}
+{% set maxSeconds = 1 %}
+{% for d in days %}{% if d.total > maxSeconds %}{% set maxSeconds = d.total %}{% endif %}{% endfor %}
 
-    {% if widgets is empty %}
-        {{ widgets.nothing_found() }}
-    {% else %}
-        <div class="row row-deck row-cards">
-        {% for widget in widgets %}
-            {% set columnSize = widget.width %}
-            <div class="col-md-{{ columnSize * 3 }}{% if columnSize <= 2 %} col-sm-{{ columnSize * 6  }}{% endif %}" id="{{ widget.id }}">
-                {{ render_widget(widget) }}
-            </div>
-        {% endfor %}
+{% set unbilledSeconds = 0 %}
+{% set unbilledAmount = 0 %}
+{% for u in unbilled %}
+    {% set unbilledSeconds = unbilledSeconds + u.seconds %}
+    {% set unbilledAmount = unbilledAmount + u.amount %}
+{% endfor %}
+
+<div class="ct-dash">
+
+    {# ---------- left column : the week ---------- #}
+    <section class="ct-week" aria-labelledby="ct-week-h">
+        <header class="ct-sec-head">
+            <h2 id="ct-week-h" class="ct-sec-title">Last seven days</h2>
+            {% if running %}
+                <span class="ct-running">
+                    <span class="ct-live-dot" aria-hidden="true"></span>
+                    running &middot; {{ running.project.name }}
+                </span>
+            {% endif %}
+        </header>
+
+        <div class="ct-strip" role="img"
+             aria-label="Hours logged on each of the last seven days">
+            {% for d in days %}
+                {% set isToday = d.date|date('Y-m-d') == "now"|date('Y-m-d') %}
+                <div class="ct-day{% if isToday %} is-today{% endif %}">
+                    <div class="ct-bar-track">
+                        <div class="ct-bar" style="height: {{ d.total > 0 ? (d.total / maxSeconds * 100)|round : 0 }}%">
+                            {% for seg in d.segments %}
+                                <span class="ct-seg"
+                                      style="flex-grow: {{ seg.seconds }}; background: {{ seg.color }}"
+                                      title="{{ seg.name }}"></span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="ct-day-meta">
+                        <span class="ct-day-num ct-num">{{ d.date|date('j') }}</span>
+                        <span class="ct-day-dow">{{ d.date|date('D') }}</span>
+                        <span class="ct-day-hrs ct-num">{{ d.total > 0 ? d.total|duration : '—' }}</span>
+                    </div>
+                </div>
+            {% endfor %}
         </div>
+    </section>
+
+    {# ---------- right rail : unbilled ledger ---------- #}
+    <aside class="ct-ledger" aria-labelledby="ct-ledger-h">
+        <header class="ct-sec-head">
+            <h2 id="ct-ledger-h" class="ct-sec-title">Unbilled</h2>
+        </header>
+
+        <p class="ct-figure">
+            {{ unbilledSeconds > 0 ? unbilledSeconds|duration : '0:00' }}<span class="ct-unit">tracked</span>
+        </p>
+        <p class="ct-subfigure ct-num">
+            {{ unbilledAmount|number_format(2) }}<span class="ct-unit">not invoiced</span>
+        </p>
+
+        {% if unbilled is empty %}
+            <p class="ct-empty">Nothing waiting to be billed.</p>
+        {% else %}
+            <ul class="ct-ledger-list">
+                {% for u in unbilled %}
+                    <li>
+                        <a href="{{ path('invoice') }}">
+                            <span class="ct-ledger-name">{{ u.customer }}</span>
+                            <span class="ct-ledger-hrs ct-num">{{ u.seconds|duration }}</span>
+                            <span class="ct-ledger-amt ct-num">{{ u.amount|number_format(2) }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </aside>
+
+    {# ---------- below left : recent entries ---------- #}
+    <section class="ct-recent" aria-labelledby="ct-recent-h">
+        <header class="ct-sec-head">
+            <h2 id="ct-recent-h" class="ct-sec-title">Recent entries</h2>
+            <a class="ct-sec-link" href="{{ path('timesheet') }}">All times</a>
+        </header>
+
+        {% if recent is empty %}
+            <p class="ct-empty">No time logged yet. Start a timer to see it here.</p>
+        {% else %}
+            <table class="ct-recent-table">
+                <tbody>
+                {% for t in recent %}
+                    <tr>
+                        <td class="ct-r-date ct-num">{{ t.begin|date('j M') }}</td>
+                        <td class="ct-r-what">
+                            <span class="ct-r-project">{{ t.project.name }}</span>
+                            <span class="ct-r-customer">{{ t.project.customer.name }}</span>
+                        </td>
+                        <td class="ct-r-worktype">{{ t.worktype.name }}</td>
+                        <td class="ct-r-dur ct-num">{{ t.duration|duration }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
+
+    {# ---------- below right : budgets, only when they exist ---------- #}
+    {% if budgets is not empty %}
+        <section class="ct-budgets" aria-labelledby="ct-budget-h">
+            <header class="ct-sec-head">
+                <h2 id="ct-budget-h" class="ct-sec-title">Budgets</h2>
+            </header>
+            <ul class="ct-budget-list">
+                {% for b in budgets %}
+                    <li>
+                        <div class="ct-budget-row">
+                            <span class="ct-budget-name">{{ b.name }}</span>
+                            <span class="ct-budget-pct ct-num">{{ b.pct }}<span class="ct-unit">%</span></span>
+                        </div>
+                        <div class="ct-meter" role="progressbar"
+                             aria-valuenow="{{ b.pct }}" aria-valuemin="0" aria-valuemax="100"
+                             aria-label="{{ b.name }} budget used">
+                            <span style="width: {{ b.pct }}%"
+                                  class="{{ b.pct >= 90 ? 'is-over' : (b.pct >= 70 ? 'is-warn' : '') }}"></span>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
 
+</div>
 {% endblock %}

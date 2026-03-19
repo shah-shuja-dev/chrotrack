@@ -396,3 +396,122 @@ html, html[data-bs-theme="light"], body {
 .text-body-secondary, .text-body-tertiary, .text-secondary { color: var(--ct-ink-dim) !important; }
 .text-body, .text-dark, .text-emphasis { color: var(--ct-ink) !important; }
 .card-footer { background: transparent !important; color: var(--ct-ink-dim); }
+
+/* ============================================================== dashboard ==
+   Asymmetric on purpose: the week reads left-to-right at 2fr, the unbilled
+   ledger holds a narrow full-height rail at 1fr. Not a card grid.
+   ========================================================================= */
+
+.ct-dash {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "week   ledger"
+    "recent ledger"
+    "recent budgets";
+  gap: 1.1rem;
+  align-items: start;
+}
+.ct-week    { grid-area: week; }
+.ct-ledger  { grid-area: ledger; }
+.ct-recent  { grid-area: recent; }
+.ct-budgets { grid-area: budgets; }
+
+.ct-week, .ct-ledger, .ct-recent, .ct-budgets {
+  background: var(--ct-glass);
+  backdrop-filter: blur(var(--ct-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--ct-blur)) saturate(135%);
+  border: 1px solid var(--ct-hairline);
+  border-radius: var(--ct-r-lg);
+  box-shadow: inset 0 1px 0 var(--ct-hairline-in), 0 14px 34px -18px rgba(0,0,0,.9);
+  padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.ct-sec-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1rem;
+}
+.ct-sec-title {
+  font-family: var(--ct-font-display);
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ct-ink-faint); margin: 0;
+}
+.ct-sec-link { font-size: 0.78rem; color: var(--ct-ink-dim); text-decoration: none; }
+.ct-sec-link:hover { color: var(--ct-ink); }
+.ct-running {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.76rem; color: var(--ct-ink-dim);
+}
+
+/* --- week strip --- */
+.ct-strip { display: flex; gap: 0.55rem; align-items: flex-end; height: 190px; }
+.ct-day { flex: 1; display: flex; flex-direction: column; height: 100%; }
+.ct-bar-track {
+  flex: 1; display: flex; align-items: flex-end;
+  border-bottom: 1px solid var(--ct-hairline);
+  padding-bottom: 2px;
+}
+.ct-bar {
+  width: 100%; min-height: 2px; display: flex; flex-direction: column-reverse;
+  border-radius: 5px 5px 2px 2px; overflow: hidden;
+  background: rgba(255,255,255,.05);
+}
+.ct-seg { display: block; min-height: 2px; }
+.ct-day-meta {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 1px; padding-top: 0.5rem;
+}
+.ct-day-num { font-family: var(--ct-font-display); font-weight: 700; font-size: 0.9rem; color: var(--ct-ink-dim); }
+.ct-day-dow { font-size: 0.64rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ct-ink-faint); }
+.ct-day-hrs { font-size: 0.7rem; color: var(--ct-ink-faint); }
+.ct-day.is-today .ct-day-num { color: var(--ct-ink); }
+.ct-day.is-today .ct-bar-track { border-bottom-color: var(--ct-accent); }
+
+/* --- ledger rail --- */
+.ct-figure {
+  font-family: var(--ct-font-display);
+  font-size: 2.45rem; font-weight: 700; line-height: 1;
+  letter-spacing: -0.03em; color: var(--ct-ink);
+  margin: 0 0 0.2rem; font-variant-numeric: tabular-nums;
+}
+.ct-subfigure { font-size: 1rem; color: var(--ct-ink-dim); margin: 0 0 1rem; }
+.ct-ledger-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ct-hairline); }
+.ct-ledger-list li { border-bottom: 1px solid rgba(255,255,255,.045); }
+.ct-ledger-list a {
+  display: grid; grid-template-columns: 1fr auto; gap: 0 0.6rem;
+  padding: 0.6rem 0; text-decoration: none; color: var(--ct-ink);
+}
+.ct-ledger-list a:hover .ct-ledger-name { color: var(--ct-accent); }
+.ct-ledger-name { font-size: 0.86rem; }
+.ct-ledger-amt { font-size: 0.86rem; font-weight: 600; text-align: right; }
+.ct-ledger-hrs { grid-column: 1; font-size: 0.72rem; color: var(--ct-ink-faint); }
+
+/* --- recent --- */
+.ct-recent-table { width: 100%; border-collapse: collapse; }
+.ct-recent-table td { padding: 0.5rem 0.4rem; border-top: 1px solid rgba(255,255,255,.045); vertical-align: middle; }
+.ct-recent-table tr:first-child td { border-top: 0; }
+.ct-r-date { width: 3.4rem; color: var(--ct-ink-faint); font-size: 0.74rem; }
+.ct-r-project { display: block; font-size: 0.86rem; }
+.ct-r-customer { display: block; font-size: 0.72rem; color: var(--ct-ink-faint); }
+.ct-r-worktype { font-size: 0.78rem; color: var(--ct-ink-dim); }
+.ct-r-dur { text-align: right; font-weight: 600; font-size: 0.86rem; }
+
+/* --- budgets --- */
+.ct-budget-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+.ct-budget-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem; }
+.ct-budget-name { font-size: 0.82rem; }
+.ct-budget-pct { font-size: 0.78rem; color: var(--ct-ink-dim); }
+.ct-meter { height: 5px; border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+.ct-meter > span { display: block; height: 100%; background: var(--ct-ink-dim); border-radius: 999px; }
+.ct-meter > span.is-warn { background: var(--ct-warning); }
+.ct-meter > span.is-over { background: var(--ct-negative); }
+
+.ct-empty { color: var(--ct-ink-faint); font-size: 0.84rem; margin: 0.4rem 0 0; }
+
+@media (max-width: 1100px) {
+  .ct-dash {
+    grid-template-columns: 1fr;
+    grid-template-areas: "week" "ledger" "recent" "budgets";
+  }
+  .ct-strip { height: 150px; }
+}

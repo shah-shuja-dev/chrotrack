@@ -1,7 +1,8 @@
 <?php
 
 /*
- * This file is part of the ChroTrack time-tracking app.
+ * This file is part of ChroTrack.
+ * Copyright (c) Shuja S. — see NOTICE for the full attribution.
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -9,291 +10,182 @@
 
 namespace App\Controller;
 
-use App\Entity\Bookmark;
-use App\Entity\User;
-use App\Event\DashboardEvent;
-use App\Repository\BookmarkRepository;
+use App\Entity\Timesheet;
 use App\Utils\PageSetup;
-use App\Widget\WidgetInterface;
-use App\Widget\WidgetService;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\HttpFoundation\Request;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Dashboard controller for the admin area.
+ * The dashboard answers one question: what have I worked that isn't billed yet,
+ * and how is this week going. Everything else was removed on purpose — counts of
+ * customers and projects are navigation, not insight.
  */
 #[Route(path: '/dashboard')]
-#[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
+#[IsGranted('ROLE_USER')]
 final class DashboardController extends AbstractController
 {
-    public const BOOKMARK_TYPE = 'dashboard';
-    public const BOOKMARK_NAME = 'default';
-    /**
-     * @var WidgetInterface[]|null
-     */
-    private ?array $widgets = null;
+    private const DAYS = 7;
+    private const RECENT_LIMIT = 8;
 
-    public function __construct(private EventDispatcherInterface $eventDispatcher, private WidgetService $service, private BookmarkRepository $repository)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
     }
 
-    /**
-     * @param User $user
-     * @return array<WidgetInterface>
-     * @throws \Exception
-     */
-    private function getAllAvailableWidgets(User $user): array
-    {
-        if ($this->widgets === null) {
-            $all = [];
-            foreach ($this->service->getAllWidgets() as $widget) {
-                $widget->setUser($user);
-
-                $permissions = $widget->getPermissions();
-                if (\count($permissions) > 0) {
-                    $add = false;
-                    foreach ($permissions as $perm) {
-                        if ($this->isGranted($perm)) {
-                            $add = true;
-                            break;
-                        }
-                    }
-
-                    if (!$add) {
-                        continue;
-                    }
-                }
-                $all[] = $widget;
-            }
-            $this->widgets = $all;
-        }
-
-        return $this->widgets;
-    }
-
-    private function getBookmark(User $user): ?Bookmark
-    {
-        return $this->repository->findBookmark($user, self::BOOKMARK_TYPE, self::BOOKMARK_NAME);
-    }
-
-    private function getDefaultConfig(): array
-    {
-        $event = new DashboardEvent($this->getUser());
-
-        // default widgets
-        $dashboard = [
-            'PaginatedWorkingTimeChart',
-            //'UserAmountToday',
-            //'UserAmountWeek',
-            //'UserAmountMonth',
-            //'UserAmountYear',
-            //'UserTeams',
-            //'UserTeamProjects',
-            'DurationToday',
-            'DurationWeek',
-            'DurationMonth',
-            'DurationYear',
-            //'ActiveUsersToday',
-            //'ActiveUsersWeek',
-            //'ActiveUsersMonth',
-            //'ActiveUsersYear',
-            //'AmountToday',
-            //'AmountWeek',
-            //'AmountMonth',
-            //'AmountYear',
-            //'TotalsUser',
-            //'TotalsCustomer',
-            //'TotalsProject',
-            //'TotalsWorktype',
-        ];
-
-        foreach ($dashboard as $widgetName) {
-            $event->addWidget($widgetName);
-        }
-
-        $this->eventDispatcher->dispatch($event);
-
-        return $event->getWidgets();
-    }
-
-    /**
-     * Returns the list of widgets names and options for a user.
-     *
-     * @param User $user
-     * @return array<int, array<string, mixed>>
-     */
-    private function getUserConfig(User $user): array
-    {
-        $bookmark = $this->getBookmark($user);
-        if ($bookmark !== null) {
-            return $bookmark->getContent();
-        }
-
-        $widgets = [];
-
-        foreach ($this->getDefaultConfig() as $name) {
-            $widgets[] = ['id' => $name, 'options' => []];
-        }
-
-        return $widgets;
-    }
-
-    /**
-     * @param array<WidgetInterface> $widgets
-     * @param User $user
-     * @return array<WidgetInterface>
-     */
-    private function filterWidgets(array $widgets, User $user): array
-    {
-        $filteredWidgets = [];
-
-        foreach ($this->getUserConfig($user) as $setting) {
-            $id = $setting['id'];
-            $options = $setting['options'];
-            foreach ($widgets as $widget) {
-                if ($widget->getId() === $id) {
-                    $tmpWidget = clone $widget;
-                    foreach ($options as $key => $value) {
-                        $tmpWidget->setOption($key, $value);
-                    }
-                    $filteredWidgets[] = $tmpWidget;
-                    break;
-                }
-            }
-        }
-
-        return $filteredWidgets;
-    }
-
-    #[Route(path: '/', defaults: [], name: 'dashboard', methods: ['GET'])]
+    #[Route(path: '/', name: 'dashboard', methods: ['GET'])]
     public function index(): Response
     {
         $user = $this->getUser();
-        $available = $this->getAllAvailableWidgets($user);
-        $widgets = $this->filterWidgets($available, $user);
+        $tz = new \DateTimeZone($user->getTimezone());
 
-        $page = new PageSetup('dashboard.title');
-        $page->setActionName('dashboard');
-        $page->setActionPayload(['widgets' => $widgets, 'available' => $available]);
+        $today = new \DateTime('today', $tz);
+        $from = (clone $today)->modify('-' . (self::DAYS - 1) . ' days');
 
         return $this->render('dashboard/index.html.twig', [
-            'page_setup' => $page,
-            'widgets' => $widgets,
-            'available' => $available,
+            'page_setup' => new PageSetup('dashboard.title'),
+            'days' => $this->buildWeekStrip($user, $from, $tz),
+            'unbilled' => $this->unbilledByCustomer($user),
+            'recent' => $this->recentEntries($user),
+            'budgets' => $this->projectBudgets($user),
+            'running' => $this->runningEntry($user),
         ]);
     }
 
-    #[Route(path: '/reset/', defaults: [], name: 'dashboard_reset', methods: ['GET', 'POST'])]
-    public function reset(): RedirectResponse
+    /**
+     * One column per day for the last 7 days, each split into per-project
+     * segments so the bar shows composition, not just total height.
+     */
+    private function buildWeekStrip($user, \DateTime $from, \DateTimeZone $tz): array
     {
-        $bookmark = $this->getBookmark($this->getUser());
-        if ($bookmark !== null) {
-            $this->repository->deleteBookmark($bookmark);
+        $rows = $this->em->createQueryBuilder()
+            ->select('p.name AS project', 'p.color AS color', 't.begin AS begin', 'SUM(t.duration) AS seconds')
+            ->from(Timesheet::class, 't')
+            ->join('t.project', 'p')
+            ->where('t.user = :user')
+            ->andWhere('t.begin >= :from')
+            ->andWhere('t.end IS NOT NULL')
+            ->setParameter('user', $user)
+            ->setParameter('from', $from)
+            ->groupBy('p.id')
+            ->addGroupBy('t.begin')
+            ->getQuery()
+            ->getArrayResult();
+
+        // bucket into days in PHP: avoids database-specific DATE() handling
+        $buckets = [];
+        for ($i = 0; $i < self::DAYS; $i++) {
+            $d = (clone $from)->modify("+{$i} days");
+            $buckets[$d->format('Y-m-d')] = ['date' => $d, 'total' => 0, 'segments' => []];
         }
 
-        return $this->redirectToRoute('dashboard');
-    }
+        foreach ($rows as $r) {
+            $key = $r['begin'] instanceof \DateTimeInterface
+                ? (clone $r['begin'])->setTimezone($tz)->format('Y-m-d')
+                : substr((string) $r['begin'], 0, 10);
 
-    #[Route(path: '/add-widget/{widget}', defaults: [], name: 'dashboard_add', methods: ['GET'])]
-    public function add(string $widget): Response
-    {
-        $user = $this->getUser();
-
-        $widgets = $this->getUserConfig($user);
-
-        // prevent to add the same widget multiple times
-        foreach ($widgets as $id => $setting) {
-            if ($setting['id'] === $widget) {
-                return $this->redirectToRoute('dashboard_edit');
-            }
-        }
-
-        $widgets[] = ['id' => $widget, 'options' => []];
-
-        $this->saveBookmark($user, $widgets);
-
-        return $this->redirectToRoute('dashboard_edit');
-    }
-
-    private function saveBookmark(User $user, array $widgets): void
-    {
-        $bookmark = $this->getBookmark($user);
-        if ($bookmark === null) {
-            $bookmark = new Bookmark();
-            $bookmark->setUser($user);
-            $bookmark->setType(self::BOOKMARK_TYPE);
-            $bookmark->setName(self::BOOKMARK_NAME);
-        }
-        $bookmark->setContent($widgets);
-
-        $this->repository->saveBookmark($bookmark);
-    }
-
-    #[Route(path: '/edit/', defaults: [], name: 'dashboard_edit', methods: ['GET', 'POST'])]
-    public function edit(Request $request): Response
-    {
-        $user = $this->getUser();
-
-        $available = $this->getAllAvailableWidgets($user);
-        $widgets = $this->filterWidgets($available, $user);
-
-        $choices = [];
-
-        // the list of widgets for the dropdown is created in the EventListener and not here
-        // this form is mainly used for saving
-        foreach ($available as $widget) {
-            if (empty($widget->getTitle())) {
+            if (!isset($buckets[$key])) {
                 continue;
             }
-            $choices[$widget->getId()] = $widget->getId();
-        }
 
-        $form = $this->createFormBuilder(null, [])
-            ->add('widgets', ChoiceType::class, ['choices' => $choices, 'multiple' => true])
-            ->setAction($this->generateUrl('dashboard_edit'))
-            ->setMethod('POST')
-            ->getForm();
+            $seconds = (int) $r['seconds'];
+            $name = (string) $r['project'];
+            $buckets[$key]['total'] += $seconds;
 
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-            try {
-                $userWidgets = $this->getUserConfig($user);
-                $saveWidgets = [];
-                foreach ($form->getData()['widgets'] as $widgetId) {
-                    $options = [];
-                    foreach ($userWidgets as $setting) {
-                        if ($setting['id'] === $widgetId) {
-                            $options = $setting['options'];
-                        }
-                    }
-                    $saveWidgets[] = ['id' => $widgetId, 'options' => $options];
-                }
-
-                $this->saveBookmark($user, $saveWidgets);
-
-                $this->flashSuccess('action.update.success');
-
-                return $this->redirectToRoute('dashboard');
-            } catch (\Exception $ex) {
-                $this->flashDeleteException($ex);
+            if (isset($buckets[$key]['segments'][$name])) {
+                $buckets[$key]['segments'][$name]['seconds'] += $seconds;
+            } else {
+                $buckets[$key]['segments'][$name] = [
+                    'name' => $name,
+                    'color' => $r['color'] ?: '#7b3fd4',
+                    'seconds' => $seconds,
+                ];
             }
         }
 
-        $page = new PageSetup('dashboard.title');
-        $page->setActionName('dashboard');
-        $page->setActionView('edit');
-        $page->setActionPayload(['widgets' => $widgets, 'available' => $available]);
+        return array_values($buckets);
+    }
 
-        return $this->render('dashboard/grid.html.twig', [
-            'page_setup' => $page,
-            'widgets' => $widgets,
-            'form' => $form->createView(),
-        ]);
+    /**
+     * Billable time that has not been exported yet — the money not yet asked for.
+     */
+    private function unbilledByCustomer($user): array
+    {
+        return $this->em->createQueryBuilder()
+            ->select('c.id AS id', 'c.name AS customer', 'SUM(t.duration) AS seconds', 'SUM(t.rate) AS amount')
+            ->from(Timesheet::class, 't')
+            ->join('t.project', 'p')
+            ->join('p.customer', 'c')
+            ->where('t.user = :user')
+            ->andWhere('t.billable = :billable')
+            ->andWhere('t.exported = :exported')
+            ->andWhere('t.end IS NOT NULL')
+            ->setParameter('user', $user)
+            ->setParameter('billable', true)
+            ->setParameter('exported', false)
+            ->groupBy('c.id')
+            ->orderBy('amount', 'DESC')
+            ->getQuery()
+            ->getArrayResult();
+    }
+
+    /** @return Timesheet[] */
+    private function recentEntries($user): array
+    {
+        return $this->em->createQueryBuilder()
+            ->select('t', 'p', 'c', 'a')
+            ->from(Timesheet::class, 't')
+            ->join('t.project', 'p')
+            ->join('p.customer', 'c')
+            ->join('t.worktype', 'a')
+            ->where('t.user = :user')
+            ->andWhere('t.end IS NOT NULL')
+            ->setParameter('user', $user)
+            ->orderBy('t.begin', 'DESC')
+            ->setMaxResults(self::RECENT_LIMIT)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Only projects that actually carry a budget. The section is hidden entirely
+     * when none do, rather than showing empty meters.
+     */
+    private function projectBudgets($user): array
+    {
+        $rows = $this->em->createQueryBuilder()
+            ->select('p.id AS id', 'p.name AS name', 'p.budget AS budget', 'c.name AS customer', 'SUM(t.rate) AS spent')
+            ->from(Timesheet::class, 't')
+            ->join('t.project', 'p')
+            ->join('p.customer', 'c')
+            ->where('t.user = :user')
+            ->andWhere('p.budget > 0')
+            ->setParameter('user', $user)
+            ->groupBy('p.id')
+            ->getQuery()
+            ->getArrayResult();
+
+        foreach ($rows as &$r) {
+            $budget = (float) $r['budget'];
+            $r['pct'] = $budget > 0 ? min(100, round(((float) $r['spent'] / $budget) * 100)) : 0;
+        }
+
+        return $rows;
+    }
+
+    private function runningEntry($user): ?Timesheet
+    {
+        return $this->em->createQueryBuilder()
+            ->select('t', 'p', 'c')
+            ->from(Timesheet::class, 't')
+            ->join('t.project', 'p')
+            ->join('p.customer', 'c')
+            ->where('t.user = :user')
+            ->andWhere('t.end IS NULL')
+            ->setParameter('user', $user)
+            ->orderBy('t.begin', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }
