@@ -68,9 +68,9 @@ final class MenuSubscriber implements EventSubscriberInterface
             $times->addChild($timesheets);
         }
 
-        if ($times->hasChildren()) {
-            $times->setExpanded(true); // ChroTrack is all about time-tracking, so we expand this menu always
-            $menu->addChild($times);
+        // time tracking entries go straight onto the rail, ungrouped
+        foreach ($times->getChildren() as $child) {
+            $menu->addChild($child);
         }
 
 
@@ -93,14 +93,16 @@ final class MenuSubscriber implements EventSubscriberInterface
             $invoice->addChild($tmpMenu);
         }
 
+        // billing entries go straight onto the rail, ungrouped
         if ($invoice->hasChildren()) {
-            $this->addDivider($invoice);
+            $this->addDivider($menu);
+            foreach ($invoice->getChildren() as $child) {
+                $menu->addChild($child);
+            }
         }
 
-        $menu->addChild($invoice);
-
-        // ------------------- admin menu -------------------
-        $menu = $event->getAdminMenu();
+        // ------------------- administration (flat, no group) -------------------
+        $this->addDivider($menu);
 
         if ($auth->isGranted('view_customer') || $auth->isGranted('view_teamlead_customer') || $auth->isGranted('view_team_customer')) {
             $customers = new MenuItemModel('customer_admin', 'customers', 'admin_customer', [], 'customer');
@@ -128,8 +130,8 @@ final class MenuSubscriber implements EventSubscriberInterface
 
         $this->addDivider($menu);
 
-        // ------------------- system menu -------------------
-        $menu = $event->getSystemMenu();
+        // ------------------- system (flat, no group) -------------------
+        $this->addDivider($menu);
 
         if ($auth->isGranted('view_user')) {
             $users = new MenuItemModel('user_admin', 'users', 'admin_user', [], 'users');
@@ -149,11 +151,6 @@ final class MenuSubscriber implements EventSubscriberInterface
         }
 
         if ($menu->hasChildren()) {
-            // Administration is where the day-to-day setup lives, so it starts open
-            // rather than making people hunt for a collapsed group.
-            if (method_exists($menu, 'setExpanded')) {
-                $menu->setExpanded(true);
-            }
             $this->addDivider($menu);
         }
 

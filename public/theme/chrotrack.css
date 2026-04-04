@@ -10,10 +10,13 @@
    ========================================================================= */
 
 :root {
-  --ct-accent:      #a855f7;
-  --ct-accent-deep: #7c3aed;
-  --ct-accent-soft: rgba(168, 85, 247, 0.14);
-  --ct-accent-ring: rgba(168, 85, 247, 0.30);
+  /* One accent, used only for the running timer and the primary action.
+     Surfaces stay neutral — tinting everything purple is what made the first
+     pass read as generated. */
+  --ct-accent:      #6d5efc;
+  --ct-accent-deep: #5546e8;
+  --ct-accent-soft: rgba(109, 94, 252, 0.13);
+  --ct-accent-ring: rgba(109, 94, 252, 0.28);
 
   --ct-positive: #10b981;
   --ct-warning:  #f59e0b;
@@ -41,12 +44,12 @@
 
 :root,
 [data-bs-theme="dark"] {
-  --ct-canvas:    #0b0912;
-  --ct-surface:   rgba(24, 20, 38, 0.82);
-  --ct-surface-2: rgba(30, 25, 46, 0.94);
-  --ct-ink:       #eceaf4;
-  --ct-ink-dim:   #a39fb8;
-  --ct-ink-faint: #6f6b86;
+  --ct-canvas:    #0a0c11;
+  --ct-surface:   rgba(19, 23, 32, 0.74);
+  --ct-surface-2: rgba(24, 29, 40, 0.93);
+  --ct-ink:       #e8ecf2;
+  --ct-ink-dim:   #98a1b0;
+  --ct-ink-faint: #656e7e;
   --ct-line:      rgba(255, 255, 255, 0.085);
   --ct-line-in:   rgba(255, 255, 255, 0.045);
   --ct-hover:     rgba(255, 255, 255, 0.055);
@@ -62,12 +65,12 @@
 }
 
 [data-bs-theme="light"] {
-  --ct-canvas:    #f4f2f9;
-  --ct-surface:   rgba(255, 255, 255, 0.88);
-  --ct-surface-2: rgba(255, 255, 255, 0.97);
-  --ct-ink:       #1d1a2b;
-  --ct-ink-dim:   #5d5873;
-  --ct-ink-faint: #8b86a0;
+  --ct-canvas:    #eef1f6;
+  --ct-surface:   rgba(255, 255, 255, 0.70);
+  --ct-surface-2: rgba(255, 255, 255, 0.92);
+  --ct-ink:       #161a22;
+  --ct-ink-dim:   #525b6b;
+  --ct-ink-faint: #7b8495;
   --ct-line:      rgba(20, 14, 45, 0.10);
   --ct-line-in:   rgba(255, 255, 255, 0.70);
   --ct-hover:     rgba(20, 14, 45, 0.045);
@@ -100,13 +103,25 @@
 
 body {
   background:
-    linear-gradient(158deg, #140f26 0%, #0b0912 45%, #170f2c 100%) fixed;
+    linear-gradient(152deg, #121826 0%, #0a0c11 48%, #141b2b 100%) fixed;
   color: var(--ct-ink);
   font-family: var(--ct-font-text);
   font-size: 0.9rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: url("waves.svg") center / cover no-repeat;
+  opacity: .16;
+  mix-blend-mode: screen;
+}
+body[data-bs-theme="light"]::before { opacity: .5; mix-blend-mode: multiply; filter: invert(1); }
 
 /* --------------------------------------------------------- typography ---- */
 
@@ -144,6 +159,9 @@ small, .text-muted, .form-hint,
 
 .navbar-vertical.navbar-expand-lg {
   width: 236px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
   background: var(--ct-surface);
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
@@ -501,10 +519,8 @@ a { transition: color .15s var(--ct-ease); }
    ========================================================================= */
 
 body[data-bs-theme="light"] {
-  /* Saturated enough that a 55%-opaque surface visibly refracts it. A pale
-     canvas makes "glass" indistinguishable from a plain white card. */
   background:
-    linear-gradient(155deg, #ded5f5 0%, #cfc4ee 38%, #e2d9f4 72%, #d3cbef 100%) fixed;
+    linear-gradient(155deg, #dde4f0 0%, #ccd6e8 40%, #e3e8f2 74%, #d2dae9 100%) fixed;
 }
 
 body[data-bs-theme="light"] .card,
@@ -668,3 +684,66 @@ header.navbar .navbar-nav > .nav-item.dropdown::before {
 
 header.navbar .navbar-nav .nav-link { color: var(--ct-ink-dim); }
 header.navbar .navbar-nav .nav-link:hover { color: var(--ct-ink); }
+
+
+/* ====================================================== auth screens ======
+   login / 2FA / unlock / password reset sit outside base.html.twig, so they
+   get their surface treatment here.
+   ========================================================================= */
+
+.page.page-center, .page-center { min-height: 100vh; }
+
+.page-center .card,
+.login-box-body,
+.page-center form.card {
+  background: var(--ct-surface-2);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--ct-line);
+  border-radius: var(--ct-r-lg);
+  box-shadow: inset 0 1px 0 var(--ct-line-in), 0 26px 60px -30px rgba(0,0,0,.6);
+  padding: .5rem;
+}
+
+.page-center .card-title,
+.page-center h2 {
+  font-family: var(--ct-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 1.1rem;
+}
+
+.page-center .navbar-brand,
+.page-center .ct-auth-brand {
+  display: flex; align-items: center; justify-content: center; gap: .55rem;
+  font-family: var(--ct-font-display);
+  font-weight: 700; font-size: 1.5rem; letter-spacing: -.035em;
+  color: var(--ct-ink); margin-bottom: 1.4rem; text-decoration: none;
+}
+.page-center .ct-mark { color: var(--ct-accent); }
+.page-center .btn-primary { width: 100%; height: 42px; }
+.page-center .form-label { margin-bottom: .35rem; }
+.page-center .form-footer { margin-top: 1.1rem; }
+
+
+/* ---------------------------------------------------------- avatar ------- */
+
+.ct-avatar {
+  border-radius: 999px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--ct-line);
+}
+.ct-avatar-initials {
+  background: linear-gradient(145deg, var(--ct-accent) 0%, var(--ct-accent-deep) 100%);
+  color: #fff;
+  font-family: var(--ct-font-display);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+/* user chip: avatar + name stacked with the account email, as in the reference */
+header.navbar .ct-user-meta { display: flex; flex-direction: column; line-height: 1.15; }
+header.navbar .ct-user-name { font-size: .82rem; font-weight: 600; color: var(--ct-ink); }
+header.navbar .ct-user-mail { font-size: .7rem; color: var(--ct-ink-faint); }

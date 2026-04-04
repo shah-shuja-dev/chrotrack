@@ -13,6 +13,10 @@
 {% block stylesheets %}
     {{ parent() }}
     {{ encore_entry_link_tags('app') }}
+    {# the auth screens live outside base.html.twig, so the skin is linked here too #}
+    <link rel="stylesheet" href="{{ asset('theme/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('theme/chrotrack.css') }}">
+    <script defer src="{{ asset('theme/chrotrack.js') }}"></script>
     {% set event = trigger(constant('App\\Event\\ThemeEvent::STYLESHEET')) %}
     {{ event.content|raw }}
 {% endblock %}

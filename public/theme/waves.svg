@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" width="1600" height="900">
+  <!-- Layered contour field. Gives backdrop-filter something real to refract
+       without the decorative blobs: thin lines read as texture, not as a shape. -->
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="55%"  stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#fade)" stroke-width="1.15">
+    <path d="M-50 180 C 220 90, 420 290, 700 200 S 1180 70, 1660 190"/>
+    <path d="M-50 248 C 220 158, 420 358, 700 268 S 1180 138, 1660 258"/>
+    <path d="M-50 316 C 220 226, 420 426, 700 336 S 1180 206, 1660 326"/>
+    <path d="M-50 384 C 220 294, 420 494, 700 404 S 1180 274, 1660 394"/>
+    <path d="M-50 452 C 220 362, 420 562, 700 472 S 1180 342, 1660 462"/>
+    <path d="M-50 560 C 260 470, 520 700, 820 600 S 1280 450, 1660 580"/>
+    <path d="M-50 628 C 260 538, 520 768, 820 668 S 1280 518, 1660 648"/>
+    <path d="M-50 696 C 260 606, 520 836, 820 736 S 1280 586, 1660 716"/>
+    <path d="M-50 764 C 260 674, 520 904, 820 804 S 1280 654, 1660 784"/>
+  </g>
+</svg>

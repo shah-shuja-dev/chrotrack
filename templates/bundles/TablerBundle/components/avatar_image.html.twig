@@ -1,9 +1,11 @@
 {% macro avatar_image(user) %}
     {% if user.avatar is not empty and chrotrack_config.themeAllowAvatarUrls %}
         {% set avatar = asset(user.avatar, 'avatars') %}
-        <span class="avatar" style="background-image:url({{ avatar }})" title="{{ user.displayName }}">&nbsp;</span>
+        <span class="avatar ct-avatar" style="background-image:url({{ avatar }})" title="{{ user.displayName }}">&nbsp;</span>
     {% else %}
-        {% set color = user.color|colorize(user.displayName) %}
-        <span class="avatar" style="background-color: {{ color }}; color: {{ color|font_contrast }}" title="{{ user.displayName }}">{{ user.initials }}</span>
+        {# Deterministic initials chip in the product palette. The upstream
+           colorize() filter picks an arbitrary hue per user, which fights the
+           theme and looked unintentional. #}
+        <span class="avatar ct-avatar ct-avatar-initials" title="{{ user.displayName }}">{{ user.initials }}</span>
     {% endif %}
 {% endmacro %}
