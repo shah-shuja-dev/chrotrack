@@ -2,6 +2,7 @@
 
 {% block body_start %}
     data-title="{{- get_title()|e('html_attr') -}}"
+    {%- if app.user %} data-user-name="{{- app.user.displayName|e('html_attr') -}}" data-user-email="{{- app.user.email|default('')|e('html_attr') -}}"{% endif -%}
 {%- endblock -%}
 
 {% block after_body_start %}
@@ -26,6 +27,13 @@
 {% block page_content_class %}{{ parent() }} {% block page_class %}{% endblock %}{% endblock %}
 
 {% block page_content_start %}
+    {# page identity lives here now, not in the top bar #}
+    <nav class="ct-crumbs" aria-label="Breadcrumb">
+        <a href="{{ path('dashboard') }}">ChroTrack</a>
+        <span class="ct-crumb-sep" aria-hidden="true">/</span>
+        <span class="ct-crumb-current" aria-current="page">{{ block('page_title') }}</span>
+    </nav>
+
     {% if app.session and app.session.started and app.session.flashbag.peekAll|length > 0 %}
         {% set domain = 'flashmessages' %}
         <script type="text/javascript">

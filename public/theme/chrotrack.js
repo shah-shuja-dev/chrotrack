@@ -103,6 +103,55 @@
         bar.insertBefore(btn, bar.firstChild);
     }
 
+
+    /* --------------------------------------------- user chip ------------- */
+
+    var CHEVRON = '<svg class="ct-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none"' +
+        ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' +
+        ' aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+    function buildUserChip() {
+        var link = document.querySelector('header.navbar .nav-item.dropdown > .nav-link[data-bs-toggle="dropdown"]');
+        if (!link || link.querySelector('.ct-chevron')) {
+            return;
+        }
+
+        var name = document.body.getAttribute('data-user-name') || '';
+        var mail = document.body.getAttribute('data-user-email') || '';
+
+        // replace the theme's loose name text with a two-line block, as in the
+        // reference: display name over account email
+        var textNodes = [];
+        for (var i = 0; i < link.childNodes.length; i++) {
+            var n = link.childNodes[i];
+            var isAvatar = n.nodeType === 1 && n.classList && n.classList.contains('avatar');
+            if (!isAvatar) { textNodes.push(n); }
+        }
+        for (var j = 0; j < textNodes.length; j++) { link.removeChild(textNodes[j]); }
+
+        if (name) {
+            var meta = document.createElement('span');
+            meta.className = 'ct-user-meta';
+
+            var nameEl = document.createElement('span');
+            nameEl.className = 'ct-user-name';
+            nameEl.textContent = name;
+            meta.appendChild(nameEl);
+
+            // only render the second line when there is actually an address
+            if (mail) {
+                var mailEl = document.createElement('span');
+                mailEl.className = 'ct-user-mail';
+                mailEl.textContent = mail;
+                meta.appendChild(mailEl);
+            }
+
+            link.appendChild(meta);
+        }
+
+        link.insertAdjacentHTML('beforeend', CHEVRON);
+    }
+
     function init() {
         var sidebar = document.querySelector('.navbar-vertical');
         if (!sidebar) {
@@ -112,6 +161,7 @@
         restore();
         buildToggle(sidebar);
         buildThemeSwitch();
+        buildUserChip();
     }
 
     if (document.readyState === 'loading') {

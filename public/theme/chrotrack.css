@@ -765,8 +765,10 @@ header.navbar .ct-user-mail { font-size: .7rem; color: var(--ct-ink-faint); }
 @media (min-width: 992px) {
   .ct-rail-collapsed .navbar-vertical .nav-link { padding: .6rem 0; justify-content: center; }
   .ct-rail-collapsed .navbar-vertical .nav-link .ct-icon { margin-right: 0; }
-  .ct-rail-collapsed .navbar-vertical .nav-link > span:not(.ct-icon),
+  /* hide only the label — .nav-link-icon is the wrapper around the SVG and
+     must survive, or the rail collapses to blank rows */
   .ct-rail-collapsed .navbar-vertical .nav-link-title { display: none !important; }
+  .ct-rail-collapsed .navbar-vertical .nav-link-icon { display: inline-flex !important; margin: 0; }
   .ct-rail-collapsed .navbar-vertical .navbar-brand svg { margin: 0; }
   .ct-rail-collapsed .navbar-vertical .navbar-brand > span { display: none; }
   .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none; }
@@ -788,3 +790,130 @@ header.navbar h2.page-title { display: none; }
 .ct-crumbs a:hover { color: var(--ct-ink-dim); }
 .ct-crumbs .ct-crumb-sep { opacity: .5; }
 .ct-crumbs .ct-crumb-current { color: var(--ct-ink-dim); }
+
+.ct-page-title {
+  font-family: var(--ct-font-display);
+  font-size: 1.6rem; font-weight: 700;
+  letter-spacing: -.03em; line-height: 1.15;
+  color: var(--ct-ink);
+  margin: 0 0 1.25rem;
+}
+
+
+/* ================================================= final corrections ======
+   Avatar: the theme wraps our macro inside its own .avatar span, producing a
+   grey box containing a smaller chip. Neutralise the outer wrapper and let the
+   inner chip fill it.
+   ========================================================================= */
+
+.avatar:has(> .ct-avatar) {
+  background: none !important;
+  border: 0 !important;
+  padding: 0;
+  overflow: visible;
+  position: relative;
+}
+.avatar > .ct-avatar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .72rem;
+}
+
+/* top bar: no hard rule across the window */
+header.navbar,
+.navbar:not(.navbar-vertical) {
+  border-bottom: 0 !important;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------ stacking order --- */
+/* explicit so nothing from the theme floats over the sidebar or a modal */
+body::before            { z-index: -1; }
+.page-wrapper           { position: relative; z-index: 1; }
+header.navbar           { position: relative; z-index: 20; }
+.navbar-vertical        { z-index: 30; }
+.ct-rail-toggle         { z-index: 31; }
+.dropdown-menu, .ts-dropdown { z-index: 1080; }
+.modal                  { z-index: 1090; }
+.modal-backdrop         { z-index: 1085; }
+#toast-container        { z-index: 1100; }
+
+
+/* ============================================ user chip (final) ==========
+   The theme ships the trigger as `.nav-link.d-flex.lh-1.text-reset.p-0`, so the
+   padding has to beat a utility class, and it supplies no chevron at all.
+   ========================================================================= */
+
+header.navbar .nav-item.dropdown > .nav-link,
+header.navbar .nav-item.dropdown > .nav-link.p-0 {
+  display: flex !important;
+  align-items: center !important;
+  gap: .6rem !important;
+  padding: .3rem .7rem .3rem .3rem !important;
+  border-radius: 999px;
+  border: 1px solid var(--ct-line);
+  background: var(--ct-hover);
+  color: var(--ct-ink);
+  line-height: 1.2 !important;
+  min-height: 40px;
+}
+header.navbar .nav-item.dropdown > .nav-link:hover {
+  background: var(--ct-accent-soft);
+  border-color: var(--ct-accent-ring);
+}
+
+header.navbar .nav-item.dropdown .avatar {
+  flex: 0 0 28px;
+  width: 28px !important;
+  height: 28px !important;
+  align-self: center;
+}
+
+header.navbar .nav-item.dropdown .ct-user-meta,
+header.navbar .nav-item.dropdown > .nav-link > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.ct-chevron {
+  flex: none;
+  margin-left: .1rem;
+  opacity: .55;
+  transition: transform .18s var(--ct-ease), opacity .18s var(--ct-ease);
+}
+header.navbar .nav-item.dropdown > .nav-link:hover .ct-chevron { opacity: .9; }
+header.navbar .nav-item.dropdown.show > .nav-link .ct-chevron { transform: rotate(180deg); }
+
+/* ===================================== collapsed rail (markup-agnostic) ===
+   Earlier attempts keyed off `.nav-link-title`, which this theme does not
+   always emit. Zeroing the font size hides every text node regardless of how
+   the label is wrapped, while the SVG keeps its own intrinsic size.
+   ========================================================================= */
+
+@media (min-width: 992px) {
+  .ct-rail-collapsed .navbar-vertical .nav-link {
+    font-size: 0 !important;
+    justify-content: center;
+    padding: .62rem 0 !important;
+    gap: 0;
+  }
+  .ct-rail-collapsed .navbar-vertical .nav-link svg,
+  .ct-rail-collapsed .navbar-vertical .nav-link .ct-icon {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+  }
+  .ct-rail-collapsed .navbar-vertical .nav-link::after,
+  .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none !important; }
+  .ct-rail-collapsed .navbar-vertical .navbar-brand { font-size: 0 !important; justify-content: center; padding: .9rem 0; }
+  .ct-rail-collapsed .navbar-vertical .navbar-brand svg { display: block !important; margin: 0 auto !important; }
+}
