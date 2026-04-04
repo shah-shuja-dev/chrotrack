@@ -1,6 +1,7 @@
-<link id="favicon" rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
-<link rel="icon" type="image/png" href="{{ asset('favicon-16x16.png') }}" sizes="16x16">
-<link rel="icon" type="image/png" href="{{ asset('favicon-32x32.png') }}" sizes="32x32">
+{# SVG first so modern browsers get the ChroTrack mark; the legacy .ico is
+   only a fallback for browsers that cannot render an SVG favicon. #}
+<link id="favicon" rel="icon" type="image/svg+xml" href="{{ asset('theme/favicon.svg') }}">
+<link rel="alternate icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="apple-touch-icon-precomposed" href="{{ asset('apple-touch-icon-precomposed.png') }}">
 <link rel="apple-touch-icon" sizes="152x152" href="{{ asset('apple-touch-icon.png') }}">

@@ -35,9 +35,28 @@ final class RuntimeExtensions extends AbstractExtension
             new TwigFunction('favorite_timesheets', [TimesheetExtension::class, 'favoriteEntries']),
             new TwigFunction('encore_entry_css_source', [EncoreExtension::class, 'getEncoreEntryCssSource']),
             new TwigFunction('render_widget', [WidgetExtension::class, 'renderWidget'], ['is_safe' => ['html'], 'needs_environment' => true]),
-            new TwigFunction('icon', [RuntimeExtension::class, 'createIcon'], ['is_safe' => ['html']]),
+            // ChroTrack ships inline SVG icons; falls back to the theme webfont
+            // for any name the set does not cover yet.
+            new TwigFunction('icon', [self::class, 'renderIcon'], ['is_safe' => ['html']]),
             new TwigFunction('qr_code_data_uri', [QrCodeExtension::class, 'qrCodeDataUriFunction']),
         ];
+    }
+
+    /**
+     * Inline SVG where ChroTrack defines the icon, otherwise the theme's
+     * webfont element so no call site renders an empty box.
+     */
+    public static function renderIcon(string $name, bool $withIconClass = false, ?string $default = null): string
+    {
+        if (ChroTrackIcons::has($name)) {
+            return ChroTrackIcons::render($name);
+        }
+
+        if ($default !== null && ChroTrackIcons::has($default)) {
+            return ChroTrackIcons::render($default);
+        }
+
+        return '<i class="' . ($withIconClass ? 'icon ' : '') . htmlspecialchars($default ?? $name, ENT_QUOTES) . '"></i>';
     }
 
     public function getFilters(): array

@@ -747,3 +747,44 @@ header.navbar .navbar-nav .nav-link:hover { color: var(--ct-ink); }
 header.navbar .ct-user-meta { display: flex; flex-direction: column; line-height: 1.15; }
 header.navbar .ct-user-name { font-size: .82rem; font-weight: 600; color: var(--ct-ink); }
 header.navbar .ct-user-mail { font-size: .7rem; color: var(--ct-ink-faint); }
+
+
+/* -------------------------------------------------------- svg icons ----- */
+
+.ct-icon { display: inline-block; vertical-align: -0.2em; flex: none; }
+.navbar-vertical .nav-link .ct-icon { margin-right: .65rem; opacity: .8; }
+.navbar-vertical .nav-link:hover .ct-icon,
+.navbar-vertical .nav-link.active .ct-icon { opacity: 1; }
+.btn .ct-icon { margin-right: .4rem; }
+.btn-icon .ct-icon { margin-right: 0; }
+
+/* ------------------------------------------------- collapsed rail fix --- */
+/* the icon must survive when the label is hidden, and the whole row has to
+   centre rather than keep its left padding */
+
+@media (min-width: 992px) {
+  .ct-rail-collapsed .navbar-vertical .nav-link { padding: .6rem 0; justify-content: center; }
+  .ct-rail-collapsed .navbar-vertical .nav-link .ct-icon { margin-right: 0; }
+  .ct-rail-collapsed .navbar-vertical .nav-link > span:not(.ct-icon),
+  .ct-rail-collapsed .navbar-vertical .nav-link-title { display: none !important; }
+  .ct-rail-collapsed .navbar-vertical .navbar-brand svg { margin: 0; }
+  .ct-rail-collapsed .navbar-vertical .navbar-brand > span { display: none; }
+  .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none; }
+}
+
+/* ------------------------------------------------------ breadcrumbs ----- */
+/* page identity moves out of the top bar and sits above the content, so the
+   bar carries actions only */
+
+header.navbar .page-title,
+header.navbar h2.page-title { display: none; }
+
+.ct-crumbs {
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .76rem; color: var(--ct-ink-faint);
+  margin-bottom: .35rem;
+}
+.ct-crumbs a { color: var(--ct-ink-faint); text-decoration: none; }
+.ct-crumbs a:hover { color: var(--ct-ink-dim); }
+.ct-crumbs .ct-crumb-sep { opacity: .5; }
+.ct-crumbs .ct-crumb-current { color: var(--ct-ink-dim); }
