@@ -406,9 +406,6 @@ a { transition: color .15s var(--ct-ease); }
 }
 
 @media (max-width: 991.98px) {
-  /* below lg Tabler swaps the rail for an off-canvas drawer: no rail, no
-     rail toggle (it lives on <body> and would otherwise float over the page) */
-  .ct-rail-toggle { display: none; }
   .navbar-vertical.navbar-expand-lg { width: 100%; }
   .navbar-vertical.navbar-expand-lg ~ .page-wrapper,
   .navbar-vertical.navbar-expand-lg ~ .navbar { margin-left: 0; }
@@ -630,6 +627,13 @@ body[data-bs-theme="light"] .navbar-vertical[data-bs-theme="dark"] .dropdown-men
   transition: background-color .18s var(--ct-ease), color .18s var(--ct-ease);
 }
 .ct-rail-toggle:hover { background: var(--ct-hover); color: var(--ct-ink); }
+
+/* Below lg Tabler swaps the rail for an off-canvas drawer, so the toggle has
+   nothing to collapse and would just float over the page. This has to come
+   AFTER the rule above: same specificity, so source order decides. */
+@media (max-width: 991.98px) {
+  .ct-rail-toggle { display: none; }
+}
 .ct-rail-toggle svg { transition: transform .26s var(--ct-ease); }
 
 
@@ -778,6 +782,10 @@ header.navbar .ct-user-mail { font-size: .7rem; color: var(--ct-ink-faint); }
 
 header.navbar .page-title,
 header.navbar h2.page-title { display: none; }
+
+/* the row-count pill belongs to the page header Tabler folds into the top bar.
+   With the title gone it reads as a stray badge floating beside the rail. */
+header.navbar .btn-list > .status { display: none; }
 
 .ct-crumbs {
   display: flex; align-items: center; gap: .45rem;

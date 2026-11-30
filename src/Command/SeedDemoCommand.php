@@ -102,7 +102,7 @@ final class SeedDemoCommand extends Command
             return Command::FAILURE;
         }
 
-        $tz = new \DateTimeZone('Europe/Berlin');
+        $tz = new \DateTimeZone('Asia/Karachi');
 
         $users = $this->seedUsers($admin, $tz);
         $io->writeln(sprintf(' users       %d', \count($users)));
@@ -276,7 +276,7 @@ final class SeedDemoCommand extends Command
             $customer->setEmail($email);
             $customer->setContact($contact);
             $customer->setCompany($name . ' Ltd.');
-            $customer->setTimezone('Europe/Berlin');
+            $customer->setTimezone('Asia/Karachi');
             $customer->setVisible(true);
             $customer->setBillable(true);
             $this->em->persist($customer);
@@ -323,12 +323,11 @@ final class SeedDemoCommand extends Command
         ];
 
         foreach ($specs as [$name, $memberIdx, $teamProjects]) {
-            if ($this->em->getRepository(Team::class)->findOneBy(['name' => $name]) !== null) {
-                continue;
+            $team = $this->em->getRepository(Team::class)->findOneBy(['name' => $name]);
+            if ($team === null) {
+                $team = new Team($name);
+                $team->addTeamlead($users[$memberIdx[0]]);
             }
-
-            $team = new Team($name);
-            $team->addTeamlead($users[$memberIdx[0]]);
 
             foreach ($memberIdx as $i) {
                 if (isset($users[$i])) {
@@ -338,6 +337,10 @@ final class SeedDemoCommand extends Command
 
             foreach ($teamProjects as $project) {
                 $team->addProject($project);
+
+                if ($project->getCustomer() !== null) {
+                    $team->addCustomer($project->getCustomer());
+                }
             }
 
             $this->em->persist($team);
@@ -472,14 +475,6 @@ BIC CHROTRCK");
             foreach ($users as $user) {
                 $cursor = (clone $date)->setTime(9, 0);
 
-                // on the current day the 09:00 start can still be in the future
-                // (seeding early in the morning), which would leave today blank —
-                // pull the start back so there is always something to show
-                if ($cursor >= $now) {
-                    $cursor = (clone $now)->modify('-4 hours');
-                    $cursor->setTime((int) $cursor->format('H'), 15 * intdiv((int) $cursor->format('i'), 15));
-                }
-
                 // aim for a believable 6h30-8h30 day rather than a fixed entry
                 // count, which produced 1h days next to 10h ones
                 $target = 390 + $rand(121);
@@ -528,6 +523,22 @@ BIC CHROTRCK");
             // flush per day to keep the unit of work small
             $this->em->flush();
         }
+
+        // entries that existed before this command ran were priced at 0.00 because
+        // no hourly rate existed yet; persisting them lets the calculators reprice
+        foreach ($this->em->getRepository(Timesheet::class)->findBy(['rate' => 0.0]) as $stale) {
+            if ($stale->getEnd() === null) {
+                continue;
+            }
+
+            // a bare persist() schedules no update, so the calculators would not
+            // run — clearing the stored hourly rate is the change that triggers
+            // RateCalculator to resolve it from the user's preference
+            $stale->setHourlyRate(null);
+            $stale->setInternalRate(null);
+            $this->em->persist($stale);
+        }
+        $this->em->flush();
 
         // one entry still running for the admin, so the top bar shows a live timer
         $running = new Timesheet();
