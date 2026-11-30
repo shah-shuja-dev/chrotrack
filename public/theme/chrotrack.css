@@ -25,6 +25,9 @@
   /* roomier than Tabler's defaults — the reference is airy, not dense */
   --ct-r-xs:  8px;
   --ct-r-sm: 11px;
+
+  /* single source of truth: sidebar width, top-bar offset and page offset */
+  --ct-rail-w: 236px;
   --ct-r:    16px;
   --ct-r-lg: 20px;
 
@@ -158,7 +161,7 @@ small, .text-muted, .form-hint,
 /* ---------------------------------------------------------- app shell ---- */
 
 .navbar-vertical.navbar-expand-lg {
-  width: 236px;
+  width: var(--ct-rail-w);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
@@ -166,9 +169,16 @@ small, .text-muted, .form-hint,
   backdrop-filter: blur(20px) saturate(140%);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   border-right: 1px solid var(--ct-line);
-  padding: 0.6rem 0.65rem;
+  padding: 0.6rem 0.65rem 3.1rem;   /* bottom strip reserved for .ct-rail-toggle */
 }
-.navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 236px; }
+/* the top bar is a sibling of the sidebar, so it has to track the same width
+   or it hangs 4px off at rest and 170px off when the rail is collapsed */
+.navbar-vertical.navbar-expand-lg ~ .page-wrapper,
+.navbar-vertical.navbar-expand-lg ~ .navbar { margin-left: var(--ct-rail-w); }
+
+/* Tabler's .container-fluid only takes its content width inside the sidebar's
+   flex box, leaving the nav rows ~36px short of the panel edge */
+.navbar-vertical.navbar-expand-lg > .container-fluid { width: 100%; }
 
 .navbar-brand {
   padding: 0.9rem 0.75rem 1.1rem;
@@ -396,8 +406,12 @@ a { transition: color .15s var(--ct-ease); }
 }
 
 @media (max-width: 991.98px) {
+  /* below lg Tabler swaps the rail for an off-canvas drawer: no rail, no
+     rail toggle (it lives on <body> and would otherwise float over the page) */
+  .ct-rail-toggle { display: none; }
   .navbar-vertical.navbar-expand-lg { width: 100%; }
-  .navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 0; }
+  .navbar-vertical.navbar-expand-lg ~ .page-wrapper,
+  .navbar-vertical.navbar-expand-lg ~ .navbar { margin-left: 0; }
 }
 
 /* ============================================================== dashboard ==
@@ -595,9 +609,17 @@ body[data-bs-theme="light"] .navbar-vertical[data-bs-theme="dark"] .dropdown-men
 }
 
 .ct-rail-toggle {
-  /* stays in flow: overriding the sidebar's fixed positioning breaks Tabler's
-     whole layout, so the button is pushed down with margin instead. */
-  margin: auto .1rem .25rem;
+  /* The sidebar is a ROW flex container, so an in-flow button sits beside the
+     nav and shrinks every row by its own width. Taking it out of flow gives
+     the nav the full panel width back. It is `fixed`, not `absolute`: the
+     sidebar scrolls once the nav outgrows a short window, and an absolute
+     child scrolls away with it. The sidebar reserves the strip with
+     padding-bottom below, and the width tracks --ct-rail-w so it follows the
+     rail in and out. */
+  position: fixed;
+  left: .65rem; bottom: .6rem;
+  width: calc(var(--ct-rail-w) - 1.3rem);
+  margin: 0;
   display: flex; align-items: center; justify-content: center;
   height: 36px;
   border: 1px solid var(--ct-line);
@@ -613,17 +635,8 @@ body[data-bs-theme="light"] .navbar-vertical[data-bs-theme="dark"] .dropdown-men
 
 
 @media (min-width: 992px) {
-  .ct-rail-collapsed .navbar-vertical.navbar-expand-lg { width: 70px; }
-  .ct-rail-collapsed .navbar-vertical.navbar-expand-lg ~ .page-wrapper { margin-left: 70px; }
+  body.ct-rail-collapsed { --ct-rail-w: 70px; }
 
-  .ct-rail-collapsed .navbar-vertical .nav-link { justify-content: center; padding: .6rem 0; }
-  .ct-rail-collapsed .navbar-vertical .nav-link-title,
-  .ct-rail-collapsed .navbar-vertical .nav-link-toggle,
-  .ct-rail-collapsed .navbar-brand span span,
-  .ct-rail-collapsed .navbar-vertical .nav-item .nav { display: none; }
-
-  .ct-rail-collapsed .navbar-brand { justify-content: center; padding-left: 0; padding-right: 0; font-size: 1.05rem; }
-  .ct-rail-collapsed .navbar-brand span::after { content: "CT"; color: var(--ct-accent); }
   .ct-rail-collapsed .ct-rail-toggle svg { transform: rotate(180deg); }
 }
 
@@ -673,13 +686,14 @@ header.navbar .nav-item.dropdown > .nav-link:hover { background: var(--ct-accent
 header.navbar .avatar { width: 26px; height: 26px; font-size: .68rem; border-radius: 999px; }
 header.navbar .nav-item.dropdown .d-none.d-xl-block { line-height: 1.1; font-size: .82rem; font-weight: 600; }
 
-/* quiet separator before the user chip */
-header.navbar .navbar-nav > .nav-item.dropdown::before {
-  content: "";
-  width: 1px; height: 20px;
-  background: var(--ct-line);
-  margin: 0 .5rem 0 .25rem;
-  align-self: center;
+/* quiet separator before the user chip. It is a border, not a ::before: the
+   nav-item is flex-column, so a pseudo-element stacks on top of the chip and
+   shoves it off the bar's centre line. */
+header.navbar .navbar-nav > .nav-item.dropdown {
+  justify-content: center;
+  border-left: 1px solid var(--ct-line);
+  padding-left: .6rem;
+  margin-left: .35rem;
 }
 
 header.navbar .navbar-nav .nav-link { color: var(--ct-ink-dim); }
@@ -758,22 +772,6 @@ header.navbar .ct-user-mail { font-size: .7rem; color: var(--ct-ink-faint); }
 .btn .ct-icon { margin-right: .4rem; }
 .btn-icon .ct-icon { margin-right: 0; }
 
-/* ------------------------------------------------- collapsed rail fix --- */
-/* the icon must survive when the label is hidden, and the whole row has to
-   centre rather than keep its left padding */
-
-@media (min-width: 992px) {
-  .ct-rail-collapsed .navbar-vertical .nav-link { padding: .6rem 0; justify-content: center; }
-  .ct-rail-collapsed .navbar-vertical .nav-link .ct-icon { margin-right: 0; }
-  /* hide only the label — .nav-link-icon is the wrapper around the SVG and
-     must survive, or the rail collapses to blank rows */
-  .ct-rail-collapsed .navbar-vertical .nav-link-title { display: none !important; }
-  .ct-rail-collapsed .navbar-vertical .nav-link-icon { display: inline-flex !important; margin: 0; }
-  .ct-rail-collapsed .navbar-vertical .navbar-brand svg { margin: 0; }
-  .ct-rail-collapsed .navbar-vertical .navbar-brand > span { display: none; }
-  .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none; }
-}
-
 /* ------------------------------------------------------ breadcrumbs ----- */
 /* page identity moves out of the top bar and sits above the content, so the
    bar carries actions only */
@@ -836,8 +834,10 @@ header.navbar,
 body::before            { z-index: -1; }
 .page-wrapper           { position: relative; z-index: 1; }
 header.navbar           { position: relative; z-index: 20; }
+/* Tabler gives .navbar-vertical 1030 at a specificity this block cannot beat,
+   so the toggle — which now lives on <body> — has to clear 1030, not 30. */
 .navbar-vertical        { z-index: 30; }
-.ct-rail-toggle         { z-index: 31; }
+.ct-rail-toggle         { z-index: 1031; }
 .dropdown-menu, .ts-dropdown { z-index: 1080; }
 .modal                  { z-index: 1090; }
 .modal-backdrop         { z-index: 1085; }
@@ -892,28 +892,43 @@ header.navbar .nav-item.dropdown > .nav-link > div {
 header.navbar .nav-item.dropdown > .nav-link:hover .ct-chevron { opacity: .9; }
 header.navbar .nav-item.dropdown.show > .nav-link .ct-chevron { transform: rotate(180deg); }
 
-/* ===================================== collapsed rail (markup-agnostic) ===
-   Earlier attempts keyed off `.nav-link-title`, which this theme does not
-   always emit. Zeroing the font size hides every text node regardless of how
-   the label is wrapped, while the SVG keeps its own intrinsic size.
+/* ========================================== collapsed rail (single source) ==
+   Tabler ships `.navbar-vertical.navbar-expand-lg .navbar-collapse .navbar-nav
+   .nav-link { justify-content: flex-start }` at 0,5,0. Anything shorter loses
+   and the icons sit left of centre in the 70px rail, so the row rules below
+   carry the same chain plus `.ct-rail-collapsed`. Do not add a second block:
+   three competing copies of this is what broke it last time.
+   Labels are hidden with font-size:0 rather than by class, because this theme
+   does not always wrap them in `.nav-link-title`.
    ========================================================================= */
 
 @media (min-width: 992px) {
+  .ct-rail-collapsed .navbar-vertical.navbar-expand-lg .navbar-collapse .navbar-nav .nav-link,
   .ct-rail-collapsed .navbar-vertical .nav-link {
-    font-size: 0 !important;
     justify-content: center;
-    padding: .62rem 0 !important;
+    font-size: 0;
+    padding: .62rem 0;
     gap: 0;
   }
+  /* Tabler puts an 8px end-margin on the icon wrapper for the label gap; it
+     has to go, or every icon sits 4px left of the rail's centre line. */
+  .ct-rail-collapsed .navbar-vertical.navbar-expand-lg .navbar-collapse .navbar-nav .nav-link .nav-link-icon,
+  .ct-rail-collapsed .navbar-vertical .nav-link-icon { margin: 0; }
+
   .ct-rail-collapsed .navbar-vertical .nav-link svg,
   .ct-rail-collapsed .navbar-vertical .nav-link .ct-icon {
-    display: block !important;
-    width: 20px !important;
-    height: 20px !important;
-    margin: 0 !important;
+    display: block;
+    width: 20px; height: 20px;
+    margin: 0;
   }
+  .ct-rail-collapsed .navbar-vertical .nav-item .nav,
   .ct-rail-collapsed .navbar-vertical .nav-link::after,
-  .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none !important; }
-  .ct-rail-collapsed .navbar-vertical .navbar-brand { font-size: 0 !important; justify-content: center; padding: .9rem 0; }
-  .ct-rail-collapsed .navbar-vertical .navbar-brand svg { display: block !important; margin: 0 auto !important; }
+  .ct-rail-collapsed .navbar-vertical .dropdown-toggle::after { display: none; }
+
+  .ct-rail-collapsed .navbar-vertical .navbar-brand {
+    font-size: 0;
+    justify-content: center;
+    padding: .9rem 0;
+  }
+  .ct-rail-collapsed .navbar-vertical .navbar-brand svg { display: block; margin: 0 auto; }
 }
