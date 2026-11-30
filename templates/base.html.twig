@@ -147,7 +147,9 @@
     {% set mylogo %}{{ parent() }}{% endset %}
     {# only for mobile view #}
     <div class="d-flex justify-content-start flex-fill d-lg-none">
-        <h2 class="page-title d-lg-none ps-2 text-white">
+        {# no text-white: the mobile bar follows the theme, so a hardcoded white
+           title disappears against the light surface #}
+        <h2 class="page-title d-lg-none ps-2 ct-mobile-title">
             {{- block('page_title') -}}
         </h2>
         {{ mylogo }}
