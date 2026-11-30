@@ -18,11 +18,11 @@ class Constants
     /**
      * The current release version
      */
-    public const VERSION = '2.0.29';
+    public const VERSION = '1.0.0';
     /**
      * The current release: major * 10000 + minor * 100 + patch
      */
-    public const VERSION_ID = 20029;
+    public const VERSION_ID = 10000;
     /**
      * The software name
      */
@@ -34,7 +34,7 @@ class Constants
     /**
      * The Github repository name
      */
-    public const GITHUB_REPO = 'chrotrack/chrotrack';
+    public const GITHUB_REPO = 'shah-shuja-dev/chrotrack';
     /**
      * Homepage, used in multiple views
      */

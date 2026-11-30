@@ -1,6 +1,6 @@
 {
   "name": "chrotrack",
-  "homepage": "https://github.com/chrotrack/chrotrack",
+  "homepage": "https://github.com/shah-shuja-dev/chrotrack",
   "license": "MIT",
   "maintainers": [
     {
@@ -10,7 +10,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chrotrack/chrotrack.git"
+    "url": "git+https://github.com/shah-shuja-dev/chrotrack.git"
   },
   "scripts": {
     "dev-server": "./node_modules/.bin/encore dev-server",
