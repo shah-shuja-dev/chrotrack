@@ -11,8 +11,11 @@
             {% block unlock_title %}{{ 'security.unlock.intro'|trans }}{% endblock %}
         </p>
         <div class="mb-4 text-center">
-            {% from "macros/widgets.html.twig" import user_avatar, username %}
-            {{ user_avatar(app.user, false, 'avatar-xl mb-3') }}
+            {# the shared widgets macro colorizes per user (a loud orange square
+               here); this is the same themed chip the top bar already uses #}
+            {% from "macros/widgets.html.twig" import username %}
+            {% from "@Tabler/components/avatar_image.html.twig" import avatar_image %}
+            <div class="ct-unlock-avatar mb-3">{{ avatar_image(app.user) }}</div>
             <h3>{{ username(app.user) }}</h3>
             {% if app.user.title is not empty %}
                 <p class="text-body-secondary">{{ app.user.title }}</p>
