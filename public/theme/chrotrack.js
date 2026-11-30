@@ -30,11 +30,12 @@
             } catch (e) { /* private mode — state just won't persist */ }
         });
 
-        /* Appended to <body>, not the sidebar: the sidebar carries a
-           backdrop-filter, which makes it the containing block for fixed
-           descendants, so a button inside it scrolls away with the nav on
-           short windows. Outside it, `position: fixed` really is fixed. */
-        document.body.appendChild(btn);
+        /* Placed straight after the sidebar, not inside it: the sidebar carries
+           a backdrop-filter, which makes it the containing block for fixed
+           descendants, so a button inside it scrolls away with the nav on short
+           windows. As the sidebar's next sibling it escapes that containing
+           block but still lands right after the nav in tab order. */
+        sidebar.insertAdjacentElement('afterend', btn);
     }
 
     function restore() {
